@@ -1,4 +1,8 @@
-## How to install HybSuite    
+* [1.0 How to install HybSuite](https://github.com/Yuxuanliu-HZAU/HybSuite/wiki/Installation#1.0-how-to-install-hybsuite)
+* [2.0 How to install dependencies in `conda1` and `conda2` environment](https://github.com/Yuxuanliu-HZAU/HybSuite/wiki/Installation#2.0-how-to-install-dependencies-in-conda1-and-conda2-environment)
+* [3.0 Dependencies](https://github.com/Yuxuanliu-HZAU/HybSuite/wiki/Installation#3.0-dependencies)
+
+## 1.0 How to install HybSuite    
 HybSite is a shell script, so it is only available for Linux/Unix/WSL users, installing HybSuite is easy, you can directly clone the [github repository](https://github.com/Yuxuanliu-HZAU/HybSuite.git):
 ```bash
 git clone https://github.com/Yuxuanliu-HZAU/HybSuite.git
@@ -13,7 +17,7 @@ And then, you can try to check the help menu by running:
 bash HybSuite.sh -h
 ```
 ---
-## How to install dependencies in `conda1` and `conda2` environment    
+## 2.0 How to install dependencies in `conda1` and `conda2` environment    
 _Why does the user need to install dependencies in two conda environments? Click [here](https://github.com/Yuxuanliu-HZAU/HybSuite?tab=readme-ov-file#dependencies) to check._
 
 ### Method 1: Install dependencies manually    
@@ -57,7 +61,7 @@ If you feel the above installation steps are too complicated, you can directly r
 bash ./bin/Install_all_dependencies.sh <conda1_environment> <conda2_environment>
 ```
 ---
-## Dependencies
+## 3.0 Dependencies
 
 #### (1) Dependencies for `conda1` environment
 
