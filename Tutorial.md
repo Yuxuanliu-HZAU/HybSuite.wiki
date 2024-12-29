@@ -9,7 +9,7 @@ wget
 ```
 
 ```
-bash HybSuite.sh --run_to_alignments \
+bash HybSuite.sh --run_to_trees \
 -i ./Input \
 -o ./Output \
 -nt AUTO \
@@ -19,5 +19,6 @@ bash HybSuite.sh --run_to_alignments \
 -conda1 HybSuite \
 -conda2 paragone \
 -OI 1234567 \
+-tree 12345 \
 -skip_checking TRUE
 ```
