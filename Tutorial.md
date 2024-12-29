@@ -19,6 +19,5 @@ bash HybSuite.sh --run_to_trees \
 -conda1 HybSuite \
 -conda2 paragone \
 -OI 1234567 \
--tree 12345 \
--skip_checking TRUE
+-tree 12345
 ```
