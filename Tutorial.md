@@ -53,7 +53,7 @@ Barbeya_oleoides
 Every raw data file's name (without suffix) should correspond with the `<species_name>` in My_Spname.txt. **Paired-end and single-end data are both allowed**. The required format should be as follows: 
   - **paired-end data:** `<species_name>_1.<suffix>` and `<species_name>_2.<suffix>`
   - **single-end data:** `<species_name>.<suffix>`
-  - The suffix can be **`fq.gz`** or **`.fq`** or **`.fastq.gz`** or **`.fastq`**
+  - The suffix can be **`fq.gz`** or **`.fq`** or **`.fastq.gz`** or **`.fastq`**     
 For example, as for this test dataset, the raw data of the species _"Shepherdia canadensis"_ is paired-end. So the filename of the data is: 
 ```
 Shepherdia_canadensis_1.fq.gz
