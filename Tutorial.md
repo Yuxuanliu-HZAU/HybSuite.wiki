@@ -1,1 +1,69 @@
 # Welcome to the HybSuite Tutorial!
+# HybSuite Pipeline Input
+## 1.The input folder
+Containing necessary input `.txt` files.  
+The absolute path to the input folder (`<input directory>`) needs to be specified by the parameter `-i`.
+
+## 2.Textfiles in the input folder
+
+- **(1) Species names lists for two sources of raw reads**:  
+    The user can optionally provide at least one of the **two following types of species name lists** for two sources of raw reads in the `<input directory>` specified by `-i`:     
+    
+  - **Type1: `SRR_Spname.txt`** (optional)     
+  A list of SRA accession numbers (typically starting with SRR or ERR) and their corresponding species names.    
+  > **Note:** If the user want to use raw data from NCBI, this txtfile should be provided, named `SRR_Spname.txt`, and placed in the `<input directory>`.
+  > Do not change the name of this txtfile in the `<input directory>` when running HybSuite!     
+  > **Format:** The first column contains the **SRA accession number**, and the second column contains **the corresponding species name** (**tab-separated**).
+```
+SRA_taxon1_id	taxon1
+SRA_taxon2_id	taxon2
+SRA_taxon3_id	taxon3
+```
+    
+  - **Type2: `My_Spname.txt`** (optional)     
+  A list of species names with existing raw data in your local directory.
+  > **Note:** If the user want to use existing raw data, this txtfile should be provided, named `My_Spname.txt`, and placed in the `<input directory>`.
+  > Do not change the filename of `My_Spname.txt` in the `<input directory>` when running HybSuite!    
+  > **Format:** One species name per line, matching a raw data file (in **fastq** or **fastq.gz** format) located in the directory specified by the `-my_raw_data` option. **Both paired-end and single-end data are allowed**. 
+```
+taxon1
+taxon2
+taxon3
+```  
+  
+
+- **(2) Outgroup names list** (mandatory)   
+The outgroup species names in this analysis.  
+  - **File**: **`Outgroup.txt`** (the number of outgroups is not limited).     
+  > **Note:** Outgroup names in `Outgroup.txt` should exist in the `SRR_Spname.txt` or `My_Spname.txt`.    
+  > **Format:** One species name per line.     
+```
+taxon1
+```
+  
+### 3.Existing raw reads
+If `My_Spname.txt` is provided in the `<input directory>`, the user should specify the local directory of the raw data in fastq/fastq.gz format with the option `-my_raw_data`     
+> **Note:** Every raw data file's name (without suffix) should correspond with the species name in `My_Spname.txt`. **Paired-end and single-end data are both allowed**.    
+> For example, if the species `taxon` exists in `My_Spname.txt`, the filename of its existing raw data should be:    
+> - for **paired-end data**: `taxon_1.fq.gz` and `taxon_2.fq.gz`     
+> - for **single-end data**: `taxon.fq.gz`
+> - The suffix can be **`fq.gz` or `.fq` or `.fastq.gz` or `.fastq`.**    
+
+### 4.Target sequences
+- The required format of target sequences file is nearly as the same as the one for [HybPiper](https://github.com/mossmatters/HybPiper).      
+- The only one different thing is that as for the target sequence file for Hybsuite, the gene name for a target sequence of should be placed immediately after the final hyphen (`-`) in the line, as shown in the `Reference.fasta` for [the test dataset](https://github.com/Yuxuanliu-HZAU/HybSuite/wiki/Test-dataset#1-files-in-input):      
+```
+>Elaeagnus-pungens-4471
+AATGTCATCCAGGATAAATATCGGTTGGAAGCTGCAAATACTGACTGGATGAACAAGTAC
+AAAGGCTCTAGTAAGCTTCTATTGCATCCAAGGAACACTGAGGAGGTTTCACAGATACTC
+...
+>Hippophae-rhamnoides-4527
+GAAGAGAGGGTTGTAGTATTAGTGATTGGTGGAGGAGGAAGAGAACATGCTCTTTGCTAT
+GCAATGAATCGATCACCATCCTGCGATGCAGTCTTTTGTGCTCCTGGCAATGCTGGGATT
+...
+>Hippophae-salicifolia-4691
+CAGAGACTGCCTCCATTGTCAACTGATCCCAACAGATGCGAGCGTGCATTTGTTGGAAAC
+ACGATAGGTCAAGCAAATGGTGTGTACGACAAGCCAATCGATCTCCGATTCTGTGATTAC
+...
+```
+You can check more details [here](https://github.com/mossmatters/HybPiper#target-sequences) to edit your target file.
