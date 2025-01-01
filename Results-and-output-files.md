@@ -6,12 +6,13 @@
     * [03-My_clean_data]()
 * [00-logs_and_reports](https://github.com/Yuxuanliu-HZAU/HybSuite/wiki/Results-and-output-files/_edit#00-logs_and_reports)
 * [01-HybPiper_results](https://github.com/Yuxuanliu-HZAU/HybSuite/wiki/Results-and-output-files/_edit#01-hybpiper_results)
-    * [01-assemble](https://github.com/Yuxuanliu-HZAU/HybSuite/wiki/Results-and-output-files/_edit#01-hybpiper_results---01-assemble)
+    * [01-assembled_data](https://github.com/Yuxuanliu-HZAU/HybSuite/wiki/Results-and-output-files/_edit#01-hybpiper_results---01-assembled_data)
     * [02-stats](https://github.com/Yuxuanliu-HZAU/HybSuite/wiki/Results-and-output-files/_edit#01-hybpiper_results---02-stats)
     * [03-recovery_heatmap](https://github.com/Yuxuanliu-HZAU/HybSuite/wiki/Results-and-output-files/_edit#01-hybpiper_results---03-recovery_heatmap)
-    * [04-retrieve_sequences](https://github.com/Yuxuanliu-HZAU/HybSuite/wiki/Results-and-output-files/_edit#01-hybpiper_results---04-retrieve_sequences)
-    * [05-paralogs_all_fasta](https://github.com/Yuxuanliu-HZAU/HybSuite/wiki/Results-and-output-files/_edit#01-hybpiper_results---05-paralogs_all_fasta)
-    * [06-paralogs_reports](https://github.com/Yuxuanliu-HZAU/HybSuite/wiki/Results-and-output-files/_edit#01-hybpiper_results---06-paralogs_reports)
+    * [04-retrieved_sequences](https://github.com/Yuxuanliu-HZAU/HybSuite/wiki/Results-and-output-files/_edit#01-hybpiper_results---04-retrieved_sequences)
+    * [05-filtered_sequences_by_length](https://github.com/Yuxuanliu-HZAU/HybSuite/wiki/Results-and-output-files/_edit#01-hybpiper_results---05-filtered_sequences_by_length)
+    * [06-paralogs_all_fasta](https://github.com/Yuxuanliu-HZAU/HybSuite/wiki/Results-and-output-files/_edit#01-hybpiper_results---06-paralogs_all_fasta)
+    * [07-paralogs_reports](https://github.com/Yuxuanliu-HZAU/HybSuite/wiki/Results-and-output-files/_edit#01-hybpiper_results---07-paralogs_reports)
 * [02-Alignments](https://github.com/Yuxuanliu-HZAU/HybSuite/wiki/Results-and-output-files/_edit#02-alignments)
     * [Filtered_all_paralogs]()
     * [ParaGone-results]()
@@ -40,12 +41,13 @@
 #### NGS_dataset -> 03-My_clean_data
 ## 00-logs_and_reports
 ## 01-HybPiper_results
-#### 01-HybPiper_results -> 01-assemble
+#### 01-HybPiper_results -> 01-assembled_data
 #### 01-HybPiper_results -> 02-stats
 #### 01-HybPiper_results -> 03-recovery_heatmap
-#### 01-HybPiper_results -> 04-retrieve_sequences
-#### 01-HybPiper_results -> 05-paralogs_all_fasta
-#### 01-HybPiper_results -> 06-paralogs_reports
+#### 01-HybPiper_results -> 04-retrieved_sequences
+#### 01-HybPiper_results -> 05-filtered_sequences_by_length
+#### 01-HybPiper_results -> 06-paralogs_all_fasta
+#### 01-HybPiper_results -> 07-paralogs_reports
 ## 02-Alignments
 #### 02-Alignments -> Filtered_all_paralogs
 #### 02-Alignments -> ParaGone-results
