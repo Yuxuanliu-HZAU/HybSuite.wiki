@@ -1,9 +1,9 @@
-* [NGS_dataset](https://github.com/Yuxuanliu-HZAU/HybSuite/wiki/Results-and-output-files/_edit#ngs_dataset)
-    * [01-Downloaded_raw_data](https://github.com/Yuxuanliu-HZAU/HybSuite/wiki/Results-and-output-files/_edit#01-hybpiper_results)
-        * [01-Raw-reads_sra]()
-        * [02-Raw-reads_fastq_gz]()
-    * [02-Downloaded_clean_data]()
-    * [03-My_clean_data]()
+* [NGS_dataset](https://github.com/Yuxuanliu-HZAU/HybSuite/wiki/Results-and-output-files/_edit#ngs_dataset-specified-by--d)
+    * [01-Downloaded_raw_data](https://github.com/Yuxuanliu-HZAU/HybSuite/wiki/Results-and-output-files/_edit#ngs_dataset---01-downloaded_raw_data)
+        * [01-Raw-reads_sra](https://github.com/Yuxuanliu-HZAU/HybSuite/wiki/Results-and-output-files/_edit#ngs_dataset---01-downloaded_raw_data---01-raw-reads_sra)
+        * [02-Raw-reads_fastq_gz](https://github.com/Yuxuanliu-HZAU/HybSuite/wiki/Results-and-output-files/_edit#ngs_dataset---01-downloaded_raw_data---02-raw-reads_fastq_gz)
+    * [02-Downloaded_clean_data](https://github.com/Yuxuanliu-HZAU/HybSuite/wiki/Results-and-output-files/_edit#ngs_dataset---02-downloaded_clean_data)
+    * [03-My_clean_data](https://github.com/Yuxuanliu-HZAU/HybSuite/wiki/Results-and-output-files/_edit#ngs_dataset---03-my_clean_data)
 * [00-logs_and_reports](https://github.com/Yuxuanliu-HZAU/HybSuite/wiki/Results-and-output-files/_edit#00-logs_and_reports)
 * [01-HybPiper_results](https://github.com/Yuxuanliu-HZAU/HybSuite/wiki/Results-and-output-files/_edit#01-hybpiper_results)
     * [01-assembled_data](https://github.com/Yuxuanliu-HZAU/HybSuite/wiki/Results-and-output-files/_edit#01-hybpiper_results---01-assembled_data)
@@ -41,28 +41,53 @@
 **The specific explannation of every output file will be illustrated as follows.**    
     
 ---
-## `NGS_dataset`
+## `<NGS_dataset>` (specified by `-d`)
 The NGS dataset directory contains raw and cleaned sequencing data.
-
-### NGS_dataset -> 01-Downloaded_raw_data
+```
+<NGS_dataset>/
+├── 01-Downloaded_raw_data/
+    ├── 01-Raw-reads_sra/
+    ├── 02-Raw-reads_fastq_gz/
+├── 02-Downloaded_clean_data/
+├── 03-My_clean_data/
+```
+### `<NGS_dataset>` -> `01-Downloaded_raw_data`
 Stores raw sequencing data downloaded from public databases.
 
-### NGS_dataset -> 01-Downloaded_raw_data -> 01-Raw-reads_sra
+### `<NGS_dataset>` -> `01-Downloaded_raw_data` -> `01-Raw-reads_sra`
 A directory containing raw sequencing data downloaded from NCBI in `.sra` format.
 - `<taxon>.sra`. File with raw sequencing data in SRA format.
 > If the user specify the option **`-rm_sra`** as **`TRUE`**, the `.sra` files in this directory will be removed after converting them into `fastq` format.    
+```
+<NGS_dataset>/
+├── 01-Downloaded_raw_data/
+    ├── 01-Raw-reads_sra/
+        ├── <taxon1>.sra
+        ├── <taxon2>.sra
+        ├── <taxon3>.sra
+        ...
+```
 
-### NGS_dataset -> 01-Downloaded_raw_data -> 02-Raw-reads_fastq_gz
+### `<NGS_dataset>` -> `01-Downloaded_raw_data` -> `02-Raw-reads_fastq_gz`
 A directory containing raw sequencing data in `.fastq/.fastq.gz` format.
 - `<taxon>.fastq.gz` or `<taxon>.fastq`.
 > If the user specify the option **`-download_format`** as **`fastq`**, pigz will not be used to compress the original **`.fastq`** files to **`.fastq.gz`** files, which will produce `<taxon>.fastq` in this folder.    
 > If the user specify the option **`-download_format`** as **`fastq.gz`**, pigz will be used to compress the original **`.fastq`** files to **`.fastq.gz`** files, which will produce `<taxon>.fastq.gz` in this folder.
+```
+<NGS_dataset>/
+├── 01-Downloaded_raw_data/
+    └── 02-Raw-reads_fastq_gz/
+        ├── <taxon1>.fastq.gz or <taxon1>.fastq
+        ├── <taxon2>.fastq.gz or <taxon2>.fastq
+        ├── <taxon3>.fastq.gz or <taxon3>.fastq
+        ...
+```
 
-### NGS_dataset -> 02-Downloaded_clean_data
+### `<NGS_dataset>` -> `02-Downloaded_clean_data`
 A directory containing cleaned sequencing data downloaded from public databases.
 - `cleaned_sample1.fastq.gz`. File with compressed cleaned sequencing data in FASTQ format.
 
-### NGS_dataset -> 03-My_clean_data
+### `<NGS_dataset>` -> `03-My_clean_data`
 A directory containing user-provided cleaned sequencing data.
 - `my_cleaned_sample1.fastq.gz`. File with user-provided compressed cleaned sequencing data in FASTQ format.
     
