@@ -31,77 +31,85 @@
         * [03-combined_gene_trees]()
         * [04-ASTRAL_final_trees](), and/or [04-wASTRAL_final_trees]()
         * [05-PhyParts_PieCharts]()
+---      
+  
+- Assuming one of the taxon names of the NGS raw data that you will use is `<taxon>`. And `<taxon>` stands for `<taxon1>`, `<taxon2>`, `<taxon3>` ...  
+- And the suffix of your output files which is specified via the option `-prefix` by yourself is `<suffix>`.     
+- The specific explannation of every output file will be illustrated as follows.    
+    
 ---
-
 ## `NGS_dataset`
 The NGS dataset directory contains raw and cleaned sequencing data.
 
 ### NGS_dataset -> 01-Downloaded_raw_data
 Stores raw sequencing data downloaded from public databases.
-- `sample1.sra`. File with raw reads in SRA format.
 
 ### NGS_dataset -> 01-Downloaded_raw_data -> 01-Raw-reads_sra
-Contains raw sequencing data in .sra format.
-- `sample1.sra`. File with raw sequencing data in SRA format.
+A directory containing raw sequencing data downloaded from NCBI in `.sra` format.
+- `<taxon>.sra`. File with raw sequencing data in SRA format.
+> If the user specify the option **`-rm_sra`** as **`TRUE`**, the `.sra` files in this directory will be removed after converting them into `fastq` format.    
 
 ### NGS_dataset -> 01-Downloaded_raw_data -> 02-Raw-reads_fastq_gz
-Contains raw sequencing data in .fastq.gz format.
-- `sample1.fastq.gz`. File with compressed raw sequencing data in FASTQ format.
+A directory containing raw sequencing data in `.fastq/.fastq.gz` format.
+- `<taxon>.fastq.gz` or `<taxon>.fastq`.
+> If the user specify the option **`-download_format`** as **`fastq`**, pigz will not be used to compress the original **`.fastq`** files to **`.fastq.gz`** files, which will produce `<taxon>.fastq` in this folder.    
+> If the user specify the option **`-download_format`** as **`fastq.gz`**, pigz will be used to compress the original **`.fastq`** files to **`.fastq.gz`** files, which will produce `<taxon>.fastq.gz` in this folder.
 
 ### NGS_dataset -> 02-Downloaded_clean_data
-Stores cleaned sequencing data downloaded from public databases.
+A directory containing cleaned sequencing data downloaded from public databases.
 - `cleaned_sample1.fastq.gz`. File with compressed cleaned sequencing data in FASTQ format.
 
 ### NGS_dataset -> 03-My_clean_data
-Stores user-provided cleaned sequencing data.
+A directory containing user-provided cleaned sequencing data.
 - `my_cleaned_sample1.fastq.gz`. File with user-provided compressed cleaned sequencing data in FASTQ format.
     
 
 ## `00-logs_and_reports`
-Contains all logs and report files generated during the run.
+A directory containing all logs and report files generated during the run.
 - `run_log.txt`. File with log details of the execution process.
 
 ## `01-HybPiper_results`
-Directory for HybPiper analysis results.
+A directory containing HybPiper analysis results.
 
 ### 01-HybPiper_results -> 01-assembled_data
-Contains assembled sequence data.
+A directory containing assembled sequence data.
 - `assembled_sample1.fasta`. File with assembled sequence data in FASTA format.
 
 ### 01-HybPiper_results -> 02-stats
-Contains statistical results of the HybPiper analysis.
+A directory containing statistical results of the HybPiper analysis.
 - `stats_summary.txt`. File with summary of statistical results.
 
 ### 01-HybPiper_results -> 03-recovery_heatmap
-Contains gene recovery rate heatmaps.
+A directory containing gene recovery rate heatmaps.
 - `recovery_heatmap.png`. File with image showing gene recovery rates.
 
 ### 01-HybPiper_results -> 04-retrieved_sequences
-Contains retrieved target sequences.
+A directory containing retrieved target sequences.
 - `retrieved_sequences.fasta`. File with retrieved sequences in FASTA format.
 
 ### 01-HybPiper_results -> 05-filtered_sequences_by_length
-Contains sequences filtered by length.
+A directory containing sequences filtered by length.
 - `filtered_sequences.fasta`. File with sequences filtered by length in FASTA format.
 
 ### 01-HybPiper_results -> 06-paralogs_all_fasta
-Contains all detected paralog sequences.
+A directory containing all detected paralog sequences.
 - `paralogs_sample1.fasta`. File with all detected paralog sequences in FASTA format.
 
 ### 01-HybPiper_results -> 07-paralogs_reports
-Contains reports on paralog analysis.
+A directory containing reports on paralog analysis.
 - `paralogs_report.txt`. File with report on paralog analysis.
 
 ## `02-Alignments`
-Directory for sequence alignment results.
+A directory containing sequence alignment results.
 
 ### 02-Alignments -> Filtered_all_paralogs
-Contains alignment results of filtered paralog sequences.
+A directory containing alignment results of filtered paralog sequences.
 - `aligned_paralogs.fasta`. File with aligned paralog sequences in FASTA format.
 
 ### 02-Alignments -> ParaGone-results
-Directory for ParaGone analysis results.
-- `paragone_results.txt`. File with results from ParaGone analysis.
+A directory containing results produced by Paragone. 
+- From `00_logs_and_reports` to `28_RT_final_alignments_trimmed`. More details about these output files in this folder can be found in [this wiki page](https://github.com/chrisjackson-pellicle/ParaGone/wiki/Results-and-output-files) of ParaGone.
+- `HybSuite_1to1_final_alignments`. A directory containing orthology group alignments produced via 1to1 algorithum which were retrieved from results produced by ParaGone.
 
 ### 02-Alignments -> HRS, RAPP, LS, MI, MO, RT, and/or 1to1
 These subdirectories will only be created based on which paralog resolution methods are selected in the -OI option number combination:
@@ -126,6 +134,8 @@ Example files in each directory:
 - `alignment_RT.fasta` - Contains aligned sequences after applying RT paralog resolution method
 - `alignment_1to1.fasta` - Contains aligned sequences after applying 1to1 paralog resolution method
 
+---
+
 ## `03-Supermatrix`
 Directory for supermatrix construction results.
 
@@ -133,12 +143,16 @@ Directory for supermatrix construction results.
 Contains supermatrix files for different strategies.
 - `supermatrix_1to1.nex`. File with supermatrix for 1to1 strategy in NEXUS format.
 
+---
+
 ## `04-ModelTest-NG`
 Directory for model testing results.
 
 ### 04-ModelTest-NG -> HRS, RAPP, LS, MI, MO, RT, and/or 1to1
 Contains model test results for different datasets.
 - `modeltest_1to1.txt`. File with model test results for 1to1 dataset.
+
+---
 
 ## `05-Concatenated_trees`
 Directory for concatenated tree construction results.
@@ -150,6 +164,8 @@ Contains concatenated tree results for different datasets.
 ### 05-Concatenated_trees -> HRS, RAPP, LS, MI, MO, RT, and/or 1to1 -> IQTREE, RAxML, and/or RAxML-NG
 Contains phylogenetic trees constructed using different software.
 - `RAxML_tree_1to1.tre`. File with phylogenetic tree constructed using RAxML for 1to1 dataset.
+
+---
 
 ## `06-Coalescent-based_trees`   
 Directory for species tree inference results.
