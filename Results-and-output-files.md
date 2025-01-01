@@ -33,9 +33,12 @@
         * [05-PhyParts_PieCharts]()
 ---      
   
-- Assuming one of the taxon names of the NGS raw data that you will use is `<taxon>`. And `<taxon>` stands for `<taxon1>`, `<taxon2>`, `<taxon3>` ...  
-- And the suffix of your output files which is specified via the option `-prefix` by yourself is `<suffix>`.     
-- The specific explannation of every output file will be illustrated as follows.    
+**Assuming that:**   
+- one of the taxon names of the NGS raw data that you will use is `<taxon>`, which stands for `<taxon1>`, `<taxon2>`, `<taxon3>` ...  
+- the suffix of your output files which is specified via the option `-prefix` by the user is `<suffix>`.     
+- the gene name of your target sequences is `<gene>`, which stands for `<gene1>`, `<gene2>`, `<gene3>` ...     
+    
+**The specific explannation of every output file will be illustrated as follows.**    
     
 ---
 ## `NGS_dataset`
