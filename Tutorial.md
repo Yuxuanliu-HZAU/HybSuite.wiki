@@ -1,12 +1,12 @@
 # Welcome to the HybSuite Tutorial!
-# HybSuite Pipeline Input
-## 1.The input folder
+## HybSuite Pipeline Input
+### 1.The input folder (mandatory)
 Containing necessary input `.txt` files.  
 The absolute path to the input folder (`<input directory>`) needs to be specified by the parameter `-i`.
 
-## 2.Textfiles in the input folder
+### 2.Textfiles in the input folder (mandatory)
 
-### **(1) Species names lists for two sources of raw reads**       
+#### **(1) Species names lists for two sources of raw reads**       
 
 The user can optionally provide at least one of the **two following types of species name lists** for two sources of raw reads in the `<input directory>` specified by `-i`:     
     
@@ -32,7 +32,7 @@ taxon3
 ```  
   
 
-### **(2) Outgroup names list** (mandatory)   
+#### **(2) Outgroup names list** (mandatory)   
 The outgroup species names in this analysis.  
   - **File**: **`Outgroup.txt`** (the number of outgroups is not limited).     
   > **Note:** Outgroup names in `Outgroup.txt` should exist in the `SRR_Spname.txt` or `My_Spname.txt`.    
@@ -41,7 +41,7 @@ The outgroup species names in this analysis.
 taxon1
 ```
   
-### 3.Existing raw reads
+### 3.Existing raw reads (optinal)
 If `My_Spname.txt` is provided in the `<input directory>`, the user should specify the local directory of the raw data in fastq/fastq.gz format with the option `-my_raw_data`     
 > **Note:** Every raw data file's name (without suffix) should correspond with the species name in `My_Spname.txt`. **Paired-end and single-end data are both allowed**.    
 > For example, if the species `taxon` exists in `My_Spname.txt`, the filename of its existing raw data should be:    
@@ -49,7 +49,7 @@ If `My_Spname.txt` is provided in the `<input directory>`, the user should speci
 > - for **single-end data**: `taxon.fq.gz`
 > - The suffix can be **`fq.gz` or `.fq` or `.fastq.gz` or `.fastq`.**    
 
-### 4.Target sequences
+### 4.Target sequences (mandatory)
 - The required format of target sequences file is nearly as the same as the one for [HybPiper](https://github.com/mossmatters/HybPiper).      
 - The only one different thing is that as for the target sequence file for Hybsuite, the gene name for a target sequence of should be placed immediately after the final hyphen (`-`) in the line, as shown in the `Reference.fasta` for [the test dataset](https://github.com/Yuxuanliu-HZAU/HybSuite/wiki/Test-dataset#1-files-in-input):      
 ```
