@@ -6,20 +6,20 @@ The absolute path to the input folder (`<input directory>`) needs to be specifie
 
 ## 2.Textfiles in the input folder
 
-- **(1) Species names lists for two sources of raw reads**:  
-    The user can optionally provide at least one of the **two following types of species name lists** for two sources of raw reads in the `<input directory>` specified by `-i`:     
+### **(1) Species names lists for two sources of raw reads**       
+
+The user can optionally provide at least one of the **two following types of species name lists** for two sources of raw reads in the `<input directory>` specified by `-i`:     
     
   - **Type1: `SRR_Spname.txt`** (optional)     
   A list of SRA accession numbers (typically starting with SRR or ERR) and their corresponding species names.    
   > **Note:** If the user want to use raw data from NCBI, this txtfile should be provided, named `SRR_Spname.txt`, and placed in the `<input directory>`.
   > Do not change the name of this txtfile in the `<input directory>` when running HybSuite!     
-  > **Format:** The first column contains the **SRA accession number**, and the second column contains **the corresponding species name** (**tab-separated**).
+  > **Format:** The first column contains the **SRA accession number**, and the second column contains **the corresponding species name** (**tab-separated**).    
 ```
 SRA_taxon1_id	taxon1
 SRA_taxon2_id	taxon2
 SRA_taxon3_id	taxon3
 ```
-    
   - **Type2: `My_Spname.txt`** (optional)     
   A list of species names with existing raw data in your local directory.
   > **Note:** If the user want to use existing raw data, this txtfile should be provided, named `My_Spname.txt`, and placed in the `<input directory>`.
@@ -32,7 +32,7 @@ taxon3
 ```  
   
 
-- **(2) Outgroup names list** (mandatory)   
+### **(2) Outgroup names list** (mandatory)   
 The outgroup species names in this analysis.  
   - **File**: **`Outgroup.txt`** (the number of outgroups is not limited).     
   > **Note:** Outgroup names in `Outgroup.txt` should exist in the `SRR_Spname.txt` or `My_Spname.txt`.    
