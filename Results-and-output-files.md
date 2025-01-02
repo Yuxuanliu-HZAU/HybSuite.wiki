@@ -49,9 +49,9 @@ The NGS dataset directory contains raw and cleaned sequencing data.
 <NGS_dataset>/
 ├── 01-Downloaded_raw_data/
     ├── 01-Raw-reads_sra/
-    ├── 02-Raw-reads_fastq_gz/
+    └── 02-Raw-reads_fastq_gz/
 ├── 02-Downloaded_clean_data/
-├── 03-My_clean_data/
+└── 03-My_clean_data/
 ```
 ### `<NGS_dataset>` -> `01-Downloaded_raw_data`
 Stores raw sequencing data downloaded from public databases.
@@ -62,11 +62,9 @@ A directory containing raw sequencing data downloaded from NCBI in `.sra` format
 > If the user specify the option **`-rm_sra`** as **`TRUE`**, the `.sra` files in this directory will be removed after converting them into `fastq` format.    
 ```
 <NGS_dataset>/
-├── 01-Downloaded_raw_data/
-    ├── 01-Raw-reads_sra/
-        ├── <taxon1>.sra
-        ├── <taxon2>.sra
-        ├── <taxon3>.sra
+└── 01-Downloaded_raw_data/
+    └── 01-Raw-reads_sra/
+        ├── <taxon>.sra
         ...
 ```
 
@@ -76,9 +74,7 @@ A directory containing raw sequencing data in `.fastq/.fastq.gz` format.
 <NGS_dataset>/
 └── 01-Downloaded_raw_data/
     └── 02-Raw-reads_fastq_gz/
-        ├── <taxon1>.fastq.gz or <taxon1>.fastq
-        ├── <taxon2>.fastq.gz or <taxon2>.fastq
-        ├── <taxon3>.fastq.gz or <taxon3>.fastq
+        ├── <taxon>.fastq.gz or <taxon>.fastq
         ...
 ```
 - `<taxon>.fastq.gz` or `<taxon>.fastq`.
@@ -91,12 +87,12 @@ A directory containing cleaned sequencing data downloaded from public databases.
 ```
 <NGS_dataset>/
 └── 02-Downloaded_clean_data/
-    ├── <taxon1>_1_clean.paired.fq.gz
-    ├── <taxon1>_2_clean.paired.fq.gz
-    ├── <taxon1>_1_clean.unpaired.fq.gz
-    ├── <taxon1>_2_clean.unpaired.fq.gz
-    ├── <taxon2>_clean.single.fq.gz
-    ├── <taxon3>_clean.single.fq.gz
+    ├── <taxon>_1_clean.paired.fq.gz
+    ├── <taxon>_2_clean.paired.fq.gz
+    ├── <taxon>_1_clean.unpaired.fq.gz
+    ├── <taxon>_2_clean.unpaired.fq.gz
+    ├── <taxon>_clean.single.fq.gz
+    ├── <taxon>_clean.single.fq.gz
     ...    
 ```
 - `<taxon>_1_clean.paired.fq.gz` and `<taxon>_2_clean.paired.fq.gz`. File with compressed cleaned and paired sequencing data (paired-end type) in `fq.gz` format (these files will be used to make downstream analysis) .
@@ -109,12 +105,11 @@ A directory containing existing and user-provided cleaned sequencing data.
 ```
 <NGS_dataset>/
 └── 03-My_clean_data/
-    ├── <taxon4>_1_clean.paired.fq.gz
-    ├── <taxon4>_2_clean.paired.fq.gz
-    ├── <taxon4>_1_clean.unpaired.fq.gz
-    ├── <taxon4>_2_clean.unpaired.fq.gz
-    ├── <taxon5>_clean.single.fq.gz
-    ├── <taxon6>_clean.single.fq.gz
+    ├── <taxon>_1_clean.paired.fq.gz
+    ├── <taxon>_2_clean.paired.fq.gz
+    ├── <taxon>_1_clean.unpaired.fq.gz
+    ├── <taxon>_2_clean.unpaired.fq.gz
+    ├── <taxon>_clean.single.fq.gz
     ...   
 ```
 - `<taxon>_1_clean.paired.fq.gz` and `<taxon>_2_clean.paired.fq.gz`. File with user-provided compressed cleaned and paired sequencing data (paired-end type) in `fq.gz` format (these files will be used to make downstream analysis) .
@@ -183,33 +178,76 @@ A directory containing HybPiper analysis results.
 └── 07-paralogs_reports/
 ```
 ### `01-HybPiper_results` -> `01-assembled_data`
-A directory containing assembled sequence data produced by 'hybpiper assemble' command via HybPiper.
-
-- More details about output files in this directory can be found in [this wiki page of HybPiper](https://github.com/mossmatters/HybPiper/wiki/Results-and-output-files#10-hybpiper-assemble).
+A directory containing assembled sequence data produced by ['hybpiper assemble' command in HybPiper](https://github.com/mossmatters/HybPiper/wiki/Tutorial#running-multiple-samples).
+```
+01-HybPiper_results/
+└── 01-assembled_data/
+    ├── HybPiper_namelist.txt    
+    ├── <taxon>/
+    ...
+```
+- `HybPiper_namelist.txt`. A file including names as input to run the command ['hybpiper assemble'](https://github.com/mossmatters/HybPiper/wiki/Tutorial#running-multiple-samples).
+- More details about files in the output folders `<taxon>` in this directory can be found in [here](https://github.com/mossmatters/HybPiper/wiki/Results-and-output-files#10-hybpiper-assemble).    
+<br>    
 
 ### `01-HybPiper_results` -> `02-stats`
-A directory containing statistical results of the HybPiper analysis.
-- `stats_summary.txt`. File with summary of statistical results.
+A directory containing statistical results produced by ['hybpiper stats' command in HybPiper](https://github.com/mossmatters/HybPiper/wiki/Tutorial#summary-statistics) and ['hybpiper filter_by_length' command in HybPiper](https://github.com/mossmatters/HybPiper/wiki#hybpiper-filter_by_length)
+```
+01-HybPiper_results/
+└── 02-stats/
+    ├── denylist.txt   
+    ├── hybpiper_stats.tsv
+    ├── seq_lengths.tsv
+    ...
+```
+- `denylist.txt`. File including the name list of removed sequences, produced by ['hybpiper filter_by_length'](https://github.com/mossmatters/HybPiper/wiki#hybpiper-filter_by_length)
+- `hybpiper_stats.tsv`. A table in tab-separated-values format, containing statistics on the HybPiper run, produced by ['hybpiper stats'](https://github.com/mossmatters/HybPiper/wiki/Tutorial#summary-statistics)
+- `seq_lengths.tsv`. A table in tab-separated-values format, containing the lengths of each recovered gene sequence for each sample, along with the mean sequence length for each gene within the target file, produced by ['hybpiper stats'](https://github.com/mossmatters/HybPiper/wiki/Tutorial#summary-statistics)    
+<br>    
 
 ### `01-HybPiper_results` -> `03-recovery_heatmap`
-A directory containing gene recovery rate heatmaps.
-- `recovery_heatmap.png`. File with image showing gene recovery rates.
+A directory containing the heatmap of the gene recovery rate and length produced by [`hybpiper recovery_heatmap` command in HybPiper](https://github.com/mossmatters/HybPiper/wiki/Tutorial#visualizing-results).
+```
+01-HybPiper_results/
+└── 03-recovery_heatmap/
+    └── recovery_heatmap.png  
+```
+- `recovery_heatmap.png`. A heatmap image file in *.png format, depicting the length of the recovered sequence for each gene and each sample, relative to the mean length of the gene sequence references in the target file, produced by [`hybpiper recovery_heatmap`](https://github.com/mossmatters/HybPiper/wiki/Tutorial#visualizing-results).
+<br>    
 
 ### `01-HybPiper_results` -> `04-retrieved_sequences`
-A directory containing retrieved target sequences.
-- `retrieved_sequences.fasta`. File with retrieved sequences in FASTA format.
+A directory containing retrieved target sequences, produced by [`hybpiper retrieve_sequences` command in HybPiper](https://github.com/mossmatters/HybPiper/wiki/Tutorial#retrieving-sequences).   
+```
+01-HybPiper_results/
+└── 04-retrieved_sequences/
+    └── <gene>.FNA  
+```
+- `<gene>.FNA`. File with retrieved sequences in FASTA format, produced by [`hybpiper retrieve_sequences`](https://github.com/mossmatters/HybPiper/wiki/Tutorial#retrieving-sequences).    
+> **Notes:**     
+> In the HybSuite pipeline, supercontigs are automatically retrieved, including introns and exons, then supercontigs will be retrieved for downstream analysis. HybSuite doesn't support retrieving only introns or exons.
+> Since the downstream analysis needs dna sequences, so users can only retrieve dna sequences, protein sequences are not supported for the next stage and only allowed for running from stage1 to stage2. For example, you can retrieve protein sequences by running `bash HybSuite.sh --run_to_hybpiper -hybpiper_rt aa ...`.
+<br>
 
 ### `01-HybPiper_results` -> `05-filtered_sequences_by_length`
-A directory containing sequences filtered by length.
-- `filtered_sequences.fasta`. File with sequences filtered by length in FASTA format.
+A directory containing sequences filtered by length, produced by [`hybpiper filter_by_length` command in HybPiper](https://github.com/mossmatters/HybPiper/wiki#hybpiper-filter_by_length)    
+```
+01-HybPiper_results/
+└── 05-filtered_sequences_by_length/
+    └── <gene>.filtered.FNA  
+```
+- `<gene>.filtered.FNA`. A fasta file containing the filtered gene sequence from each sample in nucleotides, produced by [`hybpiper filter_by_length`](https://github.com/mossmatters/HybPiper/wiki#hybpiper-filter_by_length)
+<br>    
 
-### 01-HybPiper_results -> 06-paralogs_all_fasta
+### `01-HybPiper_results` -> `06-paralogs_all_fasta`
 A directory containing all detected paralog sequences.
 - `paralogs_sample1.fasta`. File with all detected paralog sequences in FASTA format.
+<br>
 
-### 01-HybPiper_results -> 07-paralogs_reports
+### `01-HybPiper_results` -> `07-paralogs_reports`
 A directory containing reports on paralog analysis.
 - `paralogs_report.txt`. File with report on paralog analysis.
+
+---
 
 ## `02-Alignments`
 A directory containing sequence alignment results.
