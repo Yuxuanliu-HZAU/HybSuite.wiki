@@ -5,6 +5,8 @@
     * [02-Downloaded_clean_data](https://github.com/Yuxuanliu-HZAU/HybSuite/wiki/Results-and-output-files/_edit#ngs_dataset---02-downloaded_clean_data)
     * [03-My_clean_data](https://github.com/Yuxuanliu-HZAU/HybSuite/wiki/Results-and-output-files/_edit#ngs_dataset---03-my_clean_data)
 * [00-logs_and_reports](https://github.com/Yuxuanliu-HZAU/HybSuite/wiki/Results-and-output-files/_edit#00-logs_and_reports)
+    * [logs](https://github.com/Yuxuanliu-HZAU/HybSuite/wiki/Results-and-output-files/_edit#00-logs_and_reports---logs)
+    * [reports](https://github.com/Yuxuanliu-HZAU/HybSuite/wiki/Results-and-output-files/_edit#00-logs_and_reports---reports)
 * [01-HybPiper_results](https://github.com/Yuxuanliu-HZAU/HybSuite/wiki/Results-and-output-files/_edit#01-hybpiper_results)
     * [01-assembled_data](https://github.com/Yuxuanliu-HZAU/HybSuite/wiki/Results-and-output-files/_edit#01-hybpiper_results---01-assembled_data)
     * [02-stats](https://github.com/Yuxuanliu-HZAU/HybSuite/wiki/Results-and-output-files/_edit#01-hybpiper_results---02-stats)
@@ -70,52 +72,134 @@ A directory containing raw sequencing data downloaded from NCBI in `.sra` format
 
 ### `<NGS_dataset>` -> `01-Downloaded_raw_data` -> `02-Raw-reads_fastq_gz`
 A directory containing raw sequencing data in `.fastq/.fastq.gz` format.
-- `<taxon>.fastq.gz` or `<taxon>.fastq`.
-> If the user specify the option **`-download_format`** as **`fastq`**, pigz will not be used to compress the original **`.fastq`** files to **`.fastq.gz`** files, which will produce `<taxon>.fastq` in this folder.    
-> If the user specify the option **`-download_format`** as **`fastq.gz`**, pigz will be used to compress the original **`.fastq`** files to **`.fastq.gz`** files, which will produce `<taxon>.fastq.gz` in this folder.
 ```
 <NGS_dataset>/
-├── 01-Downloaded_raw_data/
+└── 01-Downloaded_raw_data/
     └── 02-Raw-reads_fastq_gz/
         ├── <taxon1>.fastq.gz or <taxon1>.fastq
         ├── <taxon2>.fastq.gz or <taxon2>.fastq
         ├── <taxon3>.fastq.gz or <taxon3>.fastq
         ...
 ```
+- `<taxon>.fastq.gz` or `<taxon>.fastq`.
+> If the user specify the option **`-download_format`** as **`fastq`**, pigz will not be used to compress the original **`.fastq`** files to **`.fastq.gz`** files, which will produce `<taxon>.fastq` in this folder.    
+> If the user specify the option **`-download_format`** as **`fastq.gz`**, pigz will be used to compress the original **`.fastq`** files to **`.fastq.gz`** files, which will produce `<taxon>.fastq.gz` in this folder.    
+<br> 
 
 ### `<NGS_dataset>` -> `02-Downloaded_clean_data`
 A directory containing cleaned sequencing data downloaded from public databases.
-- `cleaned_sample1.fastq.gz`. File with compressed cleaned sequencing data in FASTQ format.
+```
+<NGS_dataset>/
+└── 02-Downloaded_clean_data/
+    ├── <taxon1>_1_clean.paired.fq.gz
+    ├── <taxon1>_2_clean.paired.fq.gz
+    ├── <taxon1>_1_clean.unpaired.fq.gz
+    ├── <taxon1>_2_clean.unpaired.fq.gz
+    ├── <taxon2>_clean.single.fq.gz
+    ├── <taxon3>_clean.single.fq.gz
+    ...    
+```
+- `<taxon>_1_clean.paired.fq.gz` and `<taxon>_2_clean.paired.fq.gz`. File with compressed cleaned and paired sequencing data (paired-end type) in `fq.gz` format (these files will be used to make downstream analysis) .
+- `<taxon>_1_clean.unpaired.fq.gz` and `<taxon>_2_clean.unpaired.fq.gz`. File with compressed cleaned and unpaired sequencing data (paired-end type) in `fq.gz` format.
+- `<taxon>_clean.single.fq.gz`. File with compressed cleaned sequencing data (single-end type) in `fq.gz` format (these files will be used to make downstream analysis) .    
+<br> 
 
 ### `<NGS_dataset>` -> `03-My_clean_data`
-A directory containing user-provided cleaned sequencing data.
-- `my_cleaned_sample1.fastq.gz`. File with user-provided compressed cleaned sequencing data in FASTQ format.
-    
+A directory containing existing and user-provided cleaned sequencing data.
+```
+<NGS_dataset>/
+└── 03-My_clean_data/
+    ├── <taxon4>_1_clean.paired.fq.gz
+    ├── <taxon4>_2_clean.paired.fq.gz
+    ├── <taxon4>_1_clean.unpaired.fq.gz
+    ├── <taxon4>_2_clean.unpaired.fq.gz
+    ├── <taxon5>_clean.single.fq.gz
+    ├── <taxon6>_clean.single.fq.gz
+    ...   
+```
+- `<taxon>_1_clean.paired.fq.gz` and `<taxon>_2_clean.paired.fq.gz`. File with user-provided compressed cleaned and paired sequencing data (paired-end type) in `fq.gz` format (these files will be used to make downstream analysis) .
+- `<taxon>_1_clean.unpaired.fq.gz` and `<taxon>_2_clean.unpaired.fq.gz`. File with user-provided compressed cleaned and unpaired sequencing data (paired-end type) in `fq.gz` format.
+- `<taxon>_clean.single.fq.gz`. File with user-provided compressed cleaned sequencing data (single-end type) in `fq.gz` format (these files will be used to make downstream analysis) .
+---
 
 ## `00-logs_and_reports`
 A directory containing all logs and report files generated during the run.
-- `run_log.txt`. File with log details of the execution process.
+
+```
+00-logs_and_reports/
+├── logs/
+└── reports/
+```
+
+### `00-logs_and_reports` -> `logs`
+A directory containing log files. All log files for each stage of the pipeline are written to this directory.
+```
+00-logs_and_reports/
+└── logs/
+    ├── HybSuite_Checking_<current_time>.log
+    ├── Stage1_NGS_dataset_construction_<current_time>.log
+    ├── Stage2_HybPiper_pipeline_<current_time>.log
+    ├── Stage3_Orthologs_inference_<current_time>.log
+    └── Stage4_Phylogenetic_trees_inference_<current_time>.log
+```
+- `HybSuite_Checking_<current_time>.log`. The log file produced by running the preparing stage: "HybSuite_Checking".    
+- `Stage1_NGS_dataset_construction_<current_time>.log`. The log file produced by running the stage1: "NGS_dataset_construction".   
+- `Stage2_HybPiper_pipeline_<current_time>.log`. The log file produced by running the stage2: "HybPiper_pipeline".    
+- `Stage3_Orthologs_inference_<current_time>.log`. The log file produced by running the stage3: "Orthologs_inference".     
+- `Stage4_Phylogenetic_trees_inference_<current_time>.log`. The log file produced by running the stage4: "Phylogenetic_trees_inference".      
+<br>
+
+### `00-logs_and_reports` -> `reports`
+A directory containing report files in. All report files for each step of the pipeline are written to this directory.
+```
+00-logs_and_reports/
+└── reports/
+    ├── All_Spname_list.txt
+    ├── NCBI_Spname_list.txt
+    ├── NCBI_SRR_list.txt
+    ├── Other_seqs_Spname_list.txt
+    ├── Ref_gene_name_list.txt
+    ├── Samples_coverage_for_each_locus_<OI>.tsv
+    └── Loci_coverage_for_each_sample_<OI>.tsv
+```
+- `All_Spname_list.txt`. A file that includes all sample names from your research.
+- `NCBI_Spname_list.txt`. A file that includes all sample names whose Next Generation Sequencing (NGS) raw data was downloaded from NCBI.
+- `NCBI_SRR_list.txt`. A file that includes all Sequence Read Archive (SRA) IDs used to download NGS raw data from NCBI. These SRA IDs correspond with the sample names listed in the `NCBI_Spname_list.txt` file.
+- `Other_seqs_Spname_list.txt`. A file including the names of all samples whose sequences are present in the directory pointed to by the `-other_seqs` option and are incorporated into the dataset.
+- `Ref_gene_name_list.txt`. A file including the names of all genes in the target sequences (specified by the option `-t`)
+
+---
 
 ## `01-HybPiper_results`
 A directory containing HybPiper analysis results.
+```
+01-HybPiper_results/
+├── 01-assembled_data/
+├── 02-stats/
+├── 03-recovery_heatmap/
+├── 04-retrieved_sequences/
+├── 05-filtered_sequences_by_length/
+├── 06-paralogs_all_fasta/
+└── 07-paralogs_reports/
+```
+### `01-HybPiper_results` -> `01-assembled_data`
+A directory containing assembled sequence data produced by 'hybpiper assemble' command via HybPiper.
 
-### 01-HybPiper_results -> 01-assembled_data
-A directory containing assembled sequence data.
-- `assembled_sample1.fasta`. File with assembled sequence data in FASTA format.
+- More details about output files in this directory can be found in [this wiki page of HybPiper](https://github.com/mossmatters/HybPiper/wiki/Results-and-output-files#10-hybpiper-assemble).
 
-### 01-HybPiper_results -> 02-stats
+### `01-HybPiper_results` -> `02-stats`
 A directory containing statistical results of the HybPiper analysis.
 - `stats_summary.txt`. File with summary of statistical results.
 
-### 01-HybPiper_results -> 03-recovery_heatmap
+### `01-HybPiper_results` -> `03-recovery_heatmap`
 A directory containing gene recovery rate heatmaps.
 - `recovery_heatmap.png`. File with image showing gene recovery rates.
 
-### 01-HybPiper_results -> 04-retrieved_sequences
+### `01-HybPiper_results` -> `04-retrieved_sequences`
 A directory containing retrieved target sequences.
 - `retrieved_sequences.fasta`. File with retrieved sequences in FASTA format.
 
-### 01-HybPiper_results -> 05-filtered_sequences_by_length
+### `01-HybPiper_results` -> `05-filtered_sequences_by_length`
 A directory containing sequences filtered by length.
 - `filtered_sequences.fasta`. File with sequences filtered by length in FASTA format.
 
