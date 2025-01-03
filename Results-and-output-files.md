@@ -352,6 +352,30 @@ A directory containing results produced by Paragone.
 - `01_filtered_loci_sequences/<gene_name>.filtered.FNA`. 
 - `02_alignments_mafft/<gene_name>.filtered.FNA`.
 - `03_alignments_trimal/<gene_name>.filtered.FNA`.
+<br>
+
+**Output files in RAPP directory:**
+```
+02-Alignments/
+└── RAPP/
+    ├── 01_seqs_with_only_paralog_warnings/
+        ├── gene_<gene_name>_seqs_with_only_paralog_warnings.fasta
+        └── gene_titles_list/
+            └── gene_<gene_name>_titles_seqs_with_only_paralog_warnings.txt
+    ├── 02_seqs_without_paralog_warnings/
+        ├── gene_<gene_name>_seqs_without_paralog_warnings.fasta
+        └── gene_titles_list/
+            └── gene_<gene_name>_titles_seqs_without_paralog_warnings.txt
+    ├── 03_seqs_with_single_or_multi_hit/
+        ├── multi_hit_titles
+            └── gene_<gene_name>_titles_multi_hit.txt
+        └── single_hit_titles
+            └── gene_<gene_name>_titles_single_hit.txt
+    ├── 04_alignments_mafft/
+        └── gene_<gene_name>_seqs_without_paralog_warnings.fasta
+    └── 05_alignments_trimal/
+        └── gene_<gene_name>_seqs_without_paralog_warnings.fasta
+```
 ---
 
 ## `03-Supermatrix`
