@@ -38,13 +38,13 @@
 **Assuming that:**   
 - one of the taxon names of the NGS raw data that you will use is `<taxon>`, which stands for `<taxon1>`, `<taxon2>`, `<taxon3>` ...  
 - the suffix of your output files which is specified via the option `-prefix` by the user is `<suffix>`.     
-- the gene name of your target sequences is `<gene>`, which stands for `<gene1>`, `<gene2>`, `<gene3>` ...     
+- the gene name of your target sequences is `<gene_name>`, which stands for `<gene_name1>`, `<gene_name2>`, `<gene_name3>` ...     
     
 **The specific explannation of every output file will be illustrated as follows.**    
     
 ---
 ## `<NGS_dataset>` (specified by `-d`)
-The NGS dataset directory contains raw and cleaned sequencing data.
+A directory containing Next-generation raw sequencing data downloaded from public databases, existing raw reads provided by the user, and clean data produced by Trimmomatic-0.39. 
 ```
 <NGS_dataset>/
 ├── 01-Downloaded_raw_data/
@@ -54,12 +54,16 @@ The NGS dataset directory contains raw and cleaned sequencing data.
 └── 03-My_clean_data/
 ```
 ### `<NGS_dataset>` -> `01-Downloaded_raw_data`
-Stores raw sequencing data downloaded from public databases.
+A directory containing Next-generation raw sequencing data downloaded from public databases.    
+```
+<NGS_dataset>/
+└── 01-Downloaded_raw_data/
+    ├── 01-Raw-reads_sra/
+    └── 02-Raw-reads_fastq_gz
+```
 
 ### `<NGS_dataset>` -> `01-Downloaded_raw_data` -> `01-Raw-reads_sra`
 A directory containing raw sequencing data downloaded from NCBI in `.sra` format.
-- `<taxon>.sra`. File with raw sequencing data in SRA format.
-> If the user specify the option **`-rm_sra`** as **`TRUE`**, the `.sra` files in this directory will be removed after converting them into `fastq` format.    
 ```
 <NGS_dataset>/
 └── 01-Downloaded_raw_data/
@@ -67,9 +71,12 @@ A directory containing raw sequencing data downloaded from NCBI in `.sra` format
         ├── <taxon>.sra
         ...
 ```
+- `<taxon>.sra`. File with raw sequencing data in SRA format.
+> If the user specify the option **`-rm_sra`** as **`TRUE`**, the `.sra` files in this directory will be removed after converting them into `fastq` format.    
+
 
 ### `<NGS_dataset>` -> `01-Downloaded_raw_data` -> `02-Raw-reads_fastq_gz`
-A directory containing raw sequencing data in `.fastq/.fastq.gz` format.
+A directory containing raw sequencing data in `.fastq` or `.fastq.gz` format.
 ```
 <NGS_dataset>/
 └── 01-Downloaded_raw_data/
@@ -178,7 +185,7 @@ A directory containing HybPiper analysis results.
 └── 07-paralogs_reports/
 ```
 ### `01-HybPiper_results` -> `01-assembled_data`
-A directory containing assembled sequence data produced by ['hybpiper assemble' command in HybPiper](https://github.com/mossmatters/HybPiper/wiki/Tutorial#running-multiple-samples).
+A directory containing assembled sequence data produced by [`hybpiper assemble` command in HybPiper](https://github.com/mossmatters/HybPiper/wiki/Tutorial#running-multiple-samples).
 ```
 01-HybPiper_results/
 └── 01-assembled_data/
@@ -186,23 +193,22 @@ A directory containing assembled sequence data produced by ['hybpiper assemble' 
     ├── <taxon>/
     ...
 ```
-- `HybPiper_namelist.txt`. A file including names as input to run the command ['hybpiper assemble'](https://github.com/mossmatters/HybPiper/wiki/Tutorial#running-multiple-samples).
+- `HybPiper_namelist.txt`. A file including names as input to run the command [`hybpiper assemble`](https://github.com/mossmatters/HybPiper/wiki/Tutorial#running-multiple-samples).
 - More details about files in the output folders `<taxon>` in this directory can be found in [here](https://github.com/mossmatters/HybPiper/wiki/Results-and-output-files#10-hybpiper-assemble).    
 <br>    
 
 ### `01-HybPiper_results` -> `02-stats`
-A directory containing statistical results produced by ['hybpiper stats' command in HybPiper](https://github.com/mossmatters/HybPiper/wiki/Tutorial#summary-statistics) and ['hybpiper filter_by_length' command in HybPiper](https://github.com/mossmatters/HybPiper/wiki#hybpiper-filter_by_length)
+A directory containing statistical results produced by [`hybpiper stats` command in HybPiper](https://github.com/mossmatters/HybPiper/wiki/Tutorial#summary-statistics) and [`hybpiper filter_by_length` command in HybPiper](https://github.com/mossmatters/HybPiper/wiki#hybpiper-filter_by_length)
 ```
 01-HybPiper_results/
 └── 02-stats/
     ├── denylist.txt   
     ├── hybpiper_stats.tsv
-    ├── seq_lengths.tsv
-    ...
+    └── seq_lengths.tsv
 ```
-- `denylist.txt`. File including the name list of removed sequences, produced by ['hybpiper filter_by_length'](https://github.com/mossmatters/HybPiper/wiki#hybpiper-filter_by_length)
-- `hybpiper_stats.tsv`. A table in tab-separated-values format, containing statistics on the HybPiper run, produced by ['hybpiper stats'](https://github.com/mossmatters/HybPiper/wiki/Tutorial#summary-statistics)
-- `seq_lengths.tsv`. A table in tab-separated-values format, containing the lengths of each recovered gene sequence for each sample, along with the mean sequence length for each gene within the target file, produced by ['hybpiper stats'](https://github.com/mossmatters/HybPiper/wiki/Tutorial#summary-statistics)    
+- `denylist.txt`. File including the name list of removed sequences, produced by [`hybpiper filter_by_length`](https://github.com/mossmatters/HybPiper/wiki#hybpiper-filter_by_length)
+- `hybpiper_stats.tsv`. A table in tab-separated-values format, containing statistics on the HybPiper run, produced by [`hybpiper stats`](https://github.com/mossmatters/HybPiper/wiki/Tutorial#summary-statistics)
+- `seq_lengths.tsv`. A table in tab-separated-values format, containing the lengths of each recovered gene sequence for each sample, along with the mean sequence length for each gene within the target file, produced by [`hybpiper stats`](https://github.com/mossmatters/HybPiper/wiki/Tutorial#summary-statistics)    
 <br>    
 
 ### `01-HybPiper_results` -> `03-recovery_heatmap`
@@ -220,9 +226,9 @@ A directory containing retrieved target sequences, produced by [`hybpiper retrie
 ```
 01-HybPiper_results/
 └── 04-retrieved_sequences/
-    └── <gene>.FNA  
+    └── <gene_name>.FNA  
 ```
-- `<gene>.FNA`. File with retrieved sequences in FASTA format, produced by [`hybpiper retrieve_sequences`](https://github.com/mossmatters/HybPiper/wiki/Tutorial#retrieving-sequences).    
+- `<gene_name>.FNA`. File with retrieved sequences in FASTA format, produced by [`hybpiper retrieve_sequences`](https://github.com/mossmatters/HybPiper/wiki/Tutorial#retrieving-sequences).    
 > **Notes:**     
 > In the HybSuite pipeline, supercontigs are automatically retrieved, including introns and exons, then supercontigs will be retrieved for downstream analysis. HybSuite doesn't support retrieving only introns or exons.
 > Since the downstream analysis needs dna sequences, so users can only retrieve dna sequences, protein sequences are not supported for the next stage and only allowed for running from stage1 to stage2. For example, you can retrieve protein sequences by running `bash HybSuite.sh --run_to_hybpiper -hybpiper_rt aa ...`.
@@ -233,24 +239,71 @@ A directory containing sequences filtered by length, produced by [`hybpiper filt
 ```
 01-HybPiper_results/
 └── 05-filtered_sequences_by_length/
-    └── <gene>.filtered.FNA  
+    ├── <gene_name>.filtered.FNA  
+    ...
 ```
-- `<gene>.filtered.FNA`. A fasta file containing the filtered gene sequence from each sample in nucleotides, produced by [`hybpiper filter_by_length`](https://github.com/mossmatters/HybPiper/wiki#hybpiper-filter_by_length)
+- `<gene_name>.filtered.FNA`. A fasta file containing the filtered gene sequence from each sample in nucleotides, produced by [`hybpiper filter_by_length`](https://github.com/mossmatters/HybPiper/wiki#hybpiper-filter_by_length)
 <br>    
 
 ### `01-HybPiper_results` -> `06-paralogs_all_fasta`
-A directory containing all detected paralog sequences.
-- `paralogs_sample1.fasta`. File with all detected paralog sequences in FASTA format.
+A directory containing all paralog sequences, produced by [`hybpiper paralog_retriever` command in HybPiper](https://github.com/mossmatters/HybPiper/wiki/Results-and-output-files#50-hybpiper-paralog_retriever).
+```
+01-HybPiper_results/
+└── 06-paralogs_all_fasta/
+    ├── <gene_name>_paralogs_all.fasta  
+    ...
+```
+
+- `<gene_name>_paralogs_all.fasta`. The *.fasta files for each sample/gene, containing paralog sequences if present, or the *.FNA sequence recovered by HybPiper is no paralogs were detected, produced by [`hybpiper paralog_retriever`](https://github.com/mossmatters/HybPiper/wiki/Results-and-output-files#50-hybpiper-paralog_retriever).
 <br>
 
 ### `01-HybPiper_results` -> `07-paralogs_reports`
-A directory containing reports on paralog analysis.
-- `paralogs_report.txt`. File with report on paralog analysis.
+A directory containing reports on paralog analysis, produced by [`hybpiper paralog_retriever` command in HybPiper](https://github.com/mossmatters/HybPiper/wiki/Results-and-output-files#50-hybpiper-paralog_retriever)
+```
+01-HybPiper_results/
+├── paralog_heatmap.png
+├── paralog_report.tsv  
+└── paralogs_above_threshold_report.txt
+...
+```
+- `paralogs_report.tsv`. A table in tab-separated-values format, containing the number of [long](https://github.com/mossmatters/HybPiper/wiki/Paralogs#scenerio-1-long-paralogs) sequences recovered for each gene and sample (i.e. potential paralogs if > 1), produced by [`hybpiper paralog_retriever`](https://github.com/mossmatters/HybPiper/wiki/Results-and-output-files#50-hybpiper-paralog_retriever).    
+- `paralog_heatmap.png`. A heatmap image file in *.png format, depicting the number of [long](https://github.com/mossmatters/HybPiper/wiki/Paralogs#scenerio-1-long-paralogs) sequences recovered for each gene and sample, produced by [`hybpiper paralog_retriever`](https://github.com/mossmatters/HybPiper/wiki/Results-and-output-files#50-hybpiper-paralog_retriever).   
+- `paralogs_above_threshold_report.txt`. A text file that lists 1) The number and names of genes with paralogs in a minimum percentage of samples; 2) The number and names of samples that have paralogs in a minimum percentage of genes. All genes and samples with paralogs will be reported, produced by [`hybpiper paralog_retriever`](https://github.com/mossmatters/HybPiper/wiki/Results-and-output-files#50-hybpiper-paralog_retriever).         
 
 ---
 
 ## `02-Alignments`
-A directory containing sequence alignment results.
+A directory containing sequence alignment results produced by different orthology inference methods.
+```
+02-Alignments/
+├── Filtered_all_paralogs/
+├── ParaGone-results/ (optional)
+├── Other_single_hit_seqs/ (optional)
+├── HRS/ (optional)
+├── RAPP/ (optional)
+├── LS/ (optional)
+├── MI/ (optional)
+├── MO/ (optional)
+├── RT/ (optional)
+└── 1to1/ (optional)
+...
+```
+Except for `Filtered_all_paralogs/`, all other subdirectories will only be created based on the user's settings.    
+(1) Different arguments for the option `-OI` will lead to different subdirectories in this ouput folder:    
+- `HRS/` - created when `-OI` includes number 1 (the user applies HRS orthology inference method)
+- `RAPP/` - created when `-OI` includes number 2 (the user applies RAPP orthology inference method)
+- `LS/` - created when `-OI` includes number 3 (the user applies LS orthology inference method)
+- `MI/` - created when `-OI` includes number 4 (the user applies MI orthology inference method)
+- `MO/` - created when `-OI` includes number 5 (the user applies MO orthology inference method)
+- `RT/` - created when `-OI` includes number 6 (the user applies RT orthology inference method)
+- `1to1/` - created when `-OI` includes number 7 (the user applies 1to1 orthology inference method)  
+- `ParaGone-results/` - created when `-OI` includes number 4 or 5 or 6 or 7 (the user applies MI/MO/RT/1to1 orthology inference methods)   
+More details about the interpretation of these orthology inference methods can be found [here](https://github.com/Yuxuanliu-HZAU/HybSuite/wiki/Methods#orthology-inference)   
+For example:
+- Using `-OI 12` will create HRS and RAPP directories
+- Using `-OI 1234` will create HRS, RAPP, LS and MI directories    
+    <br>  
+(2) The subdirectory `Other_single_hit_seqs` will be created only if the user specifies the directory of additional sequences using the `-other_seqs` option.
 
 ### 02-Alignments -> Filtered_all_paralogs
 A directory containing alignment results of filtered paralog sequences.
@@ -262,18 +315,6 @@ A directory containing results produced by Paragone.
 - `HybSuite_1to1_final_alignments`. A directory containing orthology group alignments produced via 1to1 algorithum which were retrieved from results produced by ParaGone.
 
 ### 02-Alignments -> HRS, RAPP, LS, MI, MO, RT, and/or 1to1
-These subdirectories will only be created based on which paralog resolution methods are selected in the -OI option number combination:
-- HRS (Homologous Region Selection) directory - created when -OI includes number 1
-- RAPP (Reciprocal Alignment Paralog Pruning) directory - created when -OI includes number 2
-- LS (Longest Sequence) directory - created when -OI includes number 3  
-- MI (Most Informative) directory - created when -OI includes number 4
-- MO (Most Overlapping) directory - created when -OI includes number 5
-- RT (Random Take) directory - created when -OI includes number 6
-- 1to1 directory - created when -OI includes number 7
-
-For example:
-- Using "-OI 12" will create HRS and RAPP directories
-- Using "-OI 1234" will create HRS, RAPP, LS and MI directories
 
 Example files in each directory:
 - `alignment_HRS.fasta` - Contains aligned sequences after applying HRS paralog resolution method
