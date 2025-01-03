@@ -226,7 +226,8 @@ A directory containing retrieved target sequences, produced by [`hybpiper retrie
 ```
 01-HybPiper_results/
 └── 04-retrieved_sequences/
-    └── <gene_name>.FNA  
+    ├── <gene_name>.FNA  
+    ...
 ```
 - `<gene_name>.FNA`. File with retrieved sequences in FASTA format, produced by [`hybpiper retrieve_sequences`](https://github.com/mossmatters/HybPiper/wiki/Tutorial#retrieving-sequences).    
 > **Notes:**     
@@ -261,10 +262,10 @@ A directory containing all paralog sequences, produced by [`hybpiper paralog_ret
 A directory containing reports on paralog analysis, produced by [`hybpiper paralog_retriever` command in HybPiper](https://github.com/mossmatters/HybPiper/wiki/Results-and-output-files#50-hybpiper-paralog_retriever)
 ```
 01-HybPiper_results/
-├── paralog_heatmap.png
-├── paralog_report.tsv  
-└── paralogs_above_threshold_report.txt
-...
+├── 07-paralogs_reports
+    ├── paralog_heatmap.png
+    ├── paralog_report.tsv  
+    └── paralogs_above_threshold_report.txt
 ```
 - `paralogs_report.tsv`. A table in tab-separated-values format, containing the number of [long](https://github.com/mossmatters/HybPiper/wiki/Paralogs#scenerio-1-long-paralogs) sequences recovered for each gene and sample (i.e. potential paralogs if > 1), produced by [`hybpiper paralog_retriever`](https://github.com/mossmatters/HybPiper/wiki/Results-and-output-files#50-hybpiper-paralog_retriever).    
 - `paralog_heatmap.png`. A heatmap image file in *.png format, depicting the number of [long](https://github.com/mossmatters/HybPiper/wiki/Paralogs#scenerio-1-long-paralogs) sequences recovered for each gene and sample, produced by [`hybpiper paralog_retriever`](https://github.com/mossmatters/HybPiper/wiki/Results-and-output-files#50-hybpiper-paralog_retriever).   
@@ -298,23 +299,41 @@ Except for `Filtered_all_paralogs/`, all other subdirectories will only be creat
 - `RT/` - created when `-OI` includes number 6 (the user applies RT orthology inference method)
 - `1to1/` - created when `-OI` includes number 7 (the user applies 1to1 orthology inference method)  
 - `ParaGone-results/` - created when `-OI` includes number 4 or 5 or 6 or 7 (the user applies MI/MO/RT/1to1 orthology inference methods)   
-More details about the interpretation of these orthology inference methods can be found [here](https://github.com/Yuxuanliu-HZAU/HybSuite/wiki/Methods#orthology-inference)   
+More details about the interpretation of these orthology inference methods can be found [here](https://github.com/Yuxuanliu-HZAU/HybSuite/wiki/Methods#orthology-inference)    
+  
 For example:
 - Using `-OI 12` will create HRS and RAPP directories
 - Using `-OI 1234` will create HRS, RAPP, LS and MI directories    
-    <br>  
+   
 (2) The subdirectory `Other_single_hit_seqs` will be created only if the user specifies the directory of additional sequences using the `-other_seqs` option.
+<br>
 
-### 02-Alignments -> Filtered_all_paralogs
-A directory containing alignment results of filtered paralog sequences.
-- `aligned_paralogs.fasta`. File with aligned paralog sequences in FASTA format.
+### `02-Alignments` -> `Filtered_all_paralogs`
+A directory containing *.fasta files for each sample/gene, containing paralog sequences which are filtered from *.fasta files in the directory `01-HybPiper_results/06-paralogs_all_fasta/` according to the minimum number of loci coverage for all samples specified by using `-gene_coverage` option and the minimum samples coverage for all loci specified by using `-sp_coverage`.
+```
+02-Alignments/
+└── Filtered_all_paralogs/
+    ├── <gene_name>_paralogs_all.fasta
+    ...
+```
+- `<gene_name>_paralogs_all.fasta`. File with aligned paralog sequences in FASTA format.    
+<br>
 
-### 02-Alignments -> ParaGone-results
+### `02-Alignments` -> `ParaGone-results`
 A directory containing results produced by Paragone. 
-- From `00_logs_and_reports` to `28_RT_final_alignments_trimmed`. More details about these output files in this folder can be found in [this wiki page](https://github.com/chrisjackson-pellicle/ParaGone/wiki/Results-and-output-files) of ParaGone.
+```
+02-Alignments/
+└── ParaGone-results/
+    ├── 00_logs_and_reports
+    ...
+    ├── 28_RT_final_alignments_trimmed
+    └── HybSuite_1to1_final_alignments
+```
+- From `00_logs_and_reports` to `28_RT_final_alignments_trimmed`. More details about these output folders can be found in [this wiki page](https://github.com/chrisjackson-pellicle/ParaGone/wiki/Results-and-output-files) of ParaGone.
+- If the user 
 - `HybSuite_1to1_final_alignments`. A directory containing orthology group alignments produced via 1to1 algorithum which were retrieved from results produced by ParaGone.
 
-### 02-Alignments -> HRS, RAPP, LS, MI, MO, RT, and/or 1to1
+### `02-Alignments` -> `HRS, RAPP, LS, MI, MO, RT, and/or 1to1`
 
 Example files in each directory:
 - `alignment_HRS.fasta` - Contains aligned sequences after applying HRS paralog resolution method
