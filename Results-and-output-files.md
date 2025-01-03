@@ -330,20 +330,28 @@ A directory containing results produced by Paragone.
     └── HybSuite_1to1_final_alignments
 ```
 - From `00_logs_and_reports` to `28_RT_final_alignments_trimmed`. More details about these output folders can be found in [this wiki page](https://github.com/chrisjackson-pellicle/ParaGone/wiki/Results-and-output-files) of ParaGone.
-- If the user 
+- If the user specifies the `-paragone_keep_files` option as `TRUE`, then the intermediate folders from `01_input_paralog_fasta` to `22_RT_stripped_names` will be kept. If the user specifies the `-paragone_keep_files` option as `FALSE`, intermediate folders will be removed.
 - `HybSuite_1to1_final_alignments`. A directory containing orthology group alignments produced via 1to1 algorithum which were retrieved from results produced by ParaGone.
 
 ### `02-Alignments` -> `HRS, RAPP, LS, MI, MO, RT, and/or 1to1`
 
-Example files in each directory:
-- `alignment_HRS.fasta` - Contains aligned sequences after applying HRS paralog resolution method
-- `alignment_RAPP.fasta` - Contains aligned sequences after applying RAPP paralog resolution method
-- `alignment_LS.fasta` - Contains aligned sequences after applying LS paralog resolution method
-- `alignment_MI.fasta` - Contains aligned sequences after applying MI paralog resolution method
-- `alignment_MO.fasta` - Contains aligned sequences after applying MO paralog resolution method
-- `alignment_RT.fasta` - Contains aligned sequences after applying RT paralog resolution method
-- `alignment_1to1.fasta` - Contains aligned sequences after applying 1to1 paralog resolution method
-
+**Output files in HRS directory:**
+```
+02-Alignments/
+└── HRS/
+    ├── 01_filtered_loci_sequences/
+        ├── <gene_name>.filtered.FNA
+        ...
+    ├── 02_alignments_mafft/
+        ├── <gene_name>.filtered.FNA
+        ...
+    └── 03_alignments_trimal/
+        ├── <gene_name>.filtered.FNA
+        ...
+```
+- `01_filtered_loci_sequences/<gene_name>.filtered.FNA`. 
+- `02_alignments_mafft/<gene_name>.filtered.FNA`.
+- `03_alignments_trimal/<gene_name>.filtered.FNA`.
 ---
 
 ## `03-Supermatrix`
