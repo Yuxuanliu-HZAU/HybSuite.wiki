@@ -413,7 +413,7 @@ A directory containing results produced by Paragone.
     ├── trimmed_<gene_name>_*.fasta
     ...
 ```
-`trimmed_<gene_name>_*.fasta`. File containing aligned, trimmed MI or MO or RT or 1to1 sequences in fasta format, produced via ParaGone and then trimmed by TrimAl.
+- `trimmed_<gene_name>_*.fasta`. File containing aligned, trimmed MI or MO or RT or 1to1 sequences in fasta format, produced via ParaGone and then trimmed by TrimAl.
 
 **Output files in the MI or MO or RT or 1to1 directory:** (PhyloPyPruner mode)    
 > Notes:
@@ -424,17 +424,31 @@ A directory containing results produced by Paragone.
     ├── phylopypruner_<gene_name>_pruned.fasta
     ...
 ```
-`phylopypruner_<gene_name>_pruned.fasta`. File containing aligned, trimmed MI or MO or RT or 1to1 sequences in fasta format, produced via PhyloPyPruner.
+- `phylopypruner_<gene_name>_pruned.fasta`. File containing aligned, trimmed MI or MO or RT or 1to1 sequences in fasta format, produced via PhyloPyPruner.
 ---
 
 ## `03-Supermatrix`
 A directory containing supermatrix construction results produced by different orthology inference methods specified by the user.    
-    
+```
+03-Supermatrix/
+└── HRS, RAPP, LS, MI, MO, RT, and/or 1to1
+```
+
 ### 03-Supermatrix -> HRS, RAPP, LS, MI, MO, RT, and/or 1to1
 Contains related supermatrix results for each orthology inference method.
 > Notes:
 > In order to explain the output files in a more understandable way, in the following contents, `<OI>` will be used to stand for one of the 7 orthorlogy inference methods (HRS/RAPP/LS/MI/MO/RT/1to1) in Hybsuite pipeline.
 - `supermatrix_1to1.nex`. File with supermatrix for 1to1 strategy in NEXUS format.
+```
+03-Supermatrix/
+└── HRS, RAPP, LS, MI, MO, RT, and/or 1to1
+    ├── AMAS_reports_<OI>_raw.table
+    ├── AMAS_reports_<OI>_final.table
+    ├── HybSuite_<OI>.fasta
+    ├── List-Final_alignments_for_concatenation.txt
+    ├── List-Removed_alignments_for_concatenation.txt
+    └── partition.txt
+```
 
 ---
 
