@@ -377,19 +377,19 @@ A directory containing results produced by Paragone.
         └── gene_<gene_name>_seqs_without_paralog_warnings.fasta
 ```
 `01_seqs_with_only_paralog_warnings/`:      
-- `gene_<gene_name>_seqs_with_only_paralog_warnings.fasta`.    
-- `gene_titles_list/`.      
+- `gene_<gene_name>_seqs_with_only_paralog_warnings.fasta`. File with gene sequences with paralog warnings flagged by HybPiper.     
+- `gene_titles_list/gene_<gene_name>_titles_seqs_with_only_paralog_warnings.txt`. File with titles of gene sequences with paralog warnings flagged by HybPiper.       
 
 `02_seqs_without_paralog_warnings/`:   
-- `gene_<gene_name>_seqs_without_paralog_warnings.fasta`. 
-- `gene_titles_list/`.    
+- `gene_<gene_name>_seqs_without_paralog_warnings.fasta`. File with gene sequences without paralog warnings flagged by HybPiper.   
+- `gene_titles_list/`.  File with titles of gene sequences without paralog warnings flagged by HybPiper.     
 
-`03_seqs_with_single_or_multi_hit/`   
-- `multi_hit_titles/`.   
-- `single_hit_titles/`   
+`03_seqs_with_single_or_multi_hit/`:     
+- `multi_hit_titles/gene_<gene_name>_titles_multi_hit.txt`. File with titles of supercontigs composed of more than 1 hit.     
+- `single_hit_titles/gene_<gene_name>_titles_single_hit.txt`. File with titles of supercontigs composed of single hit.   
 
 `04_alignments_mafft/`
-- `gene_<gene_name>_seqs_without_paralog_warnings.fasta`. 
+- `gene_<gene_name>_seqs_without_paralog_warnings.fasta`. File with one gene's RAPP alignments.(After multi sequence alignment)
 
 `05_alignments_trimal/`
 - `gene_<gene_name>_seqs_without_paralog_warnings.fasta`.
