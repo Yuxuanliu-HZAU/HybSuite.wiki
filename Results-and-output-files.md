@@ -388,19 +388,52 @@ A directory containing results produced by Paragone.
 - `multi_hit_titles/gene_<gene_name>_titles_multi_hit.txt`. File with titles of supercontigs composed of more than 1 hit.     
 - `single_hit_titles/gene_<gene_name>_titles_single_hit.txt`. File with titles of supercontigs composed of single hit.   
 
-`04_alignments_mafft/`
-- `gene_<gene_name>_seqs_without_paralog_warnings.fasta`. File with one gene's RAPP alignments.(After multi sequence alignment)
+`04_alignments_mafft/`:
+- `gene_<gene_name>_seqs_without_paralog_warnings.fasta`. File containing RAPP alignments of a single gene from various taxa (after multi-sequence alignment).
 
-`05_alignments_trimal/`
-- `gene_<gene_name>_seqs_without_paralog_warnings.fasta`.
+`05_alignments_trimal/`:
+- `gene_<gene_name>_seqs_without_paralog_warnings.fasta`. File containing RAPP alignments of a single gene from various taxa, trimmed by TrimAl.
+<br>
 
+**Output files in LS directory:**    
+```
+02-Alignments/
+└── LS/
+    ├── phylopypruner_<gene_name>_pruned.fasta
+    ...
+```
+- `phylopypruner_<gene_name>_pruned.fasta`. Orthology group alignments produced by [PhyloPyPruner](https://pypi.org/project/phylopypruner/).
+
+**Output files in the MI or MO or RT or 1to1 directory:** (ParaGone mode)    
+> Notes:
+> **"ParaGone mode"** means the user includes the character 'a' in the parameter of the `-OI` option to use ParaGone to optionally carry out one or several of the 4 orthology inference methods (MI/MO/RT/1to1).
+```
+02-Alignments/
+└── MI or MO or RT or 1to1/
+    ├── trimmed_<gene_name>_*.fasta
+    ...
+```
+`trimmed_<gene_name>_*.fasta`. File containing aligned, trimmed MI or MO or RT or 1to1 sequences in fasta format, produced via ParaGone and then trimmed by TrimAl.
+
+**Output files in the MI or MO or RT or 1to1 directory:** (PhyloPyPruner mode)    
+> Notes:
+> **"PhyloPyPruner mode"** means the user includes the character 'b' in the parameter of the `-OI` option to use PhyloPypruner to optionally carry out one or several of the 4 orthology inference methods (MI/MO/RT/1to1).
+```
+02-Alignments/
+└── MI or MO or RT or 1to1/
+    ├── phylopypruner_<gene_name>_pruned.fasta
+    ...
+```
+`phylopypruner_<gene_name>_pruned.fasta`. File containing aligned, trimmed MI or MO or RT or 1to1 sequences in fasta format, produced via PhyloPyPruner.
 ---
 
 ## `03-Supermatrix`
-Directory for supermatrix construction results.
-
+A directory containing supermatrix construction results produced by different orthology inference methods specified by the user.    
+    
 ### 03-Supermatrix -> HRS, RAPP, LS, MI, MO, RT, and/or 1to1
-Contains supermatrix files for different strategies.
+Contains related supermatrix results for each orthology inference method.
+> Notes:
+> In order to explain the output files in a more understandable way, in the following contents, `<OI>` will be used to stand for one of the 7 orthorlogy inference methods (HRS/RAPP/LS/MI/MO/RT/1to1) in Hybsuite pipeline.
 - `supermatrix_1to1.nex`. File with supermatrix for 1to1 strategy in NEXUS format.
 
 ---
