@@ -23,7 +23,6 @@ This page provides the full options and parameters for each subcommand, along wi
 ```
 bash <the path to HybSuite.sh> -h/--help
 ```
-<br>
 
 ## 1. General Options
 
@@ -39,6 +38,7 @@ bash <the path to HybSuite.sh> -h/--help
 | `-conda1 <STRING>` | Conda environment for r, python, etc. | - |
 | `-conda2 <STRING>` | Conda environment for ParaGone | - |
 | `-skip <0/1/2/3>` | Skip specified steps of the HybSuite pipeline | - |
+<br>
 
 ## 2. Thread Options
 
@@ -57,6 +57,7 @@ bash <the path to HybSuite.sh> -h/--help
 | `-nt_raxmlng <NUM>` | Threads for RAxML-NG | 10 |
 | `-nt_astral <NUM>` | Threads for ASTRAL-Ⅲ | 10 |
 | `-nt_wastral <NUM>` | Threads for wASTRAL | 10 |
+<br>
 
 ## 3. Stage Options
 
