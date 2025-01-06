@@ -2,21 +2,21 @@
 - [2.0 Thread Options](https://github.com/Yuxuanliu-HZAU/HybSuite/wiki/Full-pipeline-parameters#20-thread-options)   
 - [3.0 Stage Options](https://github.com/Yuxuanliu-HZAU/HybSuite/wiki/Full-pipeline-parameters#30-stage-options) 
   - [3.1 Stage 1 Options](https://github.com/Yuxuanliu-HZAU/HybSuite/wiki/Full-pipeline-parameters#31-stage-1-options)
-    - [3.1.1 General Options](https://github.com/Yuxuanliu-HZAU/HybSuite/wiki/Full-pipeline-parameters#311-general-options)
-    - [3.1.2 Trimmomatic Options](https://github.com/Yuxuanliu-HZAU/HybSuite/wiki/Full-pipeline-parameters#312-trimmomatic-options)
+    - [3.1.1 General Options](https://github.com/Yuxuanliu-HZAU/HybSuite/wiki/Full-pipeline-parameters#general-options)
+    - [3.1.2 Trimmomatic Options](https://github.com/Yuxuanliu-HZAU/HybSuite/wiki/Full-pipeline-parameters#trimmomatic-options)
   - [3.2 Stage 2 Options](https://github.com/Yuxuanliu-HZAU/HybSuite/wiki/Full-pipeline-parameters#32-stage-2-options)
-    - [3.2.1 General Options](https://github.com/Yuxuanliu-HZAU/HybSuite/wiki/Full-pipeline-parameters#321-general-options)
-    - [3.2.2 HybPiper Options](https://github.com/Yuxuanliu-HZAU/HybSuite/wiki/Full-pipeline-parameters#322-hybpiper-options)
+    - [3.2.1 General Options](https://github.com/Yuxuanliu-HZAU/HybSuite/wiki/Full-pipeline-parameters#general-options)
+    - [3.2.2 HybPiper Options](https://github.com/Yuxuanliu-HZAU/HybSuite/wiki/Full-pipeline-parameters#hybpiper-options)
   - [3.3 Stage 3 Options](https://github.com/Yuxuanliu-HZAU/HybSuite/wiki/Full-pipeline-parameters#33-stage-3-options)
-    - [3.3.1 General Options](https://github.com/Yuxuanliu-HZAU/HybSuite/wiki/Full-pipeline-parameters#331-general-options)
-    - [3.3.2 ParaGone Options](https://github.com/Yuxuanliu-HZAU/HybSuite/wiki/Full-pipeline-parameters#332-paragone-options)
-    - [3.3.3 MAFFT Options](https://github.com/Yuxuanliu-HZAU/HybSuite/wiki/Full-pipeline-parameters#333-mafft-options)
+    - [3.3.1 General Options](https://github.com/Yuxuanliu-HZAU/HybSuite/wiki/Full-pipeline-parameters#general-options)
+    - [3.3.2 ParaGone Options](https://github.com/Yuxuanliu-HZAU/HybSuite/wiki/Full-pipeline-parameters#paragone-options)
+    - [3.3.3 MAFFT Options](https://github.com/Yuxuanliu-HZAU/HybSuite/wiki/Full-pipeline-parameters#mafft-options)
   - [3.4 Stage 4 Options](https://github.com/Yuxuanliu-HZAU/HybSuite/wiki/Full-pipeline-parameters#34-stage-4-options)
-    - [3.4.1 IQ-TREE Options](https://github.com/Yuxuanliu-HZAU/HybSuite/wiki/Full-pipeline-parameters#341-iq-tree-options)
-    - [3.4.2 RAxML Options](https://github.com/Yuxuanliu-HZAU/HybSuite/wiki/Full-pipeline-parameters#342-raxml-options)
-    - [3.4.3 RAxML-NG Options](https://github.com/Yuxuanliu-HZAU/HybSuite/wiki/Full-pipeline-parameters#343-raxml-ng-options)
-    - [3.4.4 ASTRAL-Ⅲ Options](https://github.com/Yuxuanliu-HZAU/HybSuite/wiki/Full-pipeline-parameters#344-astral-%E2%85%B2-options)
-    - [3.4.5 wASTRAL Options](https://github.com/Yuxuanliu-HZAU/HybSuite/wiki/Full-pipeline-parameters#345-wastral-options)
+    - [3.4.1 IQ-TREE Options](https://github.com/Yuxuanliu-HZAU/HybSuite/wiki/Full-pipeline-parameters#iq-tree-options)
+    - [3.4.2 RAxML Options](https://github.com/Yuxuanliu-HZAU/HybSuite/wiki/Full-pipeline-parameters#raxml-options)
+    - [3.4.3 RAxML-NG Options](https://github.com/Yuxuanliu-HZAU/HybSuite/wiki/Full-pipeline-parameters#raxml-ng-options)
+    - [3.4.4 ASTRAL-Ⅲ Options](https://github.com/Yuxuanliu-HZAU/HybSuite/wiki/Full-pipeline-parameters#astral-%E2%85%B2-options)
+    - [3.4.5 wASTRAL Options](https://github.com/Yuxuanliu-HZAU/HybSuite/wiki/Full-pipeline-parameters#wastral-options)
 ---
 
 This page provides the full options and parameters for each subcommand, along with additional explanations and links where necessary. The available subcommands can be viewed using the command:    
@@ -62,7 +62,7 @@ bash <the path to HybSuite.sh> -h/--help
 
 ### 3.1 Stage 1 Options
 
-- #### 3.1.1 General Options
+- #### General Options
 
 | Option | Description | Default |
 |--------|-------------|---------|
@@ -70,7 +70,7 @@ bash <the path to HybSuite.sh> -h/--help
 | `-rm_sra <TRUE/FALSE>` | Remove SRA format data after conversion | FALSE |
 | `-my_raw_data <DIR>` | Directory for your own NGS raw data (Absolute Path) | - |
 
-- #### 3.1.2 Trimmomatic Options
+- #### Trimmomatic Options
 
 | Option | Description | Default |
 |--------|-------------|---------|
@@ -82,13 +82,13 @@ bash <the path to HybSuite.sh> -h/--help
 
 ### 3.2 Stage 2 Options
 
-- #### 3.2.1 General Options
+- #### General Options
 
 | Option | Description | Default |
 |--------|-------------|---------|
 | `-eas_dir <DIR>` | hybpiper assemble results directory | `<output directory>/01-HybPiper_results/01-assemble` |
 
-- #### 3.2.2 HybPiper Options
+- #### HybPiper Options
 
 | Option | Description | Default |
 |--------|-------------|---------|
@@ -98,7 +98,7 @@ bash <the path to HybSuite.sh> -h/--help
 
 ### 3.3 Stage 3 Options
 
-- #### 3.3.1 General Options
+- #### General Options
 
 | Option | Description | Default |
 |--------|-------------|---------|
@@ -106,7 +106,7 @@ bash <the path to HybSuite.sh> -h/--help
 | `-tree <NUM>` | Phylogenetic tree construction software (1:IQ-TREE etc.) | - |
 | `-other_seqs <DIR>` | Directory for other single-copy sequences | - |
 
-- #### 3.3.2 ParaGone Options
+- #### ParaGone Options
 
 | Option | Description | Default |
 |--------|-------------|---------|
@@ -115,7 +115,7 @@ bash <the path to HybSuite.sh> -h/--help
 | `-paragone_treeshrink_q_value <NUM>` | TreeShrink q value | 0.05 |
 | `-paragone_cutoff_value <NUM>` | Internal branch length threshold | 0.3 |
 
-- #### 3.3.3 MAFFT Options
+- #### MAFFT Options
 
 | Option | Description | Default |
 |--------|-------------|---------|
@@ -126,21 +126,21 @@ bash <the path to HybSuite.sh> -h/--help
 
 ### 3.4 Stage 4 Options
 
-- #### 3.4.1 IQ-TREE Options
+- #### IQ-TREE Options
 
 | Option | Description | Default |
 |--------|-------------|---------|
 | `-iqtree_bb <NUM>` | Bootstrap replicates | 1000 |
 | `iqtree_partition <TRUE/FALSE>` | Whether to specify the partition file for running IQ-TREE | TRUE |
 
-- #### 3.4.2 RAxML Options
+- #### RAxML Options
 | Option | Description | Default |
 |--------|-------------|---------|
 | `-raxml_bb <NUM>` | Bootstrap replicates | 1000 |
 | `-raxml_m` | Specify the evolution model to run RAxML | GTRGAMMA |
 | `-raxml_constraint_tree <DIR>` | Constraint tree directory | - |
 
-- #### 3.4.3 RAxML-NG Options
+- #### RAxML-NG Options
 
 | Option | Description | Default |
 |--------|-------------|---------|
@@ -148,9 +148,17 @@ bash <the path to HybSuite.sh> -h/--help
 | `-rng_force <TRUE/FALSE>` | Ignore thread warnings | FALSE |
 | `-rng_constraint_tree <DIR>` | Constraint tree directory | - |
 
-- #### 3.4.4 ASTRAL-Ⅲ Options
+- #### ASTRAL-Ⅲ Options
 
 | Option | Description | Default |
 |--------|-------------|---------|
 | `-run_astral_step1 <TRUE/FALSE>` | Whether to skip RAxML single gene tree construction | TRUE |
 | `-run_astral_step2 <TRUE/FALSE>` | whether to skip rerooting single gene trees | TRUE |
+
+- #### wASTRAL Options   
+
+| Option | Description | Default |
+|--------|-------------|---------|
+| `-wastral_mode <1/2/3/4>` | Running mode of wASTRAL<br>`1`: hybrid weighting<br>`2`: support only<br>`3`: length only<br>`4`: unweighted | 1 |
+| `-wastral_R <NUM>` | Number of initial rounds of placements | 4 |
+| `-wastral_S <NUM>` | Number of rounds of subsampling per exploration step | 4 |
