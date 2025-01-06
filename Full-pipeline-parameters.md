@@ -1,6 +1,6 @@
-- [1.0 General Options](https://github.com/Yuxuanliu-HZAU/HybSuite/wiki/Full-pipeline-parameters/10-general-options) 
-- [2.0 Thread Options](https://github.com/Yuxuanliu-HZAU/HybSuite/wiki/Full-pipeline-parameters#20-thread-options)   
-- [3.0 Stage Options](https://github.com/Yuxuanliu-HZAU/HybSuite/wiki/Full-pipeline-parameters#30-stage-options) 
+- [1. General Options](https://github.com/Yuxuanliu-HZAU/HybSuite/wiki/Full-pipeline-parameters/1-general-options) 
+- [2. Thread Options](https://github.com/Yuxuanliu-HZAU/HybSuite/wiki/Full-pipeline-parameters#2-thread-options)   
+- [3. Stage Options](https://github.com/Yuxuanliu-HZAU/HybSuite/wiki/Full-pipeline-parameters#3-stage-options) 
   - [3.1 Stage 1 Options](https://github.com/Yuxuanliu-HZAU/HybSuite/wiki/Full-pipeline-parameters#31-stage-1-options)
     - [3.1.1 General Options](https://github.com/Yuxuanliu-HZAU/HybSuite/wiki/Full-pipeline-parameters#general-options)
     - [3.1.2 Trimmomatic Options](https://github.com/Yuxuanliu-HZAU/HybSuite/wiki/Full-pipeline-parameters#trimmomatic-options)
@@ -25,7 +25,7 @@ bash <the path to HybSuite.sh> -h/--help
 ```
 <br>
 
-## 1.0 General Options
+## 1. General Options
 
 | Option | Description | Default |
 |--------|-------------|---------|
@@ -40,7 +40,7 @@ bash <the path to HybSuite.sh> -h/--help
 | `-conda2 <STRING>` | Conda environment for ParaGone | - |
 | `-skip <0/1/2/3>` | Skip specified steps of the HybSuite pipeline | - |
 
-## 2.0 Thread Options
+## 2. Thread Options
 
 | Option | Description | Default |
 |--------|-------------|---------|
@@ -58,7 +58,7 @@ bash <the path to HybSuite.sh> -h/--help
 | `-nt_astral <NUM>` | Threads for ASTRAL-Ⅲ | 10 |
 | `-nt_wastral <NUM>` | Threads for wASTRAL | 10 |
 
-## 3.0 Stage Options
+## 3. Stage Options
 
 ### 3.1 Stage 1 Options
 
