@@ -47,10 +47,10 @@ bash <the path to HybSuite.sh> -h/--help
 | `-nt` | Thread configuration modes for running the HybSuite Pipeline.<br>`AUTO`: HybSuite will automatically determine the optimal number of threads for running each software and stage to ensure efficient and secure execution of the entire process.<br> `<Num>`: Once the user specify this option as a number, HybSuite will run all specified softwares and stages with the same specified number of threads. | 10 |
 | `-nt_fasterq_dump <NUM>` | Threads for fasterq-dump | 10 |
 | `-nt_pigz <NUM>` | Threads for pigz | 10 |
-| `-nt_trimmomatic <NUM>` | Threads for Trimmomatic | 10 |
+| `-nt_trimmomatic <NUM>` | Threads for Trimmomatic-0.39 | 10 |
 | `-nt_hybpiper <NUM>` | Threads for HybPiper | 10 |
 | `-nt_paragone <NUM>` | Threads for ParaGone | 10 |
-| `-nt_mafft <NUM>` | Threads for mafft | 10 |
+| `-nt_mafft <NUM>` | Threads for MAFFT | 10 |
 | `-nt_modeltest_ng <NUM>` | Threads for ModelTest-NG | 10 |
 | `-nt_raxml <NUM>` | Threads for RAxML | 10 |
 | `-nt_iqtree <NUM>` | Threads for IQ-TREE | 10 |
@@ -160,6 +160,7 @@ bash <the path to HybSuite.sh> -h/--help
 
 | Option | Description | Default |
 |--------|-------------|---------|
+| `-wastral_dir <DIR>` | The pathway to the `ASTER-master/bin/wastral`.<br> `ASTER-master`is the directory of the installed software wASTRAL.<br> (Install wASTRAL following this [page](https://github.com/chaoszhang/ASTER/blob/master/tutorial/wastral.md)) | 4 |
 | `-wastral_mode <1/2/3/4>` | Running mode of wASTRAL<br>`1`: hybrid weighting<br>`2`: support only<br>`3`: length only<br>`4`: unweighted | 1 |
 | `-wastral_R <NUM>` | Number of initial rounds of placements | 4 |
 | `-wastral_S <NUM>` | Number of rounds of subsampling per exploration step | 4 |
