@@ -22,22 +22,22 @@
 * [03-Supermatrix](https://github.com/Yuxuanliu-HZAU/HybSuite/wiki/Results-and-output-files#03-supermatrix)
     * [HRS, RAPP, LS, MI, RT, and/or 1to1](https://github.com/Yuxuanliu-HZAU/HybSuite/wiki/Results-and-output-files#03-supermatrix---hrs-rapp-ls-mi-mo-rt-andor-1to1)
 * [04-ModelTest-NG](https://github.com/Yuxuanliu-HZAU/HybSuite/wiki/Results-and-output-files#04-modeltest-ng)
-    * [HRS, RAPP, LS, MI, RT, and/or 1to1]()
+    * [HRS, RAPP, LS, MI, RT, and/or 1to1](https://github.com/Yuxuanliu-HZAU/HybSuite/wiki/Results-and-output-files/#04-modeltest-ng---hrs-rapp-ls-mi-mo-rt-andor-1to1)
 * [05-Concatenated_trees](https://github.com/Yuxuanliu-HZAU/HybSuite/wiki/Results-and-output-files#05-concatenated_trees)
-    * [HRS, RAPP, LS, MI, RT, and/or 1to1]()
-        * [IQTREE](), [RAxML](), and/or [RAxML-NG]()
+    * [HRS, RAPP, LS, MI, RT, and/or 1to1](https://github.com/Yuxuanliu-HZAU/HybSuite/wiki/Results-and-output-files/#05-Concatenated_trees---hrs-rapp-ls-mi-mo-rt-andor-1to1)
+        * [IQTREE](https://github.com/Yuxuanliu-HZAU/HybSuite/wiki/Results-and-output-files/#05-concatenated_trees---hrs-rapp-ls-mi-mo-rt-andor-1to1---iqtree), [RAxML](https://github.com/Yuxuanliu-HZAU/HybSuite/wiki/Results-and-output-files/#05-concatenated_trees---hrs-rapp-ls-mi-mo-rt-andor-1to1---raxml), and/or [RAxML-NG](https://github.com/Yuxuanliu-HZAU/HybSuite/wiki/Results-and-output-files/#05-concatenated_trees---hrs-rapp-ls-mi-mo-rt-andor-1to1---raxml-ng)
 * [06-Coalescent-based_trees](https://github.com/Yuxuanliu-HZAU/HybSuite/wiki/Results-and-output-files#06-coalescent-based_trees)
-    * [HRS, RAPP, LS, MI, RT, and/or 1to1]()
-        * [01-gene_trees]()
-        * [02-rerooted_gene_trees]()
-        * [03-combined_gene_trees]()
-        * [04-ASTRAL_final_trees](), and/or [04-wASTRAL_final_trees]()
-        * [05-PhyParts_PieCharts]()
+    * [HRS, RAPP, LS, MI, RT, and/or 1to1](https://github.com/Yuxuanliu-HZAU/HybSuite/wiki/Results-and-output-files/#06-Coalescent-based_trees---hrs-rapp-ls-mi-mo-rt-andor-1to1)
+        * [01-gene_trees](https://github.com/Yuxuanliu-HZAU/HybSuite/wiki/Results-and-output-files/#06-coalescent-based_trees---hrs-rapp-ls-mi-mo-rt-andor-1to1---01-gene_trees)
+        * [02-rerooted_gene_trees](https://github.com/Yuxuanliu-HZAU/HybSuite/wiki/Results-and-output-files/#06-coalescent-based_trees---hrs-rapp-ls-mi-mo-rt-andor-1to1---02-rerooted_gene_trees)
+        * [03-combined_gene_trees](https://github.com/Yuxuanliu-HZAU/HybSuite/wiki/Results-and-output-files/#06-coalescent-based_trees---hrs-rapp-ls-mi-mo-rt-andor-1to1---03-combined_gene_trees)
+        * [04-ASTRAL_final_trees](https://github.com/Yuxuanliu-HZAU/HybSuite/wiki/Results-and-output-files/#06-coalescent-based_trees---hrs-rapp-ls-mi-mo-rt-andor-1to1---04-ASTRAL_final_trees), and/or [04-wASTRAL_final_trees](https://github.com/Yuxuanliu-HZAU/HybSuite/wiki/Results-and-output-files/#06-coalescent-based_trees---hrs-rapp-ls-mi-mo-rt-andor-1to1---04-wASTRAL_final_trees)
+        * [05-PhyParts_PieCharts](https://github.com/Yuxuanliu-HZAU/HybSuite/wiki/Results-and-output-files/#06-coalescent-based_trees---hrs-rapp-ls-mi-mo-rt-andor-1to1---05-phyparts_piecharts)
 ---      
   
 **Assuming that:**   
 - one of the taxon names of the NGS raw data that you will use is `<taxon>`, which stands for `<taxon1>`, `<taxon2>`, `<taxon3>` ...  
-- the suffix of your output files which is specified via the option `-prefix` by the user is `<suffix>`.     
+- the prefix of your output files which is specified via the option `-prefix` by the user is `<prefix>`.     
 - the gene name of your target sequences is `<gene_name>`, which stands for `<gene_name1>`, `<gene_name2>`, `<gene_name3>` ...     
     
 **The specific explannation of every output file will be illustrated as follows.**    
@@ -494,7 +494,7 @@ A directory containing ModelTest-NG results for the supermatrix concatenated fro
 ---
 
 ## `05-Concatenated_trees`
-Directory for concatenated trees results.
+A directory containing concatenated trees results.
 ```
 05-Concatenated_trees/
 └── HRS, RAPP, LS, MI, MO, RT, and/or 1to1
@@ -502,12 +502,8 @@ Directory for concatenated trees results.
 ```
 
 ### `05-Concatenated_trees` -> `HRS, RAPP, LS, MI, MO, RT, and/or 1to1`
-A directory containing concatenated tree results for a specific <OI> dataset, optionally created using IQ-TREE, RAxML, or RAxML-NG.
-```
-05-Concatenated_trees/
-└── HRS, RAPP, LS, MI, MO, RT, and/or 1to1
-    └── IQTREE, RAxML, and/or RAxML-NG
-```
+A directory containing concatenated tree results for a specific <OI> dataset, optionally created using IQ-TREE, RAxML, or RAxML-NG.   
+
 ### `05-Concatenated_trees` -> `HRS, RAPP, LS, MI, MO, RT, and/or 1to1` -> `IQTREE`
 A directory containing IQ-TREE results and final rooted trees.
 - `IQTREE_<prefix>_<OI>.*`. IQ-TREE output files.
@@ -569,11 +565,12 @@ A directory containing the final species tree for the `<OI>` dataset, generated 
 - `RAxML_*.wASTRAL_<prefix>_<OI>_bl.tre`. Files containing RAxML results for recalculating branch lengths of the species tree inferred by wASTRAL.
 
 ### `06-Coalescent-based_trees` -> `HRS, RAPP, LS, MI, MO, RT, and/or 1to1` -> `05-PhyParts_PieCharts`
-A directory containing visualizing results generated by PhyParts.
-If the user chooses to run ASTRAL-III, the following files will be outputted in this directory:
-- `ASTRAL_PhyParts.*` Files containing the PhyParts output files (more details can be found [here](https://bitbucket.org/blackrim/phyparts/src/master/)).
-- `ASTRAL_PhyPartsPieCharts_<prefix>_<OI>.svg` The visualization of concordance and conflict between gene trees and the species tree, generated by [PhyPartsPieCharts](https://github.com/mossmatters/phyloscripts/tree/master/phypartspiecharts).
+A directory containing visualizing results generated by PhyParts.    
+If the user chooses to run ASTRAL-III, the following files will be outputted in this directory:    
+- `ASTRAL_PhyParts.*`. Files containing the PhyParts output files (more details can be found [here](https://bitbucket.org/blackrim/phyparts/src/master/)).   
+- `ASTRAL_PhyPartsPieCharts_<prefix>_<OI>.svg`. The visualization of concordance and conflict between gene trees and the species tree, generated by [PhyPartsPieCharts](https://github.com/mossmatters/phyloscripts/tree/master/phypartspiecharts).
 <br>
-If the user chooses to run wASTRAL, the following files will be outputted in this directory:
-- `wASTRAL_PhyParts.*` Files containing the PhyParts output files (more details can be found [here](https://bitbucket.org/blackrim/phyparts/src/master/)).
-- `wASTRAL_PhyPartsPieCharts_<prefix>_<OI>.svg` The visualization of concordance and conflict between gene trees and the species tree, generated by [PhyPartsPieCharts](https://github.com/mossmatters/phyloscripts/tree/master/phypartspiecharts).
+
+If the user chooses to run wASTRAL, the following files will be outputted in this directory:    
+- `wASTRAL_PhyParts.*`. Files containing the PhyParts output files (more details can be found [here](https://bitbucket.org/blackrim/phyparts/src/master/)).    
+- `wASTRAL_PhyPartsPieCharts_<prefix>_<OI>.svg`. The visualization of concordance and conflict between gene trees and the species tree, generated by [PhyPartsPieCharts](https://github.com/mossmatters/phyloscripts/tree/master/phypartspiecharts).
