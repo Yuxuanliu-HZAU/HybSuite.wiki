@@ -31,13 +31,13 @@ bash <the path to HybSuite.sh> -h/--help
 | `-h, --help` | Display help information | - |
 | `-v, --version` | Display version number | - |
 | `-i <DIR>` | Set input directory (must include one of two lists)(Absolute Path) | - |
-| `-o <DIR>` | Set output directory | `<input directory>/05-HybSuite-Results` |
-| `-d <DIR>` | Set database directory | `<output directory>/NGS_database` |
+| `-o <DIR>` | Set output directory | `<input directory>/HybSuite_results` |
+| `-d <DIR>` | Set database directory | `<output directory>/NGS_dataset` |
 | `-t <DIR>` | Set absolute path of HybPiper target file | - |
 | `-prefix <STRING>` | Prefix for output files | HybSuite |
 | `-conda1 <STRING>` | Conda environment for r, python, etc. | - |
 | `-conda2 <STRING>` | Conda environment for ParaGone | - |
-| `-skip <0/1/2/3>` | Skip specified steps of the HybSuite pipeline | - |
+| `-skip <0/1/2/3>` | Skip specified steps of the HybSuite pipeline:<br> `0`: Skip running the stage of `HybSuite_checking`<br> `1`: Skip running `hybpiper stats`, `hybpiper recovery_heatmap`, `hybpiper retrieve_sequences`, `hybpiper filter_by_length`, and `hybpiper paralog_retriever`.<br> `2`: Skip adding other single copy orthology sequences<br> `3`: Skip running ParaGone | - |
 <br>
 
 ## 2. Thread Options
