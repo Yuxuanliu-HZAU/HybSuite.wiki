@@ -434,49 +434,90 @@ A directory containing supermatrix construction results produced by different or
 └── HRS, RAPP, LS, MI, MO, RT, and/or 1to1
 ```
 
-### 03-Supermatrix -> HRS, RAPP, LS, MI, MO, RT, and/or 1to1
-Contains related supermatrix results for each orthology inference method.
+### `03-Supermatrix` -> `HRS, RAPP, LS, MI, MO, RT, and/or 1to1`
+A directory containing related supermatrix results for each orthology inference method.
 > Notes:
 > In order to explain the output files in a more understandable way, in the following contents, `<OI>` will be used to stand for one of the 7 orthorlogy inference methods (HRS/RAPP/LS/MI/MO/RT/1to1) in Hybsuite pipeline.
-- `supermatrix_1to1.nex`. File with supermatrix for 1to1 strategy in NEXUS format.
 ```
 03-Supermatrix/
 └── HRS, RAPP, LS, MI, MO, RT, and/or 1to1
+    ├── <prefix>_<OI>.fasta
     ├── AMAS_reports_<OI>_raw.table
     ├── AMAS_reports_<OI>_final.table
-    ├── HybSuite_<OI>.fasta
-    ├── List-Final_alignments_for_concatenation.txt
     ├── List-Removed_alignments_for_concatenation.txt
+    ├── List-Final_alignments_for_concatenation.txt
     └── partition.txt
 ```
+- `<prefix>_<OI>.fasta`. The concatenated supermatrix file for orthology groups infered by <OI> method.
+- `AMAS_reports_<OI>_raw.table`. File with reports about every alignments in `<output directory>/02-Alignments/<OI>`, produced by [AMAS](https://github.com/marekborowiec/AMAS).
+- `AMAS_reports_<OI>_final.table`. File with reports about final filtered alignments for concatenation and the supermatrix `<prefix>_<OI>.fasta`, produced by [AMAS](https://github.com/marekborowiec/AMAS).
+- `List-Final_alignments_for_concatenation.txt`.  File listing the alignment filenames for final concatenation.
+- `List-Removed_alignments_for_concatenation.txt`.  File listing the removed alignment filenames during the filtering process 
+> **filtering process:** Alignments without parsimony-informative sites and with low samples coverage are removed.
 
 ---
 
 ## `04-ModelTest-NG`
-Directory for model testing results.
+A directory containing ModelTest-NG results for each orthology inference method
 
-### 04-ModelTest-NG -> HRS, RAPP, LS, MI, MO, RT, and/or 1to1
-Contains model test results for different datasets.
-- `modeltest_1to1.txt`. File with model test results for 1to1 dataset.
+### `04-ModelTest-NG` -> `HRS, RAPP, LS, MI, MO, RT, and/or 1to1`
+A directory containing ModelTest-NG results for the supermatrix concatenated from orthology groups using an orthology inference method.
+```
+04-ModelTest-NG/
+└── HRS, RAPP, LS, MI, MO, RT, and/or 1to1
+    └── <prefix>_modeltest.*
+```
+- `<prefix>_modeltest.*`. Files with model ModelTest-NG results.
 
 ---
 
 ## `05-Concatenated_trees`
-Directory for concatenated tree construction results.
+Directory for concatenated trees results.
+```
+05-Concatenated_trees/
+└── HRS, RAPP, LS, MI, MO, RT, and/or 1to1
+    └── IQTREE, RAxML, and/or RAxML-NG
+```
 
-### 05-Concatenated_trees -> HRS, RAPP, LS, MI, MO, RT, and/or 1to1
-Contains concatenated tree results for different datasets.
-- `concatenated_tree_1to1.tre`. File with concatenated tree results for 1to1 dataset.
+### `05-Concatenated_trees` -> `HRS, RAPP, LS, MI, MO, RT, and/or 1to1`
+A directory containing concatenated tree results for a specific <OI> dataset, optionally created using IQ-TREE, RAxML, or RAxML-NG.
+```
+05-Concatenated_trees/
+└── HRS, RAPP, LS, MI, MO, RT, and/or 1to1
+    └── IQTREE, RAxML, and/or RAxML-NG
+```
+### `05-Concatenated_trees` -> `HRS, RAPP, LS, MI, MO, RT, and/or 1to1` -> `IQTREE`
+A directory containing IQ-TREE results and final rooted trees.
+- `IQTREE_<prefix>_<OI>.*`. IQ-TREE output files.
+- `IQTREE_rr_<prefix>_<OI>.tre`. The treefile with branch lengths, bootstrap values, and rerooted from IQ-TREE results.
 
-### 05-Concatenated_trees -> HRS, RAPP, LS, MI, MO, RT, and/or 1to1 -> IQTREE, RAxML, and/or RAxML-NG
-Contains phylogenetic trees constructed using different software.
-- `RAxML_tree_1to1.tre`. File with phylogenetic tree constructed using RAxML for 1to1 dataset.
+### `05-Concatenated_trees` -> `HRS, RAPP, LS, MI, MO, RT, and/or 1to1` -> `RAxML`
+A directory containing IQ-TREE results and final rooted trees.
+- `RAxML_*.<prefix>_<OI>.*`. RAxML output files.
+- `RAxML_rr_<prefix>_<OI>.tre`. The treefile with branch lengths, bootstrap values, and rerooted from RAxML results.
+
+### `05-Concatenated_trees` -> `HRS, RAPP, LS, MI, MO, RT, and/or 1to1` -> `RAxML-NG`
+A directory containing IQ-TREE results and final rooted trees.
+- `RAxML-NG_<prefix>_<OI>.raxml.*`. RAxML-NG output files.
+- `RAxML-NG_rr_<prefix>_<OI>.tre`. The treefile with branch lengths, bootstrap values, and rerooted from RAxML results.
 
 ---
 
 ## `06-Coalescent-based_trees`   
-Directory for species tree inference results.
+A directory containing species tree inference results (coalescent-based_trees results).
+```
+06-Coalescent-based_trees/
+└── HRS, RAPP, LS, MI, MO, RT, and/or 1to1
+    ├── 01-gene_trees
+    ├── 02-rerooted_gene_trees
+    ├── 03-combined_gene_trees
+    ├── 04-ASTRAL_final_trees or 04-wASTRAL_final_trees
+    ├── 05-PhyParts_PieCharts
+    ├── Final_ASTRAL_gene_list.txt
+    ├── gene_with_lt_5_seqs.txt
+    └── gene_with_mt_5_seqs.txt
 
+```
 ### 06-Coalescent-based_trees -> HRS, RAPP, LS, MI, MO, RT, and/or 1to1    
 Contains species tree analysis results for different datasets.
 - `species_tree_1to1.tre`. File with species tree for 1to1 dataset.
