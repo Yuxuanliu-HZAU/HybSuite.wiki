@@ -1,4 +1,4 @@
-- [1. General Options](https://github.com/Yuxuanliu-HZAU/HybSuite/wiki/Full-pipeline-parameters/1-general-options) 
+- [1. General Options](https://github.com/Yuxuanliu-HZAU/HybSuite/wiki/Full-pipeline-parameters#1-general-options) 
 - [2. Thread Options](https://github.com/Yuxuanliu-HZAU/HybSuite/wiki/Full-pipeline-parameters#2-thread-options)   
 - [3. Options for running stage 1 to 4](https://github.com/Yuxuanliu-HZAU/HybSuite/wiki/Full-pipeline-parameters#3-options-for-running-stage-1-to-4) 
   - [3.1 Stage 1 Options](https://github.com/Yuxuanliu-HZAU/HybSuite/wiki/Full-pipeline-parameters#31-stage-1-options)
