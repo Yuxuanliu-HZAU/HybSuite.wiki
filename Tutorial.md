@@ -48,7 +48,7 @@ The outgroup species names in this analysis.
 taxon1
 ```
 ---
-### Existing raw reads (optinal)
+### Existing raw reads (optional)
 If `My_Spname.txt` is provided in the `<input directory>`, the user should specify the local directory of the raw data in fastq/fastq.gz format with the option `-my_raw_data`     
 > **Note:** Every raw data file's name (without suffix) should correspond with the species name in `My_Spname.txt`. **Paired-end and single-end data are both allowed**.    
 > For example, if the species `taxon` exists in `My_Spname.txt`, the filename of its existing raw data should be:    
