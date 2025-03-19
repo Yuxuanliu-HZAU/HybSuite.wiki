@@ -29,7 +29,6 @@ Before running this script, it's better to stay in the base conda environment.
 conda activate base
 bash HybSuite-master/Install_all_dependencies.sh -conda1 <conda1_environment_name> -conda2 <conda2_environment_name>
 ```
----
 ### Method 2: Install dependencies manually
 If you fail to install some dependencies when running `Install_all_dependencies.sh`, then it is more advisable to install dependencies manually. Just follow the following steps:      
 #### (1) Recommended step-by-step commands to install dependencies in the `conda1` environment (specified by `<conda1_environment_name>`):     
@@ -64,7 +63,7 @@ conda activate <conda2_environment_name>
 conda install conda-forge::mamba -y
 mamba install bioconda::paragone -y
 ``` 
- 
+---
 ## 3. Dependencies
 
 #### (1) Dependencies for `conda1` environment
