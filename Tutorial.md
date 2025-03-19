@@ -1,7 +1,7 @@
 # Welcome to the HybSuite Tutorial!
 * [1. HybSuite Pipeline Input](https://github.com/Yuxuanliu-HZAU/HybSuite/wiki/Tutorial#1-hybsuite-pipeline-input)
 * [2. HybSuite Command Modes](https://github.com/Yuxuanliu-HZAU/HybSuite/wiki/Tutorial#2-hybsuite-command-usages)
-* [3. Choosing HybSuite options]()
+* [3. Configuring HybSuite Parameters](https://github.com/Yuxuanliu-HZAU/HybSuite/wiki/Tutorial#3-configuring-hybsuite-parameters)
 
 ## 1. HybSuite Pipeline Input
 ### The input folder (necessary)
