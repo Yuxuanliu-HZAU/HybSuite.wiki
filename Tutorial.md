@@ -1,10 +1,18 @@
 # Welcome to the HybSuite Tutorial!
-## HybSuite Pipeline Input
-### 1.The input folder (mandatory)
-Containing necessary input `.txt` files.  
-The absolute path to the input folder (`<input directory>`) needs to be specified by the parameter `-i`.
+* [1. HybSuite Pipeline Input]()
+* [2. HybSuite Command Modes]()
+* [3. Choosing HybSuite options]()
 
-### 2.Textfiles in the input folder (mandatory)
+## 1. HybSuite Pipeline Input
+### The input folder (necessary)
+Containing necessary input `.txt` files.     
+Textfiles in the following should be optionally or necessarily provided in the input folder. The absolute path to the input folder (`<input_directory>`) needs to be specified by the parameter `-i` and the structure of the input folder should be:    
+```
+<input_directory>/
+├── SRR_Spname.txt (optional)
+├── My_Spname.txt (optional)
+└── Outgroup.txt (necessary)
+```  
 
 #### **(1) Species names lists for two sources of raw reads**       
 
@@ -30,9 +38,8 @@ taxon1
 taxon2
 taxon3
 ```  
-  
 
-#### **(2) Outgroup names list** (mandatory)   
+#### **(2) Outgroup names list** (necessary)   
 The outgroup species names in this analysis.  
   - **File**: **`Outgroup.txt`** (the number of outgroups is not limited).     
   > **Note:** Outgroup names in `Outgroup.txt` should exist in the `SRR_Spname.txt` or `My_Spname.txt`.    
@@ -40,18 +47,20 @@ The outgroup species names in this analysis.
 ```
 taxon1
 ```
-  
-### 3.Existing raw reads (optinal)
+---
+### Existing raw reads (optinal)
 If `My_Spname.txt` is provided in the `<input directory>`, the user should specify the local directory of the raw data in fastq/fastq.gz format with the option `-my_raw_data`     
 > **Note:** Every raw data file's name (without suffix) should correspond with the species name in `My_Spname.txt`. **Paired-end and single-end data are both allowed**.    
 > For example, if the species `taxon` exists in `My_Spname.txt`, the filename of its existing raw data should be:    
 > - for **paired-end data**: `taxon_1.fq.gz` and `taxon_2.fq.gz`     
 > - for **single-end data**: `taxon.fq.gz`
 > - The suffix can be **`fq.gz` or `.fq` or `.fastq.gz` or `.fastq`.**    
-
-### 4.Target sequences (mandatory)
+---
+### Target sequences (necessary)
 - The required format of target sequences file is nearly as the same as the one for [HybPiper](https://github.com/mossmatters/HybPiper).      
-- The only one different thing is that as for the target sequence file for Hybsuite, the gene name for a target sequence of should be placed immediately after the final hyphen (`-`) in the line, as shown in the `Reference.fasta` for [the test dataset](https://github.com/Yuxuanliu-HZAU/HybSuite/wiki/Test-dataset#1-files-in-input):      
+- The only one different thing is that as for the target sequence file for Hybsuite, the gene name for a target sequence of should be placed immediately after the final hyphen (`-`) in the line, as shown in the `Reference.fasta` for [the test dataset](https://github.com/Yuxuanliu-HZAU/HybSuite/wiki/Test-dataset#1-files-in-input):
+- You can check more details [here](https://github.com/mossmatters/HybPiper#target-sequences) to edit your target file.
+      
 ```
 >Elaeagnus-pungens-4471
 AATGTCATCCAGGATAAATATCGGTTGGAAGCTGCAAATACTGACTGGATGAACAAGTAC
@@ -66,4 +75,35 @@ CAGAGACTGCCTCCATTGTCAACTGATCCCAACAGATGCGAGCGTGCATTTGTTGGAAAC
 ACGATAGGTCAAGCAAATGGTGTGTACGACAAGCCAATCGATCTCCGATTCTGTGATTAC
 ...
 ```
-You can check more details [here](https://github.com/mossmatters/HybPiper#target-sequences) to edit your target file.
+---
+
+## 2. HybSuite Command Usages
+The HybSuite pipeline consists of five sequential stages. To execute the pipeline up to a specific stage, use the corresponding subcommand as follows:   
+
+### Full Pipeline Execution
+To run the entire pipeline:
+```  
+bash HybSuite.sh --full_pipeline [options]...
+```
+
+### Partial Pipeline Execution
+To run the pipeline up to a specific stage, use the following subcommands:   
+#### (1) Run until finishing stage 1
+```  
+bash HybSuite.sh --run_to_stage1 [options]...
+```
+
+#### (2) Run until finishing stage 1-2
+```
+bash HybSuite.sh --run_to_stage2 [options]...
+```
+
+#### (3) Run until finishing stage 1-3
+```
+bash HybSuite.sh --run_to_stage3 [options]...
+```
+
+#### (4) Run until finishing stage 1-4
+```
+bash HybSuite.sh --run_to_stage4 [options]...
+```
