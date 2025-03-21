@@ -111,7 +111,7 @@ bash HybSuite.sh --run_to_stage4 [options]...
 ## 3. Configuring HybSuite Parameters
 In order to obtain high-quality phylogenomics results, HybSuite offers around 100 parameters to self-define your bioinformatic process. So before running HybSuite, please make sure that you choose correct and needed options and specify correct arguments for your options.     
 
-#### Necessary parameteres
+### a. Necessary parameteres    
 When running HybSuite, the following parameters must be specified:  (if no, HybSuite will exit in the process)  
 ```
 -i <DIR>                             Absolute path to <input_directory>                                                                                                                                
@@ -123,3 +123,61 @@ When running HybSuite, the following parameters must be specified:  (if no, HybS
  - The option `-o` should be provided and specified with the absolute path to the <output_directory>. All of the results and output files will be saved in this directory. More details about the output files and folders can be found [here](https://github.com/Yuxuanliu-HZAU/HybSuite/wiki/Results-and-output-files).
  - If you choose to run until at least stage 2 (using all subcommands except for `--run_to_stage1`), the option `-t` should be provided and specified with the absolute path to the target file.
  - Besides, `-conda1` option must be provided to specify with the `<conda1_environment_name>`. (if you choose to use ParaGone in the process, please offer the conda environment name `<conda1_environment_name>` with the option `-conda2`)
+
+ - Example for runnning code:
+```
+bash HybSuite.sh --full_pipeline \
+-i <input_directory> \
+-o <output_directory> \
+-t <target_file> \
+-conda1 <conda1_environment_name>
+```
+
+### b. Key parameteres   
+
+#### (1) Threads number
+
+```
+=== Global Thread Control ===
+  -nt <INT|AUTO>                       Global thread setting (Default: AUTO)
+``` 
+ - Option `-nt` can be provided and specified to set the global thread number for running HybSuite. If this option is specified with `AUTO`, HybSuite will detect and use the most recommended thread number of your server for running HybSuite.
+
+```
+=== Wrapped Softwares Thread Control ===
+  -nt_fasterq_dump <INT>               fasterq-dump threads (Default: 1)
+  -nt_pigz <INT>                       pigz compression threads (Default: 1)
+  -nt_trimmomatic <INT>                Trimmomatic threads (Default: 1)
+  -nt_hybpiper <INT>                   HybPiper threads (Default: 1)
+  -nt_paragone <INT>                   ParaGone threads (Default: 1)
+  -nt_phylopypruner <INT>              PhyloPyPruner threads (Default: 1)
+  -nt_mafft <INT>                      MAFFT threads (Default: 1)
+  -nt_modeltest_ng <INT>               ModelTest-NG threads (Default: 1)
+  -nt_iqtree <INT>                     IQ-TREE threads (Default: 1)
+  -nt_raxml_ng <INT>                   RAxML-NG threads (Default: 1)
+  -nt_raxml <INT>                      RAxML threads (Default: 1)
+  -nt_astral <INT>                     ASTRAL-III threads (Default: 1)
+  -nt_wastral <INT>                    wASTRAL threads (Default: 1)
+```
+ - These options above can be provided and specified to set the thread number for running wrapped softwares in HybSuite.
+ - Example for runnning code: ([necessary parameters] include '-i', '-o', '-t', '-conda1', which have been discussed)
+```
+bash HybSuite.sh --full_pipeline \
+[necessary parameters] \
+-nt 8
+```
+
+#### (2) Number of samples to run in parallel
+```
+=== Number of samples to run in parallel ===
+  -process <INT|all>                   Number of samples to run in parallel (Default: 1)                                                                                                                                  
+                                       "all" means running all samples concurrently (be cautious to set this option)                                                                                                                                 
+```
+ - Option `-process` can be provided and specified to set the number of samples to run in parallel (for example, downloading one or more raw data files from NCBI in one batch rather than downloading data one by one in a conventional loop), which can improve the running efficiency. 
+ - If this option is specified with `all`, HybSuite will run all of the samples in parallel (this will lead to a strain on the server's computing resources, please be cautious about choosing it).
+- Example for runnning code: ([necessary parameters] include '-i', '-o', '-t', '-conda1', which have been discussed)
+```
+bash HybSuite.sh --full_pipeline \
+[necessary parameters] \
+-process 8
+```
