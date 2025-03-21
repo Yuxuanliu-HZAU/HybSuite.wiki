@@ -183,3 +183,20 @@ bash HybSuite.sh --full_pipeline \
 ```
 
 #### (3) Stages control
+```
+=== Stages control ===
+  -skip_stage <STR>                    Skip specific stages (Format: "0123" or "012")
+                                       0="HybSuite checking" 1="Stage 1", 2="Stage 2", 3="Stage 3", 4="Stage 4"
+```
+ - To skip the stages that have already been run, option `-skip_stage` can be specified.
+ - Before running the stage 1-4, HybSuite will check dependencies, input files and your option settings, using `-skip_stage 0` can skip the checking stage.
+ - You can also skip other stages by adding the corresponding numbers to the argument for this option.
+
+### (4) Orthology inference method control
+```
+=== Orthology Inference Method Control ===
+  -OI <1-7|a|b|all>                    Ortholog inference methods: (one or more of them can be chosen)
+                                       1=HRS, 2=RAPP, 3=LS, 4=MI, 5=MO, 6=RT, 7=1to1
+                                       a=PhyloPyPruner, b=ParaGone (Default: 1)
+```
+ - 
