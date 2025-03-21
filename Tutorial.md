@@ -111,7 +111,7 @@ bash HybSuite.sh --run_to_stage4 [options]...
 ## 3. Configuring HybSuite Parameters
 In order to obtain high-quality phylogenomics results, HybSuite offers around 100 parameters to self-define your bioinformatic process. So before running HybSuite, please make sure that you choose correct and needed options and specify correct arguments for your options.     
 
-### a. Necessary parameteres    
+### a. Necessary parameters    
 When running HybSuite, the following parameters must be specified:  (if no, HybSuite will exit in the process)  
 ```
 -i <DIR>                             Absolute path to <input_directory>                                                                                                                                
@@ -192,7 +192,7 @@ bash HybSuite.sh --full_pipeline \
  - Before running the stage 1-4, HybSuite will check dependencies, input files and your option settings, using `-skip_stage 0` can skip the checking stage.
  - You can also skip other stages by adding the corresponding numbers to the argument for this option.
 
-### (4) Orthology inference method control
+#### (4) Orthology inference method control
 ```
 === Orthology Inference Method Control ===
   -OI <1-7|a|b|all>                    Ortholog inference methods: (one or more of them can be chosen)
