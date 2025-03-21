@@ -135,7 +135,7 @@ bash HybSuite.sh --full_pipeline \
 
 ### b. Key parameteres   
 
-#### (1) Threads number
+#### (1) Thread control
 
 ```
 === Global Thread Control ===
@@ -160,7 +160,7 @@ bash HybSuite.sh --full_pipeline \
   -nt_wastral <INT>                    wASTRAL threads (Default: 1)
 ```
  - These options above can be provided and specified to set the thread number for running wrapped softwares in HybSuite.
- - Example for runnning code: ([necessary parameters] include '-i', '-o', '-t', '-conda1', which have been discussed)
+ - Example for runnning code: ([necessary parameters] include `-i`, `-o`, `-t`, `-conda1`, which have been discussed below)
 ```
 bash HybSuite.sh --full_pipeline \
 [necessary parameters] \
@@ -175,9 +175,11 @@ bash HybSuite.sh --full_pipeline \
 ```
  - Option `-process` can be provided and specified to set the number of samples to run in parallel (for example, downloading one or more raw data files from NCBI in one batch rather than downloading data one by one in a conventional loop), which can improve the running efficiency. 
  - If this option is specified with `all`, HybSuite will run all of the samples in parallel (this will lead to a strain on the server's computing resources, please be cautious about choosing it).
-- Example for runnning code: ([necessary parameters] include '-i', '-o', '-t', '-conda1', which have been discussed)
+ - Example for runnning code: ([necessary parameters] include `-i`, `-o`, `-t`, `-conda1`, which have been discussed below)
 ```
 bash HybSuite.sh --full_pipeline \
 [necessary parameters] \
 -process 8
 ```
+
+#### (3) Stages control
