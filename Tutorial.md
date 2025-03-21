@@ -51,9 +51,9 @@ taxon1
 ### Existing raw reads (optional)
 If `My_Spname.txt` is provided in the `<input directory>`, the user should specify the local directory of the raw data in fastq/fastq.gz format with the option `-my_raw_data`     
 > **Note:** Every raw data file's name (without suffix) should correspond with the species name in `My_Spname.txt`. **Paired-end and single-end data are both allowed**.    
-> For example, if the species `taxon` exists in `My_Spname.txt`, the filename of its existing raw data should be:    
-> - for **paired-end data**: `taxon_1.fq.gz` and `taxon_2.fq.gz`     
-> - for **single-end data**: `taxon.fq.gz`
+> For example, if the species `Rosa_chinensis` exists in `My_Spname.txt`, the filename of its existing raw data should be:    
+> - for **paired-end data**: `Rosa_chinensis_1.fq.gz` and `Rosa_chinensis_2.fq.gz`     
+> - for **single-end data**: `Rosa_chinensis.fq.gz`
 > - The suffix can be **`fq.gz` or `.fq` or `.fastq.gz` or `.fastq`.**    
 ---
 ### Target sequences (necessary)
@@ -109,4 +109,17 @@ bash HybSuite.sh --run_to_stage4 [options]...
 ```
 ---
 ## 3. Configuring HybSuite Parameters
+In order to obtain high-quality phylogenomics results, HybSuite offers around 100 parameters to self-define your bioinformatic process. So before running HybSuite, please make sure that you choose correct and needed options and specify correct arguments for your options.     
 
+#### Necessary parameteres
+When running HybSuite, the following parameters must be specified:  (if no, HybSuite will exit in the process)  
+```
+-i <DIR>                             Absolute path to <input_directory>                                                                                                                                
+-o <DIR>                             Absolute path to <output_directory> (Default: <input_dir>/HybSuite_results)                                                                                                              
+-t <FILE>                            Absolute path to the target file for data assembly
+-conda1 <ENV>                        Conda environment for main tools
+```
+ - The option `-i` should be provided and specified with the absolute path to the <input_directory>. (what is <input_directory>? see the contents discussed above [here](https://github.com/Yuxuanliu-HZAU/HybSuite/wiki/Tutorial#the-input-folder-necessary))
+ - The option `-o` should be provided and specified with the absolute path to the <output_directory>. All of the results and output files will be saved in this directory. More details about the output files and folders can be found [here](https://github.com/Yuxuanliu-HZAU/HybSuite/wiki/Results-and-output-files).
+ - If you choose to run until at least stage 2 (using all subcommands except for `--run_to_stage1`), the option `-t` should be provided and specified with the absolute path to the target file.
+ - Besides, `-conda1` option must be provided to specify with the `<conda1_environment_name>`. (if you choose to use ParaGone in the process, please offer the conda environment name `<conda1_environment_name>` with the option `-conda2`)
