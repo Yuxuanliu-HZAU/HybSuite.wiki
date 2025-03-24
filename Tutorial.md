@@ -109,7 +109,7 @@ bash HybSuite.sh --run_to_stage4 [options]...
 ```
 ---
 ## 3. Configuring HybSuite Parameters
-In order to obtain high-quality phylogenomics results, HybSuite offers around 100 parameters to self-define your bioinformatic process. So before running HybSuite, please make sure that you choose correct and needed options and specify correct arguments for your options.     
+In order to obtain high-quality phylogenomics results, HybSuite offers around 100 parameters to self-define your bioinformatic process. So before running HybSuite, please make sure that you have chosen correct and needed options and specify correct arguments for your options.     
 
 ### a. Necessary parameters    
 When running HybSuite, the following parameters must be specified:  (if no, HybSuite will exit in the process)  
@@ -135,68 +135,83 @@ bash HybSuite.sh --full_pipeline \
 
 ### b. Key parameteres   
 
-#### (1) Thread control
+#### (1) Input data   
 
 ```
-=== Global Thread Control ===
-  -nt <INT|AUTO>                       Global thread setting (Default: AUTO)
+-my_raw_data <DIR>                   Directory containing user-provided raw data
+-other_seqs <DIR>                    Additional sequences directory (e.g. PAFTOL data)
+```
+- If you have your own raw data in your server, option `-my_raw_data` must be provided and specified to set the absolute path to the directory containing user-provided raw data in FASTQ or FASTQ.GZ format and meanwhile, record the corresponding sample names in `My_Spname.txt` in the `<input_directory>`. The filenames in the directory specified by `-my_raw_data` should be: (`<taxon>` is the samples names in `My_Spname.txt`)     
+  - **Paired-end:** `<taxon>_1.fastq` + `<taxon>_2.fastq` or `<taxon>_1.fq.gz` + `<taxon>_2.fq.gz`    
+  - **Single-end:** `<taxon>.fastq` or `<taxon>.fq.gz`
+- If you tend to add additional sequences to your dataset, option `-other_seqs` can be provided to set the absolute path to the directory containing prepared sequence files in FASTA format. Additional sequences can be ones downloaded from public platform such as PAFTOL(https://www.kew.org/science/our-science/projects/plant-and-fungal-trees-of-life), NCBI(https://www.ncbi.nlm.nih.gov/) and others, or assembled and retrieved via other tools such as [aTRAM](https://github.com/juliema/aTRAM) and [HybPhyloMaker](https://github.com/tomas-fer/HybPhyloMaker).
+
+#### (2) Threads control
+
+```
+-nt <INT|AUTO>                       Global threads setting (Default: AUTO)
 ``` 
  - Option `-nt` can be provided and specified to set the global thread number for running HybSuite. If this option is specified with `AUTO`, HybSuite will detect and use the most recommended thread number of your server for running HybSuite.
 
 ```
-=== Wrapped Softwares Thread Control ===
-  -nt_fasterq_dump <INT>               fasterq-dump threads (Default: 1)
-  -nt_pigz <INT>                       pigz compression threads (Default: 1)
-  -nt_trimmomatic <INT>                Trimmomatic threads (Default: 1)
-  -nt_hybpiper <INT>                   HybPiper threads (Default: 1)
-  -nt_paragone <INT>                   ParaGone threads (Default: 1)
-  -nt_phylopypruner <INT>              PhyloPyPruner threads (Default: 1)
-  -nt_mafft <INT>                      MAFFT threads (Default: 1)
-  -nt_modeltest_ng <INT>               ModelTest-NG threads (Default: 1)
-  -nt_iqtree <INT>                     IQ-TREE threads (Default: 1)
-  -nt_raxml_ng <INT>                   RAxML-NG threads (Default: 1)
-  -nt_raxml <INT>                      RAxML threads (Default: 1)
-  -nt_astral <INT>                     ASTRAL-III threads (Default: 1)
-  -nt_wastral <INT>                    wASTRAL threads (Default: 1)
+-nt_fasterq_dump <INT>               fasterq-dump threads (Default: 1)
+-nt_pigz <INT>                       pigz compression threads (Default: 1)
+-nt_trimmomatic <INT>                Trimmomatic threads (Default: 1)
+-nt_hybpiper <INT>                   HybPiper threads (Default: 1)
+-nt_paragone <INT>                   ParaGone threads (Default: 1)
+-nt_phylopypruner <INT>              PhyloPyPruner threads (Default: 1)
+-nt_mafft <INT>                      MAFFT threads (Default: 1)
+-nt_modeltest_ng <INT>               ModelTest-NG threads (Default: 1)
+-nt_iqtree <INT>                     IQ-TREE threads (Default: 1)
+-nt_raxml_ng <INT>                   RAxML-NG threads (Default: 1)
+-nt_raxml <INT>                      RAxML threads (Default: 1)
+-nt_astral <INT>                     ASTRAL-III threads (Default: 1)
+-nt_wastral <INT>                    wASTRAL threads (Default: 1)
 ```
  - These options above can be provided and specified to set the thread number for running wrapped softwares in HybSuite.
- - Example for runnning code: ([necessary parameters] include `-i`, `-o`, `-t`, `-conda1`, which have been discussed below)
+ - Example for runnning code: (`[necessary_parameters]` include `-i`, `-o`, `-t`, `-conda1`, which have been discussed below)
 ```
 bash HybSuite.sh --full_pipeline \
-[necessary parameters] \
+[necessary_parameters] \
 -nt 8
 ```
 
-#### (2) Number of samples to run in parallel
+#### (3) Number of samples to run in parallel
 ```
-=== Number of samples to run in parallel ===
-  -process <INT|all>                   Number of samples to run in parallel (Default: 1)                                                                                                                                  
-                                       "all" means running all samples concurrently (be cautious to set this option)                                                                                                                                 
+-process <INT|all>                   Number of samples to run in parallel (Default: 1)                                                                                                                                  
+                                     "all" means running all samples concurrently (be cautious to set this option)                                                                                                                                 
 ```
  - Option `-process` can be provided and specified to set the number of samples to run in parallel (for example, downloading one or more raw data files from NCBI in one batch rather than downloading data one by one in a conventional loop), which can improve the running efficiency. 
  - If this option is specified with `all`, HybSuite will run all of the samples in parallel (this will lead to a strain on the server's computing resources, please be cautious about choosing it).
  - Example for runnning code: ([necessary parameters] include `-i`, `-o`, `-t`, `-conda1`, which have been discussed below)
 ```
 bash HybSuite.sh --full_pipeline \
-[necessary parameters] \
+[necessary_parameters] \
 -process 8
 ```
 
-#### (3) Stages control
+#### (4) Stages control
 ```
-=== Stages control ===
-  -skip_stage <STR>                    Skip specific stages (Format: "0123" or "012")
-                                       0="HybSuite checking" 1="Stage 1", 2="Stage 2", 3="Stage 3", 4="Stage 4"
+-skip_stage <STR>                    Skip specific stages (Format: "0123" or "012")
+                                     0="HybSuite checking" 1="Stage 1", 2="Stage 2", 3="Stage 3", 4="Stage 4"
 ```
  - To skip the stages that have already been run, option `-skip_stage` can be specified.
  - Before running the stage 1-4, HybSuite will check dependencies, input files and your option settings, using `-skip_stage 0` can skip the checking stage.
  - You can also skip other stages by adding the corresponding numbers to the argument for this option.
 
-#### (4) Orthology inference method control
+#### (5) Orthology inference methods control
 ```
-=== Orthology Inference Method Control ===
-  -OI <1-7|a|b|all>                    Ortholog inference methods: (one or more of them can be chosen)
-                                       1=HRS, 2=RAPP, 3=LS, 4=MI, 5=MO, 6=RT, 7=1to1
-                                       a=PhyloPyPruner, b=ParaGone (Default: 1)
+-OI <1-7|a|b|all>                    Ortholog inference methods: (one or more of them can be chosen)
+                                     1=HRS, 2=RAPP, 3=LS, 4=MI, 5=MO, 6=RT, 7=1to1
+                                     a=PhyloPyPruner, b=ParaGone (Default: 1)
 ```
- - 
+ - Option `-OI` is used to specify the orthology inference methods used in the pipeline. You can specify one or more methods by adding the corresponding numbers and specify `a` or `b` to apply [PhyloPyPruner](https://pypi.org/project/phylopypruner/) or [ParaGone](https://github.com/chrisjackson-pellicle/ParaGone) to execute orthology inference algorithums.
+
+#### (6) Phylogenetic trees inference methods control
+```
+-tree <1-5|all>                      Tree-building methods:
+                                     1=IQ-TREE, 2=RAxML, 3=RAxML-NG, 4=ASTRAL-III, 5=wASTRAL
+```
+ - Option `-tree` is used to specify the softwares used in the stage 5. You can specify one or more softwares to reconstruct phylogenetic trees. For example, you can use `-tree 134` to apply IQ-TREE and RAxML-NG to reconstruct concatenation-based trees, along with ASTRAL-III to reconstruct coalsecent-based trees.
+
+#### (7) 
