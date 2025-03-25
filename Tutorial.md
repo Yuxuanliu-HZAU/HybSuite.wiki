@@ -111,7 +111,7 @@ bash HybSuite.sh --run_to_stage4 [options]...
 ## 3. Configuring HybSuite Parameters
 To achieve high-quality phylogenomic results, HybSuite provides approximately 100 customizable parameters to tailor your bioinformatic workflow. Before running HybSuite, ensure that you have selected the appropriate options and specified the correct arguments for your analysis.     
 
-### a. Required parameters    
+### a. Required Parameters    
 The following parameters must be specified when running HybSuite (failure to do so will cause HybSuite to exit during execution): 
 ```
 -i <DIR>                             Absolute path to <input_directory>                                                                                                                                
@@ -156,12 +156,12 @@ bash HybSuite.sh --full_pipeline \
   - Public platforms like [PAFTOL](https://www.kew.org/science/our-science/projects/plant-and-fungal-trees-of-life) or [NCBI](https://www.ncbi.nlm.nih.gov/).
   - Assembled sequences from tools like [aTRAM](https://github.com/juliema/aTRAM) or [HybPhyloMaker](https://github.com/tomas-fer/HybPhyloMaker).  
 - **File naming:** Sequence files should be named as `<taxon>.fasta`. 
-- **Supported FASTA formats (one of the two in the following):
+- **Supported FASTA formats (one of the two in the following):**
 - **Format 1 (PAFTOL-style):** The annotation line for each sequence should follow the format `><locus_name> ...`where: 
   - `<locus_name>` is the locus name of the sequence.
   - `...` represents arbitrary characters. 
   - `<locus_name>` must appear at the beginning of the line, immediately after `>`, followed by a space, and separated from the remaining content.
-  > **Example:** The sequence file below, downloaded from [PAFTOL](https://www.kew.org/science/our-science/projects/plant-and-fungal-trees-of-life), includes 353 loci from one species in our dataset. In this file, the locus names(e.g., `4848`, `6119`, `5333`) appear immediately after `>`.
+> **Example:** The sequence file below, downloaded from [PAFTOL](https://www.kew.org/science/our-science/projects/plant-and-fungal-trees-of-life), includes 353 loci from one species in our dataset. In this file, the locus names(e.g., `4848`, `6119`, `5333`) appear immediately after `>`.
 ```
 >4848 Gene_Name:ARC6_2 Species:Elaeagnus_pungens Repository:oneKP Sequence_ID:RBYC
 GTTCCCCCTGAGCGCCACGTGTCCATGCCCCTGGATTTTTACCAAATTCTCGGCGCTGAGACACACTATCTTGG...
@@ -190,22 +190,24 @@ ATGACTGCAATTTTAGAGAGACGCGAAAGCGAAAGCCTATGGGGTCGCTTCTGTAATTGGATAACCAGCACTGAAAACCG
 -skip_stage <STR>                    Skip specific stages (Format: "0123" or "012")
                                      0="HybSuite checking" 1="Stage 1", 2="Stage 2", 3="Stage 3", 4="Stage 4"
 ```
- - To skip the stages that have already been run, option `-skip_stage` can be specified.
- - Before running the stage 1-4, HybSuite will check dependencies, input files and your option settings, using `-skip_stage 0` can skip the checking stage.
- - You can also skip other stages by adding the corresponding numbers to the argument for this option.
+ - **Purpose:** Use `-skip_stage` to skip stages that have already been completed.
+ - **Usage:** Specify the stages to skip by including their corresponding numbers (e.g., "023" skips stages 0, 2, and 3).
+ - Before executing stages 1-4, HybSuite performs dependency checks, input file validation, and parameter verification. Include `0` in `-skip_stage` to bypass this step.
 
 ```
 -skip_genetree_for_coalescent <STR>  Whether to skip constructing single-gene trees for ASTRAL/wASTRAL when running stage 5
                                      TRUE="Skip", FALSE="NO skipping"
 ```
- - We also offer option `-skip_genetree_for_coalescent` to skip the process of constructing single gene trees if you have run HybSuite before and generated gene trees for coalescent-based trees inference, but want to get new results with new parameters.
+ - We also offer option `-skip_genetree_for_coalescent` to avoid rebuilding single-gene trees if they were previously generated and you only need to update results with new parameters.
+ - This option is useful when re-running HybSuite for coalescent-based tree inference without repeating the gene tree construction step.
 
 #### (3) Threads control
 
 ```
 -nt <INT|AUTO>                       Global threads setting (Default: AUTO)
 ``` 
- - Option `-nt` can be provided and specified to set the global thread number for running HybSuite. If this option is specified with `AUTO`, HybSuite will detect and use the most recommended thread number of your server for running HybSuite.
+ - **Purpose:** Use `-nt` to set the global thread number for running HybSuite.
+ - **AUTO mode:** When set to `AUTO`, HybSuite will automatically detect and use the optimal thread number for your server.
 
 ```
 -nt_fasterq_dump <INT>               fasterq-dump threads (Default: 1)
@@ -222,22 +224,23 @@ ATGACTGCAATTTTAGAGAGACGCGAAAGCGAAAGCCTATGGGGTCGCTTCTGTAATTGGATAACCAGCACTGAAAACCG
 -nt_astral <INT>                     ASTRAL-III threads (Default: 1)
 -nt_wastral <INT>                    wASTRAL threads (Default: 1)
 ```
- - These options above can be provided and specified to set the thread number for running wrapped softwares in HybSuite.
- - Example for runnning code: (`[necessary_parameters]` include `-i`, `-o`, `-t`, `-conda1`, which have been discussed below)
+ - **Purpose:** These options allow you to specify the thread number for individual tools within HybSuite.
+ - **Example command:** (`[necessary_parameters]` include `-i`, `-o`, `-t`, `-conda1`, which have been discussed below)
 ```
 bash HybSuite.sh --full_pipeline \
 [necessary_parameters] \
 -nt 8
 ```
 
-#### (4) Number of samples to run in parallel
+#### (4) Parallel Sample Processing
 ```
 -process <INT|all>                   Number of samples to run in parallel (Default: 1)                                                                                                                                  
                                      "all" means running all samples concurrently (be cautious to set this option)                                                                                                                                 
 ```
- - Option `-process` can be provided and specified to set the number of samples to run in parallel (for example, downloading one or more raw data files from NCBI in one batch rather than downloading data one by one in a conventional loop), which can improve the running efficiency. 
- - If this option is specified with `all`, HybSuite will run all of the samples in parallel (this will lead to a strain on the server's computing resources, please be cautious about choosing it).
- - Example for runnning code: ([necessary parameters] include `-i`, `-o`, `-t`, `-conda1`, which have been discussed below)
+ - **Purpose:** Use `-process` to control the number of samples processed simultaneously, improving efficiency.
+ - **Example use case:** Download multiple raw data files from NCBI in a single batch instead of sequentially.
+ - **Caution:** Setting `-process all` will process all samples in parallel, which may heavily strain server resources.
+ - **Example command:**
 ```
 bash HybSuite.sh --full_pipeline \
 [necessary_parameters] \
@@ -259,7 +262,7 @@ bash HybSuite.sh --full_pipeline \
                                      For all putative paralogs in stage 2, and orthogroups in stage 3:
                                      Taxa (samples) with lower than this locus coverage will be filtered
 ```
- - HybSuite provides some options to filter out low-quality sequences in phylogenomic datasets according to different criterias.
+ - **Purpose:** HybSuite provides these filtering options to remove low-quality sequences from phylogenomic datasets based on various criteria, ensuring higher-quality results for downstream analyses.
 
 #### (6) Orthology inference methods control
 ```
@@ -267,36 +270,51 @@ bash HybSuite.sh --full_pipeline \
                                      1=HRS, 2=RAPP, 3=LS, 4=MI, 5=MO, 6=RT, 7=1to1
                                      a=PhyloPyPruner, b=ParaGone (Default: 1)
 ```
- - Option `-OI` is used to specify the orthology inference methods used in the pipeline. You can specify one or more methods by adding the corresponding numbers and specify `a` or `b` to apply [PhyloPyPruner](https://pypi.org/project/phylopypruner/) or [ParaGone](https://github.com/chrisjackson-pellicle/ParaGone) to execute orthology inference algorithums.
+ - **Purpose:** Use `-OI` to specify one or more orthology inference methods for the pipeline.
+ - **Options:**
+    - Methods 1-7: Built-in orthology inference algorithms.
+    - `a`: Use [PhyloPyPruner](https://pypi.org/project/phylopypruner/) for orthology inference.
+    - `b`: Use [ParaGone](https://github.com/chrisjackson-pellicle/ParaGone) for orthology inference.
+ - **Example:** `-OI 134a` applies HRS, LS, MI, and PhyloPyPruner.   
 
 #### (7) Phylogenetic trees inference control
 ```
 -tree <1-5|all>                      Tree-building methods:
                                      1=IQ-TREE, 2=RAxML, 3=RAxML-NG, 4=ASTRAL-III, 5=wASTRAL
 ```
- - Option `-tree` is used to specify the softwares used in the stage 5. You can specify one or more softwares to reconstruct phylogenetic trees. For example, you can use `-tree 134` to apply IQ-TREE and RAxML-NG to reconstruct concatenation-based trees, along with ASTRAL-III to reconstruct coalsecent-based trees.
+ - **Purpose:** Use `-tree` to specify the software for phylogenetic tree reconstruction in stage 5.
+ - **Example:** `-tree 134` applies IQ-TREE, RAxML-NG, and ASTRAL-III.
 
 ```
 -run_modeltest_ng <TRUE/FALSE>       Whether to run ModelTest-NG (Default: TRUE)
 ```
- - For the concatenation-based approach, HybSuite allows users to optionally execute [IQ-TREE](https://github.com/Cibiv/IQ-TREE), [RAxML](https://github.com/stamatak/standard-RAxML), or [RAxML-NG](https://github.com/amkozlov/raxml-ng) under the best-fit model selected by [Modeltest-NG](https://academic.oup.com/mbe/article/37/1/291/5552155), based on the corrected Akaike Information Criterion (AICc). Alternatively, users can bypass Modeltest-NG by specifing option `-run_modeltest_ng` with `FALSE` to rely on IQ-TREE and RAxML-NG to automatically identify the best-fit model using the "-M" option in IQ-TREE and the "--model" parameter in RAxML-NG. 
- - But for RAxML, if you want to bypass ModelTest-NG, you should also specify a self-defined argument for the option `-raxml_m` in HybSuite to select a model for running RAxML (default: GTRGAMMA).
+ - **Purpose:** For concatenation-based approaches, HybSuite uses [ModelTest-NG](https://academic.oup.com/mbe/article/37/1/291/5552155) to select the best-fit model based on the corrected Akaike Information Criterion (AICc).
+ - **Bypass ModelTest-NG:** Set `-run_modeltest_ng FALSE` to rely on:
+    - IQ-TREE: Automatically selects the best-fit model using the -M option.
+    - RAxML-NG: Automatically selects the best-fit model using the --model parameter.
+    - RAxML: Requires specifying a model using the -raxml_m option (default: GTRGAMMA).
 
 ```
 -run_sortadate <TRUE/FALSE>          Whether to run SortaDate (Default: TRUE)
 -sortadate_genes_num <INT>           The number of best genes selected by Sortadate (Default: 25)
  ```
- - By default, the alignments corresponding to all gene trees are concatenated into a supermatrix, which is then used to recalculate branch lengths of the ASTRAL-III and wASTRAL trees using the "-f e" option in RAxML. Additionally, option `-run_sortadate` can be specified as `TRUE` to select user-defined number of alignments (default: 25) with the highest taxon sampling, the most consistent root-to-tip distances, and the least topological conflict with the resulting species trees using [SortaDate](https://github.com/FePhyFoFum/SortaDate). These selected alignments are then concatenated into a supermatrix for branch length recalculation.
+ - **Purpose:** By default, all gene tree alignments are concatenated into a supermatrix for branch length recalculation (`-f e` in RAxML).
+ - **SortaDate:** Set `-run_sortadate TRUE` to select alignments with:
+    - Highest taxon sampling.
+    - Most consistent root-to-tip distances.
+    - Least topological conflict with species trees.
+ - **Output:** The selected alignments are concatenated into a supermatrix for branch length recalculation.
 
-#### (8) Other recommended options
+#### (8) Other Recommended Options
 ```
 -log_mode <str>                      Logging verbosity [simple|cmd|full] (Default: cmd)
 ```
- - Option `-log_mode` can be specify to adjust the output mode of logfiles. 
-   - If it is specified as `simple`, then the content of output logfiles will be simple, recording only key information. 
-   - If it is specified as `cmd`, then the content of output logfiles will be simple, recording only key information, and also write a file recording the command used in all HybSuite wrapped tools.
-   - If it is specified as `full`, then the content of output logfiles will be a bit complicated, recording full related information, and also write a file recording the command used in all HybSuite wrapped tools.
-   - The argument `cmd` (default value) is recommended because it provides key information in logfiles with less memory usage than the full one and also record all the commands used in all HybSuite wrapped tools, which is fairly convenient to check the process and reproduce the results.
+ - **Purpose:** Use -log_mode to adjust the verbosity of logfile output.
+ - **Options:**
+    - `simple`: Logfiles contain only key information.
+    - `cmd`: Logfiles contain key information, and a separate file records all commands used by HybSuite-wrapped tools.
+    - `full`: Logfiles contain detailed information, and a separate file records all commands used by HybSuite-wrapped tools.
+ - **Recommendation:** Use cmd (default) for a balance of key information, low memory usage, and command reproducibility.
 
 
 
