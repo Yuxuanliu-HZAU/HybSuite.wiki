@@ -109,22 +109,22 @@ bash HybSuite.sh --run_to_stage4 [options]...
 ```
 ---
 ## 3. Configuring HybSuite Parameters
-In order to obtain high-quality phylogenomics results, HybSuite offers around 100 parameters to self-define your bioinformatic process. So before running HybSuite, please make sure that you have chosen correct and needed options and specify correct arguments for your options.     
+To achieve high-quality phylogenomic results, HybSuite provides approximately 100 customizable parameters to tailor your bioinformatic workflow. Before running HybSuite, ensure that you have selected the appropriate options and specified the correct arguments for your analysis.     
 
-### a. Necessary parameters    
-When running HybSuite, the following parameters must be specified:  (if no, HybSuite will exit in the process)  
+### a. Required parameters    
+The following parameters must be specified when running HybSuite (failure to do so will cause HybSuite to exit during execution): 
 ```
 -i <DIR>                             Absolute path to <input_directory>                                                                                                                                
 -o <DIR>                             Absolute path to <output_directory> (Default: <input_dir>/HybSuite_results)                                                                                                              
 -t <FILE>                            Absolute path to the target file for data assembly
 -conda1 <ENV>                        Conda environment for main tools
 ```
- - The option `-i` must be provided and specified with the absolute path to the <input_directory>. (what is <input_directory>? see the contents discussed above [here](https://github.com/Yuxuanliu-HZAU/HybSuite/wiki/Tutorial#the-input-folder-necessary))
- - The option `-o` must be provided and specified with the absolute path to the <output_directory>. All of the results and output files will be saved in this directory. More details about the output files and folders can be found [here](https://github.com/Yuxuanliu-HZAU/HybSuite/wiki/Results-and-output-files).
- - The option `-t` must be provided and specified with the absolute path to the target file if you choose to run until at least stage 2 (using all subcommands except for `--run_to_stage1`).   
- - The option `-conda1` must be provided to specify with the `<conda1_environment_name>`. (if you choose to use ParaGone in the process, please offer the conda environment name `<conda1_environment_name>` with the option `-conda2`)
+ - `-i`: The absolute path to the input directory must be provided. For more information on the input directory, see the [Tutorial](https://github.com/Yuxuanliu-HZAU/HybSuite/wiki/Tutorial#the-input-folder-necessary))
+ - `-o`: The absolute path to the output directory must be provided. All results and output files will be saved in this directory. For more details on the output structure, refer to [Results and Output Files](https://github.com/Yuxuanliu-HZAU/HybSuite/wiki/Results-and-output-files).
+ - `-t`: Required if running at least stage 2 (all subcommands except --run_to_stage1). Specify the absolute path to the target file.   
+ - `-conda1`: Specify the Conda environment name for main tools. (Use `-conda2 <conda2_environment_name>` if enabling ParaGone.)
 
- - Example for runnning code:
+ - Example command:
 ```
 bash HybSuite.sh --full_pipeline \
 -i <input_directory> \
@@ -133,43 +133,57 @@ bash HybSuite.sh --full_pipeline \
 -conda1 <conda1_environment_name>
 ```
 
-### b. Key parameteres   
+### b. Key Parameteres   
 
-#### (1) Parameters for input data   
+#### (1) Input Data Parameters  
 
 ```
 -my_raw_data <DIR>                   Directory containing user-provided raw data
 ```
-- If you have your own raw data in your server, option `-my_raw_data` must be provided and specified to set the absolute path to the directory containing user-provided raw data in FASTQ or FASTQ.GZ format and meanwhile, record the corresponding sample names in `My_Spname.txt` in the `<input_directory>`. The filenames in the directory specified by `-my_raw_data` should be: (`<taxon>` is the samples names in `My_Spname.txt`)     
+- **If you have your own raw data,** the -my_raw_data option must be provided to specify the absolute path to the directory containing the raw data in FASTQ or FASTQ.GZ format.     
   - **Paired-end:** `<taxon>_1.fastq` + `<taxon>_2.fastq` or `<taxon>_1.fq.gz` + `<taxon>_2.fq.gz`    
   - **Single-end:** `<taxon>.fastq` or `<taxon>.fq.gz`
+- **File naming requirements:**
+  - **Paired-end data:** `<taxon>_1.fastq(.gz)` + `<taxon>_2.fastq(.gz)`
+  - **Single-end data:** `<taxon>.fastq(.gz)`
+- **Note:** Taxon names must match entries in `My_Spname.txt` within the input directory.
 
 ```
 -other_seqs <DIR>                    Additional sequences directory (e.g. PAFTOL data)
 ```
-- If you tend to add additional sequences to your dataset, option `-other_seqs` can be provided to set the absolute path to the directory containing prepared sequence files in FASTA format. Additional sequences can be ones downloaded from public platform such as [PAFTOL](https://www.kew.org/science/our-science/projects/plant-and-fungal-trees-of-life), [NCBI](https://www.ncbi.nlm.nih.gov/) and others, or assembled and retrieved via other tools such as [aTRAM](https://github.com/juliema/aTRAM) and [HybPhyloMaker](https://github.com/tomas-fer/HybPhyloMaker). The sequence files in the directory should be named as `<taxon>.fasta`. And the format of your sequence files should be one of the two in the following.
-  - **Format 1:** The annotation line for each sequence should be `><locus_name> ...`. `<locus_name>` is the locus name of the sequence, `...` means arbitrary characters. `<locus_name>` should be in the beginning of the row, just after `>`, followed by a space bar, separated from the rest of the content.
-  > For example, the sequence file showed below is downloaded from [PAFTOL](https://www.kew.org/science/our-science/projects/plant-and-fungal-trees-of-life), including 353 loci of one species in our dataset. In this file, the locus names are `4848`, `6119`, `5333` ... , which located after `>`. 
+- **To include additional sequences in your dataset,** use the -other_seqs option to specify the absolute path to the directory containing prepared sequence files in FASTA format.
+- **Sources of additional sequences:**
+  - Public platforms like [PAFTOL](https://www.kew.org/science/our-science/projects/plant-and-fungal-trees-of-life) or [NCBI](https://www.ncbi.nlm.nih.gov/).
+  - Assembled sequences from tools like [aTRAM](https://github.com/juliema/aTRAM) or [HybPhyloMaker](https://github.com/tomas-fer/HybPhyloMaker).  
+- **File naming:** Sequence files should be named as `<taxon>.fasta`. 
+- **Supported FASTA formats (one of the two in the following):
+- **Format 1 (PAFTOL-style):** The annotation line for each sequence should follow the format `><locus_name> ...`where: 
+  - `<locus_name>` is the locus name of the sequence.
+  - `...` represents arbitrary characters. 
+  - `<locus_name>` must appear at the beginning of the line, immediately after `>`, followed by a space, and separated from the remaining content.
+  > **Example:** The sequence file below, downloaded from [PAFTOL](https://www.kew.org/science/our-science/projects/plant-and-fungal-trees-of-life), includes 353 loci from one species in our dataset. In this file, the locus names(e.g., `4848`, `6119`, `5333`) appear immediately after `>`.
 ```
 >4848 Gene_Name:ARC6_2 Species:Elaeagnus_pungens Repository:oneKP Sequence_ID:RBYC
-GTTCCCCCTGAGCGCCACGTGTCCATGCCCCTGGATTTTTACCAAATTCTCGGCGCTGAGACACACTATCTTGGAGATGGTATAAGGAGAACCTATGAAGCTAGGGTTTCTAAACCACCTCAGTATGGTTTTAGTCAAGACGCATTGTTTAGCCGGAGACAAATCCTTCAAGCTGCCTGCGAAACCCTAGCCAATGGAAGCTCGCGAGGAGAGTACAACCAAGGAATTGTTGAAGACGAAGAGGGAACTATTCTCACCCAAGTTCCTTGGGATAAGGTTCCTGGAGCTTTGTGTGTGTTGCAAGAAGCGGGAAAGGCACAGTTGGTGCTTGAAATTGGTGATAATTTGCTTAAAGAGAGGCTACCCAAGTCCTTCAAACAAGATGTTGTTTTGGCAATGTCTCTTGCTTATGTTGACATGTCCAGGGACGCAATGGCACTGTCCCCTCCTGATTTTATCCAGGGTTGCGAATTTCTGGAGAGGGCCTTGAAGCTCTTGCAGGAGGAAGGTGCTAGTAGTCTTGTGCCAGACTTACAAGCTCAAATTGATGAGACATTAGAGGAGATTACTCCTCGTTGTGTTTTGGAACTTTTGGCTCTGCCCCTGGTTAATGAGTATCGGTCAAAAAGGGAAGAGGGCCTACGTGGTGTCCACAACATTTTGTGGGCTGTTGGAGGAGGTGGAGCAGCTGCAATTGCTGGGGGATTCACCCGCGAAGATTTCATGAACGAAGCCTTTTTGCATATGACAGCATCAGAGCAGATTGATCTATTTGCAGCCACACCAAGCAATATCCCAGCTGAAAGTTTTGAAGTTTATGGAGTGGCACTTGCACTTGTGGCAAAAGCTTTTGTTGGTAAAAAACCTCATCTTATCCAAGATGCTGATAATTTATTCCAGCAACTACAGCAAACGAGGGTGACAATTCTTGGAAATGCTGGTAGTATTTATCCTCCCAGAGAAGACCGTGAGATAGACTTCGCTTTAGAAAGAGGATTATGCTCCCTGCTTGTAGGGGATGTGGATGGATGTCGCTTATGGTTGGGTTTAGACAATGATAATTCACCATACATAATTCCATCTGTTGTACAATTTGTATTGGAGAACTCAAAGGATGATGATGATGGCAATGATCTTCCTGGGCTTTGTAAGCTTTTGGAGACATGGTTGATGGAGGTAGTATTTCCTAGATTTAGAGACACGAAGGATAAACAGTTCAAACTTGGCGACTACTATGACGATCCTACTGTCCTCAGGTATCTGGAAAGATTGGATGGAGGGAATGGTGCACCATTAGCCGCTGCAGCTGCCATAGTTAGGATAGGGGCTGAGGCTACTGCAGTTCTAGATCATGTGAAGGCAAGCGCAATTGAGGCATTGCAGAAAGTCTTTCCTCTAGGTCACAAGAATAAGAATATAACACACCAGGAGGATGGTGTGATGAATGATTCTATTCTTCCTGCAGAATTTGAAAATCATGTTGAAAATCTCAACGAATATGATTCTGCTCATGTTGCTCAATTATCTGGAAGAGAGGGTTCTGATATTATAAACAAAGAAGTGTTGATTTCTGACAAAATTAAGGATGTATGTGTAAAAATCACGTGTGCTGGTGCAGTTATTGGGATAATGACCTTGTTTGGCATGAGATTTTTACCTGCTAGGAAGGTTCCATCCATTGATGGTGCAGTGATAGCATCTGATGTCATCATTTCTGGAGGTAAACAATATCTGGAGGAATTACTTAAAATGGATGCAAGAATTGCTGAAGATCTAGTTTATAAGTGGCAGTACATAAAATCTCAGGCTTTTGGGCCTGATCATTGTATAGAAAAACTGGCAGAGGTTTTGGATGGTGATATGTTGAAGATTTGGACAGACCGTGCCTCTGAGATCGCACAACTAGGTTGGTTCTATGAATACACTTTGATGAACCTGAATATTGATAGTGTGACCGTATCATTAGATGGACAGCGCGCTATGGTGGAAGCAACTCTAGAAGAGTCAGTGCGACTAACTGATTTGCTGAAGCCAGAGCACAATGACTCAAACACCAGGACATACACAACAAGGTATGAAATGTCT
+GTTCCCCCTGAGCGCCACGTGTCCATGCCCCTGGATTTTTACCAAATTCTCGGCGCTGAGACACACTATCTTGG...
 >6119 Gene_Name:wdhd1_0 Species:Elaeagnus_pungens Repository:oneKP Sequence_ID:RBYC
-TCCAGTTGCCTTGCTTCTGGATCTGTTGACCACTCCGTCAAGCTCTACAAGTTTCCCAGTGGGGAGTTTGAGACTAATATTACCAGGTTCACACTGCCAATACGTGTCCTAGCATTTAACAGATCAGGAACCATGTTGGCTGCTGCTGGTGATGATGAAGGCATTAAGCTTATAAATACAGTTGATGGTTCAATTGCAAGGGTTCTCAAAGGACATAAAGGACCTGTAACTGGCTTAGCTTTTGATCCGAAAAATGAATACTTGGCATCCCTTGATTCATTAGGGACCATCATATATTGGGAACTCCATTCTGGAAACGCATTACACACCCTTAAAGGGATAGCTCCTAATTCTGGTTTGGGGCTTTCTGTCATGAATGTACTTAGCTGGAGTCCTGATGGGGAAACTTTAGCTGTTCCAGGCTTAAGAAATGATTTAGTGATGTACGACAGAGATACTGCTGAAAAAGTATTTTCATTAAGAGGTGATCATATGGAATCTATTTGTTTCTTGTCTTGGTCACCTAACGGTAAATACATGGCCACTTCTGGTTTAGATAATCAGGTTCTCATATGGGATGTTGAACGGAGGCAAGACATTGATCGACATAAATTTGATGATACAATCTGTTGCTTGGCATGGAAGCCAATAGGCAATGCATTGGCTGTCATTGATGTTATGGGAAAGTATGGTATCTGGGAATCAGTTATTCCATCATCCATGAAGTCACCTACCGAAGGGATTCCAAGTGTACAATCAAAGAACAATAATGGGGTCCTTTTTTTCGAAGAAGAGGATCAGGAACTTAGTATGTCTACTAGTGCTAGTGATATTGGTGAGGATATTCATGGGGAATCTGAACCATCTAGCAGGAAAAGACTTCGTAAATCGATTGTAATTGATAATAGTTGTATTGAAGAGGACAGTGATGGGTTTATGTTGGCTCCTAAAGATGAATCTTACAAAAAATCATATAAAATACACAAAGGAAACACAAATTATGGGAATGATGGACCAAAAAGAAATTTGTTATCTACCAGAATGAAAATGCAGGAGGCATTTCAGCCTGGTGCTACTCCTTTTCAACCTGGAAAAAGGCGCTTTTTGTGCTACAACATGCTAGGAAGTATAACCTCAATCGAACATGATGGCTACTCTCACATAGAGATAGATTTCCATGATACTAGCAGAGGTCCACGAGTTCCTTCAATGAATGATCATTTTGGTTTCACAATGGCTTCATTGAATGAAAGAGGAAGTGTCTTTGCAAATCCTTGCAAGGGTGAGAAACATATGAGTACCCTCATGTATCGCCCCTTTAGTAGTTGGGCCAATAATAGTGAGTGGTCCATGCGATTTGAGGGGGAGGAAGTGAAAGTGGTTGCAGTTGGTGCATCGTGGGTGGCTGCAATTACCAGTCTTAATTTCCTCCGCATTTTCACTGAGGGTGGTTTGCAGAAAAATGTTCTCTCCCTTGATGGACCAGTGGTGACTGCATCAGGTTTCAAAGACGAACTTGCTGTTGTTACTGGTGTTCCTCAGTGTATTCCTTCGAATGATCAGAGGCTCGAATTCAAAGTATTTAACTTATCTAATGGCACTCAGCTCCTTCGAGGGCATCTACCACTAACTCCTGGTTCTCATTTAGTATGGTTTGGATTTAGTGAAGAAGGTAAATTGAGTTCATACGACTCCAAGGGGTTTTTGAGAGTTTTTACTACTCAATTTGGTGGAAGTTGGCTTCCACTCTTCAGTTCTAATAAAGAAAAGAAGTCCAGTGAAAACTATTGGGTGGTTGGGTTGAACGAAAGCAAATTGTTTTGTATTGCTTGTAAAAGTCCTGATTCCTACCCACAGGTTATGCCGAAACCAGTTCTCACTCCATTAAATCTTTCATTTCCTCTCGCGTCTTCGGATCTGGGAGCTGATGCCCT
+TCCAGTTGCCTTGCTTCTGGATCTGTTGACCACTCCGTCAAGCTCTACAAGTTTCCCAGTGGGGAGTTTGAGAC...
 >5333 Gene_Name:ELP1 Species:Elaeagnus_pungens Repository:oneKP Sequence_ID:RBYC
 ...
 ```
-- **Format 2:** The annotation line for each sequence should be `>... [gene=<locus_name>] ...`. `<locus_name>` is the locus name of the sequence, `...` means arbitrary characters.
-> For example, the sequence file showed below is downloaded from [NCBI](https://www.ncbi.nlm.nih.gov/), including all loci in chloroplast CDS region of one species in our test dataset. In this file, the locus names are `rps12`, `psbA`, `matK` ... , which located after `[gene=` and before `]`.
+- **Format 2 (NCBI-style):** The annotation line for each sequence should follow the format `>... [gene=<locus_name>] ...`, where:
+  - `<locus_name>` is the locus name. 
+  - `...` represents arbitrary characters.
+> **Example:** The sequence file below, downloaded from [NCBI](https://www.ncbi.nlm.nih.gov/), includes all loci in the chloroplast CDS region of one species from our test dataset. In this file, the locus names (e.g., `rps12`, `psbA`, `matK`) are enclosed within `[gene=` and `]`.
 ```
 >lcl|NC_035548.1_cds_YP_009412500.1_1 [gene=rps12] [locus_tag=CKM06_pgp043] [db_xref=GeneID:33873710] [protein=ribosomal protein S12] [exception=trans-splicing] [protein_id=YP_009412500.1] [location=complement(join(98050..98075,98612..98843,69461..69574))] [gbkey=CDS]
-ATGCCAACGATTAAACAACTTATTAGAAACACAAGACAGCCTATCAAAAATGTCACAAAATCCCCCGCTCTTGGGGGATGTCCTCAGAGGAGAGGAACATGTACTAGGGTGTATACTATCACCCCCAAAAAACCAAACTCTGCCTTACGTAAAGTTGCCAGAGTACGCTTAACCTCTGGATTTGAAATCACTGCTTATATACCTGGTATTGGCCATAATTTACAAGAACATTCTGTAGTCTTAGTAAGAGGGGGAAGGGTTAAGGATTTACCCGGTGTGAGATATCACATTGTTCGAGGAACCCTAGATGCTGTCGGAGTAAAGGATCGTCAACAAGGGCGTTCTAAATATGGGGTCAAAAAGCCAAAATAA
+ATGCCAACGATTAAACAACTTATTAGAAACACAAGACAGCCTATCAAAAATGTCACAAAATCCCCCGCTCTTGGGGGATGTCCTCAGAGGAGAGGAAC...
 >lcl|NC_035548.1_cds_YP_009412501.1_2 [gene=psbA] [locus_tag=CKM06_pgp001] [db_xref=GeneID:33873712] [protein=photosystem II protein D1] [protein_id=YP_009412501.1] [location=complement(88..1149)] [gbkey=CDS]
-ATGACTGCAATTTTAGAGAGACGCGAAAGCGAAAGCCTATGGGGTCGCTTCTGTAATTGGATAACCAGCACTGAAAACCGTCTTTACATTGGATGGTTTGGTGTTTTGATGATCCCTACCTTATTGACCGCAACTTCTGTATTTATCATTGCTTTCATTGCTGCCCCTCCGGTAGACATTGATGGTATTCGTGAACCTGTTTCTGGATCTCTACTTTACGGAAATAATATTATTTCTGGTGCCATTATTCCTACTTCTGCAGCAATCGGTTTGCACTTTTACCCAATATGGGAAGCGGCTTCCGTTGATGAATGGTTATACAATGGTGGTCCTTATGAGCTAATTGTTCTACACTTCTTACTTGGTGTAGCTTGTTATATGGGTCGTGAGTGGGAACTTAGTTTCCGTCTGGGTATGCGACCTTGGATTGCTGTTGCATATTCAGCTCCTGTTGCAGCTGCTACTGCTGTTTTCTTGATCTATCCAATCGGTCAAGGAAGTTTTTCTGACGGTATGCCTCTAGGAATCTCTGGTACTTTCAATTTCATGATTGTATTCCAAGCTGAGCACAACATCCTTATGCACCCATTTCACATGTTGGGTGTAGCTGGTGTATTCGGCGGCTCCCTATTCAGTGCAATGCATGGTTCCTTGGTAACCTCCAGTTTGATCAGGGAAACCACAGAAAATGAATCTGCAAACGAAGGTTACAGATTCGGTCAAGAGGAAGAAACTTACAATATCGTAGCCGCTCATGGTTATTTTGGCCGATTGATCTTCCAATATGCTAGTTTCAACAATTCTCGTTCTTTACACTTCTTCTTAGCTGCTTGGCCTGTAGTAGGTATTTGGTTTACCGCTTTAGGTATCAGTACTATGGCATTCAACTTAAATGGTTTCAACTTCAACCAGTCTGTAGTTGATAGTCAAGGTCGTGTAATTAACACTTGGGCTGATATTATTAACCGTGCTAACCTTGGTATGGAAGTTATGCATGAACGTAATGCTCATAACTTCCCTCTAGACCTAGCTGCTATAGAAGTTCCATCTATAAATGGGTAG
+ATGACTGCAATTTTAGAGAGACGCGAAAGCGAAAGCCTATGGGGTCGCTTCTGTAATTGGATAACCAGCACTGAAAACCGTCTTTACATTGGATGGTT...
 >lcl|NC_035548.1_cds_YP_009412502.1_3 [gene=matK] [locus_tag=CKM06_pgp086] [db_xref=GeneID:33873721] [protein=maturase K] [protein_id=YP_009412502.1] [location=complement(1723..3240)] [gbkey=CDS]
 ...
 ```
-> **Notes:** HybSuite v1.1.0 only supports users to integrate single copy sequences (one sequences per locus per sample) into dataset.    
-> If you intend to infer phylogenetic trees using CDS regions of the chloroplast genome, you must first pre-process the original sequences downloaded from NCBI to remove any duplicated sequences for specific genes within each sample file.
+> **Notes:** HybSuite v1.1.0 only supports users to integrate single copy sequences (one sequences per locus per sample) into phylogenomic dataset.    
+> **Chloroplast CDS preprocessing:** Users need to pre-process the original sequences downloaded from NCBI to remove any duplicated sequences for specific genes within each sample file.
 
 #### (2) Stages and processes control
 ```
@@ -283,3 +297,10 @@ bash HybSuite.sh --full_pipeline \
    - If it is specified as `cmd`, then the content of output logfiles will be simple, recording only key information, and also write a file recording the command used in all HybSuite wrapped tools.
    - If it is specified as `full`, then the content of output logfiles will be a bit complicated, recording full related information, and also write a file recording the command used in all HybSuite wrapped tools.
    - The argument `cmd` (default value) is recommended because it provides key information in logfiles with less memory usage than the full one and also record all the commands used in all HybSuite wrapped tools, which is fairly convenient to check the process and reproduce the results.
+
+
+
+
+
+
+
