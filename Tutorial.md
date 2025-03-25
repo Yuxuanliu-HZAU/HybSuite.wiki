@@ -148,8 +148,8 @@ bash HybSuite.sh --full_pipeline \
 -other_seqs <DIR>                    Additional sequences directory (e.g. PAFTOL data)
 ```
 - If you tend to add additional sequences to your dataset, option `-other_seqs` can be provided to set the absolute path to the directory containing prepared sequence files in FASTA format. Additional sequences can be ones downloaded from public platform such as [PAFTOL](https://www.kew.org/science/our-science/projects/plant-and-fungal-trees-of-life), [NCBI](https://www.ncbi.nlm.nih.gov/) and others, or assembled and retrieved via other tools such as [aTRAM](https://github.com/juliema/aTRAM) and [HybPhyloMaker](https://github.com/tomas-fer/HybPhyloMaker). The sequence files in the directory should be named as `<taxon>.fasta`. And the format of your sequence files should be one of the two in the following.
-  - Format 1: The locus name of each sequence is in the beginning of the row, just after `>`, followed by a space bar, separated from the rest of the content, such as the sequence files downloaded from [PAFTOL](https://www.kew.org/science/our-science/projects/plant-and-fungal-trees-of-life):
-  > In this sample, the locus names are `4848`, `6119`, `5333`. 
+  - **Format 1:** The annotation line for each sequence should be `><locus_name> ...`. `<locus_name>` is the locus name of the sequence, `...` means arbitrary characters. `<locus_name>` should be in the beginning of the row, just after `>`, followed by a space bar, separated from the rest of the content.
+  > For example, the sequence file showed below is downloaded from PAFTOL(https://www.kew.org/science/our-science/projects/plant-and-fungal-trees-of-life), including 353 loci of one species in our dataset. In this file, the locus names are `4848`, `6119`, `5333` ... , which located after `>`. 
 ```
 >4848 Gene_Name:ARC6_2 Species:Elaeagnus_pungens Repository:oneKP Sequence_ID:RBYC
 GTTCCCCCTGAGCGCCACGTGTCCATGCCCCTGGATTTTTACCAAATTCTCGGCGCTGAGACACACTATCTTGGAGATGGTATAAGGAGAACCTATGAAGCTAGGGTTTCTAAACCACCTCAGTATGGTTTTAGTCAAGACGCATTGTTTAGCCGGAGACAAATCCTTCAAGCTGCCTGCGAAACCCTAGCCAATGGAAGCTCGCGAGGAGAGTACAACCAAGGAATTGTTGAAGACGAAGAGGGAACTATTCTCACCCAAGTTCCTTGGGATAAGGTTCCTGGAGCTTTGTGTGTGTTGCAAGAAGCGGGAAAGGCACAGTTGGTGCTTGAAATTGGTGATAATTTGCTTAAAGAGAGGCTACCCAAGTCCTTCAAACAAGATGTTGTTTTGGCAATGTCTCTTGCTTATGTTGACATGTCCAGGGACGCAATGGCACTGTCCCCTCCTGATTTTATCCAGGGTTGCGAATTTCTGGAGAGGGCCTTGAAGCTCTTGCAGGAGGAAGGTGCTAGTAGTCTTGTGCCAGACTTACAAGCTCAAATTGATGAGACATTAGAGGAGATTACTCCTCGTTGTGTTTTGGAACTTTTGGCTCTGCCCCTGGTTAATGAGTATCGGTCAAAAAGGGAAGAGGGCCTACGTGGTGTCCACAACATTTTGTGGGCTGTTGGAGGAGGTGGAGCAGCTGCAATTGCTGGGGGATTCACCCGCGAAGATTTCATGAACGAAGCCTTTTTGCATATGACAGCATCAGAGCAGATTGATCTATTTGCAGCCACACCAAGCAATATCCCAGCTGAAAGTTTTGAAGTTTATGGAGTGGCACTTGCACTTGTGGCAAAAGCTTTTGTTGGTAAAAAACCTCATCTTATCCAAGATGCTGATAATTTATTCCAGCAACTACAGCAAACGAGGGTGACAATTCTTGGAAATGCTGGTAGTATTTATCCTCCCAGAGAAGACCGTGAGATAGACTTCGCTTTAGAAAGAGGATTATGCTCCCTGCTTGTAGGGGATGTGGATGGATGTCGCTTATGGTTGGGTTTAGACAATGATAATTCACCATACATAATTCCATCTGTTGTACAATTTGTATTGGAGAACTCAAAGGATGATGATGATGGCAATGATCTTCCTGGGCTTTGTAAGCTTTTGGAGACATGGTTGATGGAGGTAGTATTTCCTAGATTTAGAGACACGAAGGATAAACAGTTCAAACTTGGCGACTACTATGACGATCCTACTGTCCTCAGGTATCTGGAAAGATTGGATGGAGGGAATGGTGCACCATTAGCCGCTGCAGCTGCCATAGTTAGGATAGGGGCTGAGGCTACTGCAGTTCTAGATCATGTGAAGGCAAGCGCAATTGAGGCATTGCAGAAAGTCTTTCCTCTAGGTCACAAGAATAAGAATATAACACACCAGGAGGATGGTGTGATGAATGATTCTATTCTTCCTGCAGAATTTGAAAATCATGTTGAAAATCTCAACGAATATGATTCTGCTCATGTTGCTCAATTATCTGGAAGAGAGGGTTCTGATATTATAAACAAAGAAGTGTTGATTTCTGACAAAATTAAGGATGTATGTGTAAAAATCACGTGTGCTGGTGCAGTTATTGGGATAATGACCTTGTTTGGCATGAGATTTTTACCTGCTAGGAAGGTTCCATCCATTGATGGTGCAGTGATAGCATCTGATGTCATCATTTCTGGAGGTAAACAATATCTGGAGGAATTACTTAAAATGGATGCAAGAATTGCTGAAGATCTAGTTTATAAGTGGCAGTACATAAAATCTCAGGCTTTTGGGCCTGATCATTGTATAGAAAAACTGGCAGAGGTTTTGGATGGTGATATGTTGAAGATTTGGACAGACCGTGCCTCTGAGATCGCACAACTAGGTTGGTTCTATGAATACACTTTGATGAACCTGAATATTGATAGTGTGACCGTATCATTAGATGGACAGCGCGCTATGGTGGAAGCAACTCTAGAAGAGTCAGTGCGACTAACTGATTTGCTGAAGCCAGAGCACAATGACTCAAACACCAGGACATACACAACAAGGTATGAAATGTCT
@@ -158,7 +158,7 @@ TCCAGTTGCCTTGCTTCTGGATCTGTTGACCACTCCGTCAAGCTCTACAAGTTTCCCAGTGGGGAGTTTGAGACTAATAT
 >5333 Gene_Name:ELP1 Species:Elaeagnus_pungens Repository:oneKP Sequence_ID:RBYC
 ...
 ```
-
+  - **Format 2:** The annotation line for each sequence should be `>... [gene=<locus_name>] ...`. `<locus_name>` is the locus name of the sequence, `...` means arbitrary characters.
 
 
 #### (2) Threads control
@@ -222,7 +222,7 @@ bash HybSuite.sh --full_pipeline \
 
 #### (5) Orthology inference methods control
 ```
--OI <1-7|a|b|all>                    Ortholog inference methods: (one or more of them can be chosen)
+-OI <1-7|a|b|all>                    Orthology inference methods: (one or more of them can be chosen)
                                      1=HRS, 2=RAPP, 3=LS, 4=MI, 5=MO, 6=RT, 7=1to1
                                      a=PhyloPyPruner, b=ParaGone (Default: 1)
 ```
