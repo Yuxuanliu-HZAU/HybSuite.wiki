@@ -314,7 +314,7 @@ bash HybSuite.sh --full_pipeline \
     - `simple`: Logfiles contain only key information.
     - `cmd`: Logfiles contain key information, and a separate file records all commands used by HybSuite-wrapped tools.
     - `full`: Logfiles contain detailed information, and a separate file records all commands used by HybSuite-wrapped tools.
- - **Recommendation:** Use cmd (default) for a balance of key information, low memory usage, and command reproducibility.
+ - **Recommendation:** Use `cmd` (default) for a balance of key information, low memory usage, and command reproducibility.
 
 
 
