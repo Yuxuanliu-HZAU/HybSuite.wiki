@@ -14,7 +14,7 @@ Textfiles in the following should be optionally or necessarily provided in the i
 └── Outgroup.txt (necessary)
 ```  
 
-#### **(1) Species names lists for two sources of raw reads**       
+#### **(1) Species name lists for two sources of raw reads**       
 
 The user can optionally provide at least one of the **two following types of species name lists** for two sources of raw reads in the `<input directory>` specified by `-i`:     
     
@@ -119,10 +119,10 @@ When running HybSuite, the following parameters must be specified:  (if no, HybS
 -t <FILE>                            Absolute path to the target file for data assembly
 -conda1 <ENV>                        Conda environment for main tools
 ```
- - The option `-i` should be provided and specified with the absolute path to the <input_directory>. (what is <input_directory>? see the contents discussed above [here](https://github.com/Yuxuanliu-HZAU/HybSuite/wiki/Tutorial#the-input-folder-necessary))
- - The option `-o` should be provided and specified with the absolute path to the <output_directory>. All of the results and output files will be saved in this directory. More details about the output files and folders can be found [here](https://github.com/Yuxuanliu-HZAU/HybSuite/wiki/Results-and-output-files).
- - If you choose to run until at least stage 2 (using all subcommands except for `--run_to_stage1`), the option `-t` should be provided and specified with the absolute path to the target file.
- - Besides, `-conda1` option must be provided to specify with the `<conda1_environment_name>`. (if you choose to use ParaGone in the process, please offer the conda environment name `<conda1_environment_name>` with the option `-conda2`)
+ - The option `-i` must be provided and specified with the absolute path to the <input_directory>. (what is <input_directory>? see the contents discussed above [here](https://github.com/Yuxuanliu-HZAU/HybSuite/wiki/Tutorial#the-input-folder-necessary))
+ - The option `-o` must be provided and specified with the absolute path to the <output_directory>. All of the results and output files will be saved in this directory. More details about the output files and folders can be found [here](https://github.com/Yuxuanliu-HZAU/HybSuite/wiki/Results-and-output-files).
+ - The option `-t` must be provided and specified with the absolute path to the target file if you choose to run until at least stage 2 (using all subcommands except for `--run_to_stage1`).   
+ - The option `-conda1` must be provided to specify with the `<conda1_environment_name>`. (if you choose to use ParaGone in the process, please offer the conda environment name `<conda1_environment_name>` with the option `-conda2`)
 
  - Example for runnning code:
 ```
@@ -139,12 +139,27 @@ bash HybSuite.sh --full_pipeline \
 
 ```
 -my_raw_data <DIR>                   Directory containing user-provided raw data
--other_seqs <DIR>                    Additional sequences directory (e.g. PAFTOL data)
 ```
 - If you have your own raw data in your server, option `-my_raw_data` must be provided and specified to set the absolute path to the directory containing user-provided raw data in FASTQ or FASTQ.GZ format and meanwhile, record the corresponding sample names in `My_Spname.txt` in the `<input_directory>`. The filenames in the directory specified by `-my_raw_data` should be: (`<taxon>` is the samples names in `My_Spname.txt`)     
   - **Paired-end:** `<taxon>_1.fastq` + `<taxon>_2.fastq` or `<taxon>_1.fq.gz` + `<taxon>_2.fq.gz`    
   - **Single-end:** `<taxon>.fastq` or `<taxon>.fq.gz`
-- If you tend to add additional sequences to your dataset, option `-other_seqs` can be provided to set the absolute path to the directory containing prepared sequence files in FASTA format. Additional sequences can be ones downloaded from public platform such as PAFTOL(https://www.kew.org/science/our-science/projects/plant-and-fungal-trees-of-life), NCBI(https://www.ncbi.nlm.nih.gov/) and others, or assembled and retrieved via other tools such as [aTRAM](https://github.com/juliema/aTRAM) and [HybPhyloMaker](https://github.com/tomas-fer/HybPhyloMaker).
+
+```
+-other_seqs <DIR>                    Additional sequences directory (e.g. PAFTOL data)
+```
+- If you tend to add additional sequences to your dataset, option `-other_seqs` can be provided to set the absolute path to the directory containing prepared sequence files in FASTA format. Additional sequences can be ones downloaded from public platform such as [PAFTOL](https://www.kew.org/science/our-science/projects/plant-and-fungal-trees-of-life), [NCBI](https://www.ncbi.nlm.nih.gov/) and others, or assembled and retrieved via other tools such as [aTRAM](https://github.com/juliema/aTRAM) and [HybPhyloMaker](https://github.com/tomas-fer/HybPhyloMaker). The sequence files in the directory should be named as `<taxon>.fasta`. And the format of your sequence files should be one of the two in the following.
+  - Format 1: The locus name of each sequence is in the beginning of the row, just after `>`, followed by a space bar, separated from the rest of the content, such as the sequence files downloaded from [PAFTOL](https://www.kew.org/science/our-science/projects/plant-and-fungal-trees-of-life):
+  > In this sample, the locus names are `4848`, `6119`, `5333`. 
+```
+>4848 Gene_Name:ARC6_2 Species:Elaeagnus_pungens Repository:oneKP Sequence_ID:RBYC
+GTTCCCCCTGAGCGCCACGTGTCCATGCCCCTGGATTTTTACCAAATTCTCGGCGCTGAGACACACTATCTTGGAGATGGTATAAGGAGAACCTATGAAGCTAGGGTTTCTAAACCACCTCAGTATGGTTTTAGTCAAGACGCATTGTTTAGCCGGAGACAAATCCTTCAAGCTGCCTGCGAAACCCTAGCCAATGGAAGCTCGCGAGGAGAGTACAACCAAGGAATTGTTGAAGACGAAGAGGGAACTATTCTCACCCAAGTTCCTTGGGATAAGGTTCCTGGAGCTTTGTGTGTGTTGCAAGAAGCGGGAAAGGCACAGTTGGTGCTTGAAATTGGTGATAATTTGCTTAAAGAGAGGCTACCCAAGTCCTTCAAACAAGATGTTGTTTTGGCAATGTCTCTTGCTTATGTTGACATGTCCAGGGACGCAATGGCACTGTCCCCTCCTGATTTTATCCAGGGTTGCGAATTTCTGGAGAGGGCCTTGAAGCTCTTGCAGGAGGAAGGTGCTAGTAGTCTTGTGCCAGACTTACAAGCTCAAATTGATGAGACATTAGAGGAGATTACTCCTCGTTGTGTTTTGGAACTTTTGGCTCTGCCCCTGGTTAATGAGTATCGGTCAAAAAGGGAAGAGGGCCTACGTGGTGTCCACAACATTTTGTGGGCTGTTGGAGGAGGTGGAGCAGCTGCAATTGCTGGGGGATTCACCCGCGAAGATTTCATGAACGAAGCCTTTTTGCATATGACAGCATCAGAGCAGATTGATCTATTTGCAGCCACACCAAGCAATATCCCAGCTGAAAGTTTTGAAGTTTATGGAGTGGCACTTGCACTTGTGGCAAAAGCTTTTGTTGGTAAAAAACCTCATCTTATCCAAGATGCTGATAATTTATTCCAGCAACTACAGCAAACGAGGGTGACAATTCTTGGAAATGCTGGTAGTATTTATCCTCCCAGAGAAGACCGTGAGATAGACTTCGCTTTAGAAAGAGGATTATGCTCCCTGCTTGTAGGGGATGTGGATGGATGTCGCTTATGGTTGGGTTTAGACAATGATAATTCACCATACATAATTCCATCTGTTGTACAATTTGTATTGGAGAACTCAAAGGATGATGATGATGGCAATGATCTTCCTGGGCTTTGTAAGCTTTTGGAGACATGGTTGATGGAGGTAGTATTTCCTAGATTTAGAGACACGAAGGATAAACAGTTCAAACTTGGCGACTACTATGACGATCCTACTGTCCTCAGGTATCTGGAAAGATTGGATGGAGGGAATGGTGCACCATTAGCCGCTGCAGCTGCCATAGTTAGGATAGGGGCTGAGGCTACTGCAGTTCTAGATCATGTGAAGGCAAGCGCAATTGAGGCATTGCAGAAAGTCTTTCCTCTAGGTCACAAGAATAAGAATATAACACACCAGGAGGATGGTGTGATGAATGATTCTATTCTTCCTGCAGAATTTGAAAATCATGTTGAAAATCTCAACGAATATGATTCTGCTCATGTTGCTCAATTATCTGGAAGAGAGGGTTCTGATATTATAAACAAAGAAGTGTTGATTTCTGACAAAATTAAGGATGTATGTGTAAAAATCACGTGTGCTGGTGCAGTTATTGGGATAATGACCTTGTTTGGCATGAGATTTTTACCTGCTAGGAAGGTTCCATCCATTGATGGTGCAGTGATAGCATCTGATGTCATCATTTCTGGAGGTAAACAATATCTGGAGGAATTACTTAAAATGGATGCAAGAATTGCTGAAGATCTAGTTTATAAGTGGCAGTACATAAAATCTCAGGCTTTTGGGCCTGATCATTGTATAGAAAAACTGGCAGAGGTTTTGGATGGTGATATGTTGAAGATTTGGACAGACCGTGCCTCTGAGATCGCACAACTAGGTTGGTTCTATGAATACACTTTGATGAACCTGAATATTGATAGTGTGACCGTATCATTAGATGGACAGCGCGCTATGGTGGAAGCAACTCTAGAAGAGTCAGTGCGACTAACTGATTTGCTGAAGCCAGAGCACAATGACTCAAACACCAGGACATACACAACAAGGTATGAAATGTCT
+>6119 Gene_Name:wdhd1_0 Species:Elaeagnus_pungens Repository:oneKP Sequence_ID:RBYC
+TCCAGTTGCCTTGCTTCTGGATCTGTTGACCACTCCGTCAAGCTCTACAAGTTTCCCAGTGGGGAGTTTGAGACTAATATTACCAGGTTCACACTGCCAATACGTGTCCTAGCATTTAACAGATCAGGAACCATGTTGGCTGCTGCTGGTGATGATGAAGGCATTAAGCTTATAAATACAGTTGATGGTTCAATTGCAAGGGTTCTCAAAGGACATAAAGGACCTGTAACTGGCTTAGCTTTTGATCCGAAAAATGAATACTTGGCATCCCTTGATTCATTAGGGACCATCATATATTGGGAACTCCATTCTGGAAACGCATTACACACCCTTAAAGGGATAGCTCCTAATTCTGGTTTGGGGCTTTCTGTCATGAATGTACTTAGCTGGAGTCCTGATGGGGAAACTTTAGCTGTTCCAGGCTTAAGAAATGATTTAGTGATGTACGACAGAGATACTGCTGAAAAAGTATTTTCATTAAGAGGTGATCATATGGAATCTATTTGTTTCTTGTCTTGGTCACCTAACGGTAAATACATGGCCACTTCTGGTTTAGATAATCAGGTTCTCATATGGGATGTTGAACGGAGGCAAGACATTGATCGACATAAATTTGATGATACAATCTGTTGCTTGGCATGGAAGCCAATAGGCAATGCATTGGCTGTCATTGATGTTATGGGAAAGTATGGTATCTGGGAATCAGTTATTCCATCATCCATGAAGTCACCTACCGAAGGGATTCCAAGTGTACAATCAAAGAACAATAATGGGGTCCTTTTTTTCGAAGAAGAGGATCAGGAACTTAGTATGTCTACTAGTGCTAGTGATATTGGTGAGGATATTCATGGGGAATCTGAACCATCTAGCAGGAAAAGACTTCGTAAATCGATTGTAATTGATAATAGTTGTATTGAAGAGGACAGTGATGGGTTTATGTTGGCTCCTAAAGATGAATCTTACAAAAAATCATATAAAATACACAAAGGAAACACAAATTATGGGAATGATGGACCAAAAAGAAATTTGTTATCTACCAGAATGAAAATGCAGGAGGCATTTCAGCCTGGTGCTACTCCTTTTCAACCTGGAAAAAGGCGCTTTTTGTGCTACAACATGCTAGGAAGTATAACCTCAATCGAACATGATGGCTACTCTCACATAGAGATAGATTTCCATGATACTAGCAGAGGTCCACGAGTTCCTTCAATGAATGATCATTTTGGTTTCACAATGGCTTCATTGAATGAAAGAGGAAGTGTCTTTGCAAATCCTTGCAAGGGTGAGAAACATATGAGTACCCTCATGTATCGCCCCTTTAGTAGTTGGGCCAATAATAGTGAGTGGTCCATGCGATTTGAGGGGGAGGAAGTGAAAGTGGTTGCAGTTGGTGCATCGTGGGTGGCTGCAATTACCAGTCTTAATTTCCTCCGCATTTTCACTGAGGGTGGTTTGCAGAAAAATGTTCTCTCCCTTGATGGACCAGTGGTGACTGCATCAGGTTTCAAAGACGAACTTGCTGTTGTTACTGGTGTTCCTCAGTGTATTCCTTCGAATGATCAGAGGCTCGAATTCAAAGTATTTAACTTATCTAATGGCACTCAGCTCCTTCGAGGGCATCTACCACTAACTCCTGGTTCTCATTTAGTATGGTTTGGATTTAGTGAAGAAGGTAAATTGAGTTCATACGACTCCAAGGGGTTTTTGAGAGTTTTTACTACTCAATTTGGTGGAAGTTGGCTTCCACTCTTCAGTTCTAATAAAGAAAAGAAGTCCAGTGAAAACTATTGGGTGGTTGGGTTGAACGAAAGCAAATTGTTTTGTATTGCTTGTAAAAGTCCTGATTCCTACCCACAGGTTATGCCGAAACCAGTTCTCACTCCATTAAATCTTTCATTTCCTCTCGCGTCTTCGGATCTGGGAGCTGATGCCCT
+>5333 Gene_Name:ELP1 Species:Elaeagnus_pungens Repository:oneKP Sequence_ID:RBYC
+...
+```
+
+
 
 #### (2) Threads control
 
@@ -198,6 +213,12 @@ bash HybSuite.sh --full_pipeline \
  - To skip the stages that have already been run, option `-skip_stage` can be specified.
  - Before running the stage 1-4, HybSuite will check dependencies, input files and your option settings, using `-skip_stage 0` can skip the checking stage.
  - You can also skip other stages by adding the corresponding numbers to the argument for this option.
+
+```
+-skip_genetree_for_coalescent <STR>  Whether to skip constructing single-gene trees for ASTRAL/wASTRAL when running stage 5
+                                     TRUE="Skip", FALSE="NO skipping"
+```
+ - We also offer option `-skip_genetree_for_coalescent` to skip the process of constructing single gene trees if you have run HybSuite before and generated gene trees for coalescent-based trees inference, but want to get new results with new parameters.
 
 #### (5) Orthology inference methods control
 ```
