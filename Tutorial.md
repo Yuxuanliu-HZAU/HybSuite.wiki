@@ -135,7 +135,7 @@ bash HybSuite.sh --full_pipeline \
 
 ### b. Key parameteres   
 
-#### (1) Input data   
+#### (1) Parameters for input data   
 
 ```
 -my_raw_data <DIR>                   Directory containing user-provided raw data
@@ -149,7 +149,7 @@ bash HybSuite.sh --full_pipeline \
 ```
 - If you tend to add additional sequences to your dataset, option `-other_seqs` can be provided to set the absolute path to the directory containing prepared sequence files in FASTA format. Additional sequences can be ones downloaded from public platform such as [PAFTOL](https://www.kew.org/science/our-science/projects/plant-and-fungal-trees-of-life), [NCBI](https://www.ncbi.nlm.nih.gov/) and others, or assembled and retrieved via other tools such as [aTRAM](https://github.com/juliema/aTRAM) and [HybPhyloMaker](https://github.com/tomas-fer/HybPhyloMaker). The sequence files in the directory should be named as `<taxon>.fasta`. And the format of your sequence files should be one of the two in the following.
   - **Format 1:** The annotation line for each sequence should be `><locus_name> ...`. `<locus_name>` is the locus name of the sequence, `...` means arbitrary characters. `<locus_name>` should be in the beginning of the row, just after `>`, followed by a space bar, separated from the rest of the content.
-  > For example, the sequence file showed below is downloaded from PAFTOL(https://www.kew.org/science/our-science/projects/plant-and-fungal-trees-of-life), including 353 loci of one species in our dataset. In this file, the locus names are `4848`, `6119`, `5333` ... , which located after `>`. 
+  > For example, the sequence file showed below is downloaded from [PAFTOL](https://www.kew.org/science/our-science/projects/plant-and-fungal-trees-of-life), including 353 loci of one species in our dataset. In this file, the locus names are `4848`, `6119`, `5333` ... , which located after `>`. 
 ```
 >4848 Gene_Name:ARC6_2 Species:Elaeagnus_pungens Repository:oneKP Sequence_ID:RBYC
 GTTCCCCCTGAGCGCCACGTGTCCATGCCCCTGGATTTTTACCAAATTCTCGGCGCTGAGACACACTATCTTGGAGATGGTATAAGGAGAACCTATGAAGCTAGGGTTTCTAAACCACCTCAGTATGGTTTTAGTCAAGACGCATTGTTTAGCCGGAGACAAATCCTTCAAGCTGCCTGCGAAACCCTAGCCAATGGAAGCTCGCGAGGAGAGTACAACCAAGGAATTGTTGAAGACGAAGAGGGAACTATTCTCACCCAAGTTCCTTGGGATAAGGTTCCTGGAGCTTTGTGTGTGTTGCAAGAAGCGGGAAAGGCACAGTTGGTGCTTGAAATTGGTGATAATTTGCTTAAAGAGAGGCTACCCAAGTCCTTCAAACAAGATGTTGTTTTGGCAATGTCTCTTGCTTATGTTGACATGTCCAGGGACGCAATGGCACTGTCCCCTCCTGATTTTATCCAGGGTTGCGAATTTCTGGAGAGGGCCTTGAAGCTCTTGCAGGAGGAAGGTGCTAGTAGTCTTGTGCCAGACTTACAAGCTCAAATTGATGAGACATTAGAGGAGATTACTCCTCGTTGTGTTTTGGAACTTTTGGCTCTGCCCCTGGTTAATGAGTATCGGTCAAAAAGGGAAGAGGGCCTACGTGGTGTCCACAACATTTTGTGGGCTGTTGGAGGAGGTGGAGCAGCTGCAATTGCTGGGGGATTCACCCGCGAAGATTTCATGAACGAAGCCTTTTTGCATATGACAGCATCAGAGCAGATTGATCTATTTGCAGCCACACCAAGCAATATCCCAGCTGAAAGTTTTGAAGTTTATGGAGTGGCACTTGCACTTGTGGCAAAAGCTTTTGTTGGTAAAAAACCTCATCTTATCCAAGATGCTGATAATTTATTCCAGCAACTACAGCAAACGAGGGTGACAATTCTTGGAAATGCTGGTAGTATTTATCCTCCCAGAGAAGACCGTGAGATAGACTTCGCTTTAGAAAGAGGATTATGCTCCCTGCTTGTAGGGGATGTGGATGGATGTCGCTTATGGTTGGGTTTAGACAATGATAATTCACCATACATAATTCCATCTGTTGTACAATTTGTATTGGAGAACTCAAAGGATGATGATGATGGCAATGATCTTCCTGGGCTTTGTAAGCTTTTGGAGACATGGTTGATGGAGGTAGTATTTCCTAGATTTAGAGACACGAAGGATAAACAGTTCAAACTTGGCGACTACTATGACGATCCTACTGTCCTCAGGTATCTGGAAAGATTGGATGGAGGGAATGGTGCACCATTAGCCGCTGCAGCTGCCATAGTTAGGATAGGGGCTGAGGCTACTGCAGTTCTAGATCATGTGAAGGCAAGCGCAATTGAGGCATTGCAGAAAGTCTTTCCTCTAGGTCACAAGAATAAGAATATAACACACCAGGAGGATGGTGTGATGAATGATTCTATTCTTCCTGCAGAATTTGAAAATCATGTTGAAAATCTCAACGAATATGATTCTGCTCATGTTGCTCAATTATCTGGAAGAGAGGGTTCTGATATTATAAACAAAGAAGTGTTGATTTCTGACAAAATTAAGGATGTATGTGTAAAAATCACGTGTGCTGGTGCAGTTATTGGGATAATGACCTTGTTTGGCATGAGATTTTTACCTGCTAGGAAGGTTCCATCCATTGATGGTGCAGTGATAGCATCTGATGTCATCATTTCTGGAGGTAAACAATATCTGGAGGAATTACTTAAAATGGATGCAAGAATTGCTGAAGATCTAGTTTATAAGTGGCAGTACATAAAATCTCAGGCTTTTGGGCCTGATCATTGTATAGAAAAACTGGCAGAGGTTTTGGATGGTGATATGTTGAAGATTTGGACAGACCGTGCCTCTGAGATCGCACAACTAGGTTGGTTCTATGAATACACTTTGATGAACCTGAATATTGATAGTGTGACCGTATCATTAGATGGACAGCGCGCTATGGTGGAAGCAACTCTAGAAGAGTCAGTGCGACTAACTGATTTGCTGAAGCCAGAGCACAATGACTCAAACACCAGGACATACACAACAAGGTATGAAATGTCT
@@ -158,10 +158,35 @@ TCCAGTTGCCTTGCTTCTGGATCTGTTGACCACTCCGTCAAGCTCTACAAGTTTCCCAGTGGGGAGTTTGAGACTAATAT
 >5333 Gene_Name:ELP1 Species:Elaeagnus_pungens Repository:oneKP Sequence_ID:RBYC
 ...
 ```
-  - **Format 2:** The annotation line for each sequence should be `>... [gene=<locus_name>] ...`. `<locus_name>` is the locus name of the sequence, `...` means arbitrary characters.
+- **Format 2:** The annotation line for each sequence should be `>... [gene=<locus_name>] ...`. `<locus_name>` is the locus name of the sequence, `...` means arbitrary characters.
+> For example, the sequence file showed below is downloaded from [NCBI](https://www.ncbi.nlm.nih.gov/), including all loci in chloroplast CDS region of one species in our test dataset. In this file, the locus names are `rps12`, `psbA`, `matK` ... , which located after `[gene=` and before `]`.
+```
+>lcl|NC_035548.1_cds_YP_009412500.1_1 [gene=rps12] [locus_tag=CKM06_pgp043] [db_xref=GeneID:33873710] [protein=ribosomal protein S12] [exception=trans-splicing] [protein_id=YP_009412500.1] [location=complement(join(98050..98075,98612..98843,69461..69574))] [gbkey=CDS]
+ATGCCAACGATTAAACAACTTATTAGAAACACAAGACAGCCTATCAAAAATGTCACAAAATCCCCCGCTCTTGGGGGATGTCCTCAGAGGAGAGGAACATGTACTAGGGTGTATACTATCACCCCCAAAAAACCAAACTCTGCCTTACGTAAAGTTGCCAGAGTACGCTTAACCTCTGGATTTGAAATCACTGCTTATATACCTGGTATTGGCCATAATTTACAAGAACATTCTGTAGTCTTAGTAAGAGGGGGAAGGGTTAAGGATTTACCCGGTGTGAGATATCACATTGTTCGAGGAACCCTAGATGCTGTCGGAGTAAAGGATCGTCAACAAGGGCGTTCTAAATATGGGGTCAAAAAGCCAAAATAA
+>lcl|NC_035548.1_cds_YP_009412501.1_2 [gene=psbA] [locus_tag=CKM06_pgp001] [db_xref=GeneID:33873712] [protein=photosystem II protein D1] [protein_id=YP_009412501.1] [location=complement(88..1149)] [gbkey=CDS]
+ATGACTGCAATTTTAGAGAGACGCGAAAGCGAAAGCCTATGGGGTCGCTTCTGTAATTGGATAACCAGCACTGAAAACCGTCTTTACATTGGATGGTTTGGTGTTTTGATGATCCCTACCTTATTGACCGCAACTTCTGTATTTATCATTGCTTTCATTGCTGCCCCTCCGGTAGACATTGATGGTATTCGTGAACCTGTTTCTGGATCTCTACTTTACGGAAATAATATTATTTCTGGTGCCATTATTCCTACTTCTGCAGCAATCGGTTTGCACTTTTACCCAATATGGGAAGCGGCTTCCGTTGATGAATGGTTATACAATGGTGGTCCTTATGAGCTAATTGTTCTACACTTCTTACTTGGTGTAGCTTGTTATATGGGTCGTGAGTGGGAACTTAGTTTCCGTCTGGGTATGCGACCTTGGATTGCTGTTGCATATTCAGCTCCTGTTGCAGCTGCTACTGCTGTTTTCTTGATCTATCCAATCGGTCAAGGAAGTTTTTCTGACGGTATGCCTCTAGGAATCTCTGGTACTTTCAATTTCATGATTGTATTCCAAGCTGAGCACAACATCCTTATGCACCCATTTCACATGTTGGGTGTAGCTGGTGTATTCGGCGGCTCCCTATTCAGTGCAATGCATGGTTCCTTGGTAACCTCCAGTTTGATCAGGGAAACCACAGAAAATGAATCTGCAAACGAAGGTTACAGATTCGGTCAAGAGGAAGAAACTTACAATATCGTAGCCGCTCATGGTTATTTTGGCCGATTGATCTTCCAATATGCTAGTTTCAACAATTCTCGTTCTTTACACTTCTTCTTAGCTGCTTGGCCTGTAGTAGGTATTTGGTTTACCGCTTTAGGTATCAGTACTATGGCATTCAACTTAAATGGTTTCAACTTCAACCAGTCTGTAGTTGATAGTCAAGGTCGTGTAATTAACACTTGGGCTGATATTATTAACCGTGCTAACCTTGGTATGGAAGTTATGCATGAACGTAATGCTCATAACTTCCCTCTAGACCTAGCTGCTATAGAAGTTCCATCTATAAATGGGTAG
+>lcl|NC_035548.1_cds_YP_009412502.1_3 [gene=matK] [locus_tag=CKM06_pgp086] [db_xref=GeneID:33873721] [protein=maturase K] [protein_id=YP_009412502.1] [location=complement(1723..3240)] [gbkey=CDS]
+...
+```
+> **Notes:** HybSuite v1.1.0 only supports users to integrate single copy sequences (one sequences per locus per sample) into dataset.    
+> If you intend to infer phylogenetic trees using CDS regions of the chloroplast genome, you must first pre-process the original sequences downloaded from NCBI to remove any duplicated sequences for specific genes within each sample file.
 
+#### (2) Stages and processes control
+```
+-skip_stage <STR>                    Skip specific stages (Format: "0123" or "012")
+                                     0="HybSuite checking" 1="Stage 1", 2="Stage 2", 3="Stage 3", 4="Stage 4"
+```
+ - To skip the stages that have already been run, option `-skip_stage` can be specified.
+ - Before running the stage 1-4, HybSuite will check dependencies, input files and your option settings, using `-skip_stage 0` can skip the checking stage.
+ - You can also skip other stages by adding the corresponding numbers to the argument for this option.
 
-#### (2) Threads control
+```
+-skip_genetree_for_coalescent <STR>  Whether to skip constructing single-gene trees for ASTRAL/wASTRAL when running stage 5
+                                     TRUE="Skip", FALSE="NO skipping"
+```
+ - We also offer option `-skip_genetree_for_coalescent` to skip the process of constructing single gene trees if you have run HybSuite before and generated gene trees for coalescent-based trees inference, but want to get new results with new parameters.
+
+#### (3) Threads control
 
 ```
 -nt <INT|AUTO>                       Global threads setting (Default: AUTO)
@@ -191,7 +216,7 @@ bash HybSuite.sh --full_pipeline \
 -nt 8
 ```
 
-#### (3) Number of samples to run in parallel
+#### (4) Number of samples to run in parallel
 ```
 -process <INT|all>                   Number of samples to run in parallel (Default: 1)                                                                                                                                  
                                      "all" means running all samples concurrently (be cautious to set this option)                                                                                                                                 
@@ -205,22 +230,24 @@ bash HybSuite.sh --full_pipeline \
 -process 8
 ```
 
-#### (4) Stages control
+#### (5) Filtering strategies control
 ```
--skip_stage <STR>                    Skip specific stages (Format: "0123" or "012")
-                                     0="HybSuite checking" 1="Stage 1", 2="Stage 2", 3="Stage 3", 4="Stage 4"
+-min_length <INT>                    Minimum sequence length for filtered paralogs and final alignments. (Default: 50)
+                                     Sequences (all putative paralogs) shorter than this value will be filtered
+-mean_length_ratio <0-1>             Minimum length ratio relative to the mean sequence per locus (Default: 0)
+                                     Sequences (all putative paralogs) shorter than this percentage of the maximum length will be filtered
+-max_length_ratio <0-1>              Minimum length ratio relative to the longest sequence per locus (Default: 0)
+                                     Sequences (all putative paralogs) shorter than this percentage of the maximum length will be filtered
+-min_sample_coverage <0-1>           Minimum sample coverage (Default: 0)
+                                     For all putative paralogs in stage 2, HRS and RLWP sequences in stage 3:
+                                     Loci lower than this sample coverage will be filtered
+-min_locus_coverage <0-1>            Minimum locus coverage for filtered paralogs, and HRS and RLWP sequences (Default: 0)
+                                     For all putative paralogs in stage 2, and orthogroups in stage 3:
+                                     Taxa (samples) with lower than this locus coverage will be filtered
 ```
- - To skip the stages that have already been run, option `-skip_stage` can be specified.
- - Before running the stage 1-4, HybSuite will check dependencies, input files and your option settings, using `-skip_stage 0` can skip the checking stage.
- - You can also skip other stages by adding the corresponding numbers to the argument for this option.
+ - HybSuite provides some options to filter out low-quality sequences in phylogenomic datasets according to different criterias.
 
-```
--skip_genetree_for_coalescent <STR>  Whether to skip constructing single-gene trees for ASTRAL/wASTRAL when running stage 5
-                                     TRUE="Skip", FALSE="NO skipping"
-```
- - We also offer option `-skip_genetree_for_coalescent` to skip the process of constructing single gene trees if you have run HybSuite before and generated gene trees for coalescent-based trees inference, but want to get new results with new parameters.
-
-#### (5) Orthology inference methods control
+#### (6) Orthology inference methods control
 ```
 -OI <1-7|a|b|all>                    Orthology inference methods: (one or more of them can be chosen)
                                      1=HRS, 2=RAPP, 3=LS, 4=MI, 5=MO, 6=RT, 7=1to1
@@ -228,11 +255,31 @@ bash HybSuite.sh --full_pipeline \
 ```
  - Option `-OI` is used to specify the orthology inference methods used in the pipeline. You can specify one or more methods by adding the corresponding numbers and specify `a` or `b` to apply [PhyloPyPruner](https://pypi.org/project/phylopypruner/) or [ParaGone](https://github.com/chrisjackson-pellicle/ParaGone) to execute orthology inference algorithums.
 
-#### (6) Phylogenetic trees inference methods control
+#### (7) Phylogenetic trees inference control
 ```
 -tree <1-5|all>                      Tree-building methods:
                                      1=IQ-TREE, 2=RAxML, 3=RAxML-NG, 4=ASTRAL-III, 5=wASTRAL
 ```
  - Option `-tree` is used to specify the softwares used in the stage 5. You can specify one or more softwares to reconstruct phylogenetic trees. For example, you can use `-tree 134` to apply IQ-TREE and RAxML-NG to reconstruct concatenation-based trees, along with ASTRAL-III to reconstruct coalsecent-based trees.
 
-#### (7) 
+```
+-run_modeltest_ng <TRUE/FALSE>       Whether to run ModelTest-NG (Default: TRUE)
+```
+ - For the concatenation-based approach, HybSuite allows users to optionally execute [IQ-TREE](https://github.com/Cibiv/IQ-TREE), [RAxML](https://github.com/stamatak/standard-RAxML), or [RAxML-NG](https://github.com/amkozlov/raxml-ng) under the best-fit model selected by [Modeltest-NG](https://academic.oup.com/mbe/article/37/1/291/5552155), based on the corrected Akaike Information Criterion (AICc). Alternatively, users can bypass Modeltest-NG by specifing option `-run_modeltest_ng` with `FALSE` to rely on IQ-TREE and RAxML-NG to automatically identify the best-fit model using the "-M" option in IQ-TREE and the "--model" parameter in RAxML-NG. 
+ - But for RAxML, if you want to bypass ModelTest-NG, you should also specify a self-defined argument for the option `-raxml_m` in HybSuite to select a model for running RAxML (default: GTRGAMMA).
+
+```
+-run_sortadate <TRUE/FALSE>          Whether to run SortaDate (Default: TRUE)
+-sortadate_genes_num <INT>           The number of best genes selected by Sortadate (Default: 25)
+ ```
+ - By default, the alignments corresponding to all gene trees are concatenated into a supermatrix, which is then used to recalculate branch lengths of the ASTRAL-III and wASTRAL trees using the "-f e" option in RAxML. Additionally, option `-run_sortadate` can be specified as `TRUE` to select user-defined number of alignments (default: 25) with the highest taxon sampling, the most consistent root-to-tip distances, and the least topological conflict with the resulting species trees using [SortaDate](https://github.com/FePhyFoFum/SortaDate). These selected alignments are then concatenated into a supermatrix for branch length recalculation.
+
+#### (8) Other recommended options
+```
+-log_mode <str>                      Logging verbosity [simple|cmd|full] (Default: cmd)
+```
+ - Option `-log_mode` can be specify to adjust the output mode of logfiles. 
+   - If it is specified as `simple`, then the content of output logfiles will be simple, recording only key information. 
+   - If it is specified as `cmd`, then the content of output logfiles will be simple, recording only key information, and also write a file recording the command used in all HybSuite wrapped tools.
+   - If it is specified as `full`, then the content of output logfiles will be a bit complicated, recording full related information, and also write a file recording the command used in all HybSuite wrapped tools.
+   - The argument `cmd` (default value) is recommended because it provides key information in logfiles with less memory usage than the full one and also record all the commands used in all HybSuite wrapped tools, which is fairly convenient to check the process and reproduce the results.
