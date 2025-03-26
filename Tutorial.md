@@ -1,6 +1,6 @@
 # Welcome to HybSuite Tutorial!
 * [1. HybSuite Pipeline Input](https://github.com/Yuxuanliu-HZAU/HybSuite/wiki/Tutorial#1-hybsuite-pipeline-input)
-  * [a. Input Folder (Necessary)](https://github.com/Yuxuanliu-HZAU/HybSuite/wiki/Tutorial#a-the-input-folder-necessary)
+  * [a. Input Folder (Necessary)](https://github.com/Yuxuanliu-HZAU/HybSuite/wiki/Tutorial#a-input-folder-necessary)
     * [(1) Species name lists for two sources of raw reads](https://github.com/Yuxuanliu-HZAU/HybSuite/wiki/Tutorial#1-species-name-lists-for-two-sources-of-raw-reads)
     * [(2) Outgroup names list (necessary)](https://github.com/Yuxuanliu-HZAU/HybSuite/wiki/Tutorial#2-outgroup-names-list-necessary)
   * [b. Existing Raw Reads (Optional)](https://github.com/Yuxuanliu-HZAU/HybSuite/wiki/Tutorial#b-existing-raw-reads-optional)
