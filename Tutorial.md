@@ -134,15 +134,14 @@ bash HybSuite.sh --full_pipeline \
 ```
 
 ### b. Key Parameteres   
+The following parameters are optional but highly recommended for the pipeline. Specifying these parameters ensures robust phylogenetic results tailored to your specific dataset.    
 
 #### (1) Input Data Parameters  
 
 ```
 -my_raw_data <DIR>                   Directory containing user-provided raw data
 ```
-- **If you have your own raw data,** the -my_raw_data option must be provided to specify the absolute path to the directory containing the raw data in FASTQ or FASTQ.GZ format.     
-  - **Paired-end:** `<taxon>_1.fastq` + `<taxon>_2.fastq` or `<taxon>_1.fq.gz` + `<taxon>_2.fq.gz`    
-  - **Single-end:** `<taxon>.fastq` or `<taxon>.fq.gz`
+- **If you have your own raw data,** the `-my_raw_data` option must be provided to specify the absolute path to the directory containing the raw data in FASTQ or FASTQ.GZ format.     
 - **File naming requirements:**
   - **Paired-end data:** `<taxon>_1.fastq(.gz)` + `<taxon>_2.fastq(.gz)`
   - **Single-end data:** `<taxon>.fastq(.gz)`
@@ -151,7 +150,7 @@ bash HybSuite.sh --full_pipeline \
 ```
 -other_seqs <DIR>                    Additional sequences directory (e.g. PAFTOL data)
 ```
-- **To include additional sequences in your dataset,** use the -other_seqs option to specify the absolute path to the directory containing prepared sequence files in FASTA format.
+- **To include additional sequences in your dataset,** use the `-other_seqs` option to specify the absolute path to the directory containing prepared sequence files in FASTA format.
 - **Sources of additional sequences:**
   - Public platforms like [PAFTOL](https://www.kew.org/science/our-science/projects/plant-and-fungal-trees-of-life) or [NCBI](https://www.ncbi.nlm.nih.gov/).
   - Assembled sequences from tools like [aTRAM](https://github.com/juliema/aTRAM) or [HybPhyloMaker](https://github.com/tomas-fer/HybPhyloMaker).  
@@ -173,6 +172,7 @@ TCCAGTTGCCTTGCTTCTGGATCTGTTGACCACTCCGTCAAGCTCTACAAGTTTCCCAGTGGGGAGTTTGAGAC...
 - **Format 2 (NCBI-style):** The annotation line for each sequence should follow the format `>... [gene=<locus_name>] ...`, where:
   - `<locus_name>` is the locus name. 
   - `...` represents arbitrary characters.
+  - `<locus_name>` must be enclosed within `[gene=` and `]`.
 > **Example:** The sequence file below, downloaded from [NCBI](https://www.ncbi.nlm.nih.gov/), includes all loci in the chloroplast CDS region of one species from our test dataset. In this file, the locus names (e.g., `rps12`, `psbA`, `matK`) are enclosed within `[gene=` and `]`.
 ```
 >lcl|NC_035548.1_cds_YP_009412500.1_1 [gene=rps12] [locus_tag=CKM06_pgp043] [db_xref=GeneID:33873710] [protein=ribosomal protein S12] [exception=trans-splicing] [protein_id=YP_009412500.1] [location=complement(join(98050..98075,98612..98843,69461..69574))] [gbkey=CDS]
