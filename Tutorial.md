@@ -1,10 +1,27 @@
-# Welcome to the HybSuite Tutorial!
+# Welcome to HybSuite Tutorial!
 * [1. HybSuite Pipeline Input](https://github.com/Yuxuanliu-HZAU/HybSuite/wiki/Tutorial#1-hybsuite-pipeline-input)
+  * [a. Input Folder (Necessary)](https://github.com/Yuxuanliu-HZAU/HybSuite/wiki/Tutorial#a-the-input-folder-necessary)
+    * [(1) Species name lists for two sources of raw reads](https://github.com/Yuxuanliu-HZAU/HybSuite/wiki/Tutorial#1-species-name-lists-for-two-sources-of-raw-reads)
+    * [(2) Outgroup names list (necessary)](https://github.com/Yuxuanliu-HZAU/HybSuite/wiki/Tutorial#2-outgroup-names-list-necessary)
+  * [b. Existing Raw Reads (Optional)](https://github.com/Yuxuanliu-HZAU/HybSuite/wiki/Tutorial#b-existing-raw-reads-optional)
+  * [c. Target sequences (Necessary)](https://github.com/Yuxuanliu-HZAU/HybSuite/wiki/Tutorial#c-target-sequences-necessary)
 * [2. HybSuite Command Usages](https://github.com/Yuxuanliu-HZAU/HybSuite/wiki/Tutorial#2-hybsuite-command-usages)
+  * [a. Full Pipeline Execution](https://github.com/Yuxuanliu-HZAU/HybSuite/wiki/Tutorial#a-full-pipeline-execution)
+  * [b. Partial Pipeline Execution](https://github.com/Yuxuanliu-HZAU/HybSuite/wiki/Tutorial#b-partial-pipeline-execution)
 * [3. Configuring HybSuite Parameters](https://github.com/Yuxuanliu-HZAU/HybSuite/wiki/Tutorial#3-configuring-hybsuite-parameters)
+  * [a. Required Parameters](https://github.com/Yuxuanliu-HZAU/HybSuite/wiki/Tutorial#a-required-parameters)
+  * [b. Key Parameteres](https://github.com/Yuxuanliu-HZAU/HybSuite/wiki/Tutorial#b-key-parameteres)
+    * [(1) Input Data Parameters](https://github.com/Yuxuanliu-HZAU/HybSuite/wiki/Tutorial#1-input-data-parameters)
+    * [(2) Stages and processes control](https://github.com/Yuxuanliu-HZAU/HybSuite/wiki/Tutorial#2-stages-and-processes-control)
+    * [(3) Threads control](https://github.com/Yuxuanliu-HZAU/HybSuite/wiki/Tutorial#3-threads-control)
+    * [(4) Parallel Sample Processing](https://github.com/Yuxuanliu-HZAU/HybSuite/wiki/Tutorial#4-parallel-sample-processing)
+    * [(5) Filtering strategies control](https://github.com/Yuxuanliu-HZAU/HybSuite/wiki/Tutorial#5-filtering-strategies-control)
+    * [(6) Orthology inference methods control](https://github.com/Yuxuanliu-HZAU/HybSuite/wiki/Tutorial#6-orthology-inference-methods-control)
+    * [(7) Phylogenetic trees inference control](https://github.com/Yuxuanliu-HZAU/HybSuite/wiki/Tutorial#7-phylogenetic-trees-inference-control)
+    * [(8) Other Recommended Options](https://github.com/Yuxuanliu-HZAU/HybSuite/wiki/Tutorial#8-other-recommended-options)
 
 ## 1. HybSuite Pipeline Input
-### The input folder (necessary)
+### a. Input Folder (Necessary)
 Containing necessary input `.txt` files.     
 Textfiles in the following should be optionally or necessarily provided in the input folder. The absolute path to the input folder (`<input_directory>`) needs to be specified by the parameter `-i` and the structure of the input folder should be:    
 ```
@@ -16,7 +33,7 @@ Textfiles in the following should be optionally or necessarily provided in the i
 
 #### **(1) Species name lists for two sources of raw reads**       
 
-The user can optionally provide at least one of the **two following types of species name lists** for two sources of raw reads in the `<input directory>` specified by `-i`:     
+You can optionally provide at least one of the **two following types of species name lists** for two sources of raw reads in the `<input directory>` specified by `-i`:     
     
   - **Type1: `SRR_Spname.txt`** (optional)     
   A list of SRA accession numbers (typically starting with SRR or ERR) and their corresponding species names.    
@@ -48,18 +65,21 @@ The outgroup species names in this analysis.
 taxon1
 ```
 ---
-### Existing raw reads (optional)
-If `My_Spname.txt` is provided in the `<input directory>`, the user should specify the local directory of the raw data in fastq/fastq.gz format with the option `-my_raw_data`     
-> **Note:** Every raw data file's name (without suffix) should correspond with the species name in `My_Spname.txt`. **Paired-end and single-end data are both allowed**.    
-> For example, if the species `Rosa_chinensis` exists in `My_Spname.txt`, the filename of its existing raw data should be:    
-> - for **paired-end data**: `Rosa_chinensis_1.fq.gz` and `Rosa_chinensis_2.fq.gz`     
-> - for **single-end data**: `Rosa_chinensis.fq.gz`
-> - The suffix can be **`fq.gz` or `.fq` or `.fastq.gz` or `.fastq`.**    
+### b. Existing Raw Reads (Optional)
+If `My_Spname.txt` is provided in the <input directory>, users should specify the local directory of raw data in fastq/fastq.gz format using the `-my_raw_data` option.     
+**Note:**     
+ - The filename of each raw data file (without suffix) must match the species name in `My_Spname.txt`.
+ - **Both paired-end and single-end data are supported.**
+ - For example, if `Rosa_chinensis` is listed in My_Spname.txt, its raw data files should be named as follows:
+ - **Paired-end data:** Rosa_chinensis_1.fq.gz and Rosa_chinensis_2.fq.gz
+ - **Single-end data:** Rosa_chinensis.fq.gz
+ - **Supported suffixes:** .fq.gz, .fq, .fastq.gz, or .fastq.
 ---
-### Target sequences (necessary)
-- The required format of target sequences file is nearly as the same as the one for [HybPiper](https://github.com/mossmatters/HybPiper).      
-- The only one different thing is that as for the target sequence file for Hybsuite, the gene name for a target sequence of should be placed immediately after the final hyphen (`-`) in the line, as shown in the `Reference.fasta` for [the test dataset](https://github.com/Yuxuanliu-HZAU/HybSuite/wiki/Test-dataset#1-files-in-input):
-- You can check more details [here](https://github.com/mossmatters/HybPiper#target-sequences) to edit your target file.
+### c. Target Sequences (Necessary)
+- The required format for the target sequences file is nearly identical to that used in [HybPiper](https://github.com/mossmatters/HybPiper).
+- The only difference is that in HybSuite, the gene name for a target sequence must be placed immediately after the final hyphen (`-`) in the header line (see example showed below).
+- For an example, see the `Reference.fasta` file in [the test dataset](https://github.com/Yuxuanliu-HZAU/HybSuite/wiki/Test-dataset#1-files-in-input).
+- For more details, refer to [HybPiper's documentation](https://github.com/mossmatters/HybPiper#target-sequences) to edit your target file.
       
 ```
 >Elaeagnus-pungens-4471
@@ -80,13 +100,13 @@ ACGATAGGTCAAGCAAATGGTGTGTACGACAAGCCAATCGATCTCCGATTCTGTGATTAC
 ## 2. HybSuite Command Usages
 The HybSuite pipeline consists of five sequential stages. To execute the pipeline up to a specific stage, use the corresponding subcommand as follows:   
 
-### Full Pipeline Execution
+### a. Full Pipeline Execution
 To run the entire pipeline:
 ```  
 bash HybSuite.sh --full_pipeline [options]...
 ```
 
-### Partial Pipeline Execution
+### b. Partial Pipeline Execution
 To run the pipeline up to a specific stage, use the following subcommands:   
 #### (1) Run until finishing stage 1
 ```  
