@@ -139,17 +139,21 @@ A directory containing log files. All log files for each stage of the pipeline a
 ```
 00-logs_and_reports/
 └── logs/
-    ├── HybSuite_Checking_<current_time>.log
-    ├── Stage1_NGS_dataset_construction_<current_time>.log
-    ├── Stage2_HybPiper_pipeline_<current_time>.log
-    ├── Stage3_Orthologs_inference_<current_time>.log
-    └── Stage4_Phylogenetic_trees_inference_<current_time>.log
+    ├── HybSuite_Checking_<current_time>.log    
+    ├── HybSuite_cmd_<current_time>.log    
+    ├── Stage1_NGS_dataset_construction_<current_time>.log    
+    ├── Stage2_Data_assembly_and_filtered_paralogs_recovering_<current_time>.log    
+    ├── Stage3_Orthologs_inference_<current_time>.log    
+    ├── Stage4_Sequence_alignment_trimming_and_supermatrix_<current_time>.log    
+    └── Stage5_Phylogenetic_trees_inference_<current_time>.log    
 ```
-- `HybSuite_Checking_<current_time>.log`. The log file produced by running the preparing stage: "HybSuite_Checking".    
-- `Stage1_NGS_dataset_construction_<current_time>.log`. The log file produced by running the stage1: "NGS_dataset_construction".   
-- `Stage2_HybPiper_pipeline_<current_time>.log`. The log file produced by running the stage2: "HybPiper_pipeline".    
-- `Stage3_Orthologs_inference_<current_time>.log`. The log file produced by running the stage3: "Orthologs_inference".     
-- `Stage4_Phylogenetic_trees_inference_<current_time>.log`. The log file produced by running the stage4: "Phylogenetic_trees_inference".      
+- `HybSuite_Checking_<current_time>.log`: The log file produced by running the preparing stage: "HybSuite_Checking".
+- `HybSuite_cmd_<current_time>.log`: The log file recording all commands used by HybSuite-wrapped tools. This file is only generated when -log_mode is set to cmd or full.    
+- `Stage1_NGS_dataset_construction_<current_time>.log`: The log file produced by running the stage1: "NGS_dataset_construction".   
+- `Stage2_Data_assembly_and_filtered_paralogs_recovering_<current_time>.log`: The log file produced by running the stage2: "Data_assembly_and_filtered_paralogs_recovering".    
+- `Stage3_Orthologs_inference_<current_time>.log`: The log file produced by running the stage3: "Orthologs_inference".     
+- `Stage4_Sequence_alignment_trimming_and_supermatrix_<current_time>.log`: The log file produced by running the stage4: "Sequence_alignment_trimming_and_supermatrix".
+- `Stage5_Phylogenetic_trees_inference_<current_time>.log`: The log file produced by running the stage5: "Phylogenetic_trees_inference".     
 <br>
 
 ### `00-logs_and_reports` -> `reports`
@@ -165,26 +169,17 @@ A directory containing report files in. All report files for each step of the pi
     ├── Samples_coverage_for_each_locus_<OI>.tsv
     └── Loci_coverage_for_each_sample_<OI>.tsv
 ```
-- `All_Spname_list.txt`. A file that includes all sample names from your research.
-- `NCBI_Spname_list.txt`. A file that includes all sample names whose Next Generation Sequencing (NGS) raw data was downloaded from NCBI.
-- `NCBI_SRR_list.txt`. A file that includes all Sequence Read Archive (SRA) IDs used to download NGS raw data from NCBI. These SRA IDs correspond with the sample names listed in the `NCBI_Spname_list.txt` file.
-- `Other_seqs_Spname_list.txt`. A file including the names of all samples whose sequences are present in the directory pointed to by the `-other_seqs` option and are incorporated into the dataset.
-- `Ref_gene_name_list.txt`. A file including the names of all genes in the target sequences (specified by the option `-t`)
+- `All_Spname_list.txt`: A file that includes all sample names from your research.
+- `NCBI_Spname_list.txt`: A file that includes all sample names whose Next Generation Sequencing (NGS) raw data was downloaded from NCBI.
+- `NCBI_SRR_list.txt`: A file that includes all Sequence Read Archive (SRA) IDs used to download NGS raw data from NCBI. These SRA IDs correspond with the sample names listed in the `NCBI_Spname_list.txt` file.
+- `Other_seqs_Spname_list.txt`: A file including the names of all samples whose sequences are present in the directory pointed to by the `-other_seqs` option and are incorporated into the dataset.
+- `Ref_gene_name_list.txt`: A file including the names of all genes in the target sequences (specified by the option `-t`)
 
 ---
 
-## `01-HybPiper_results`
-A directory containing HybPiper analysis results.
-```
-01-HybPiper_results/
-├── 01-assembled_data/
-├── 02-stats/
-├── 03-recovery_heatmap/
-├── 04-retrieved_sequences/
-├── 05-filtered_sequences_by_length/
-├── 06-paralogs_all_fasta/
-└── 07-paralogs_reports/
-```
+## `01-Assembled_data`
+A directory containing assembled sequence data produced by [`hybpiper assemble` command in HybPiper]
+
 ### `01-HybPiper_results` -> `01-assembled_data`
 A directory containing assembled sequence data produced by [`hybpiper assemble` command in HybPiper](https://github.com/mossmatters/HybPiper/wiki/Tutorial#running-multiple-samples).
 ```
@@ -197,6 +192,18 @@ A directory containing assembled sequence data produced by [`hybpiper assemble` 
 - `HybPiper_namelist.txt`. A file including names as input to run the command [`hybpiper assemble`](https://github.com/mossmatters/HybPiper/wiki/Tutorial#running-multiple-samples).
 - More details about files in the output folders `<taxon>` in this directory can be found in [here](https://github.com/mossmatters/HybPiper/wiki/Results-and-output-files#10-hybpiper-assemble).    
 <br>    
+
+```
+01-HybPiper_results/
+├── 01-assembled_data/
+├── 02-stats/
+├── 03-recovery_heatmap/
+├── 04-retrieved_sequences/
+├── 05-filtered_sequences_by_length/
+├── 06-paralogs_all_fasta/
+└── 07-paralogs_reports/
+```
+
 
 ### `01-HybPiper_results` -> `02-stats`
 A directory containing statistical results produced by [`hybpiper stats` command in HybPiper](https://github.com/mossmatters/HybPiper/wiki/Tutorial#summary-statistics) and [`hybpiper filter_by_length` command in HybPiper](https://github.com/mossmatters/HybPiper/wiki#hybpiper-filter_by_length)
