@@ -67,18 +67,19 @@ taxon1
 ---
 ### b. Existing Raw Reads (Optional)
 If `My_Spname.txt` is provided in the <input directory>, users should specify the local directory of raw data in fastq/fastq.gz format using the `-my_raw_data` option.     
-**Note:**     
- - The filename of each raw data file (without suffix) must match the species name in `My_Spname.txt`.
- - **Both paired-end and single-end data are supported.**
- - For example, if `Rosa_chinensis` is listed in My_Spname.txt, its raw data files should be named as follows:
- - **Paired-end data:** Rosa_chinensis_1.fq.gz and Rosa_chinensis_2.fq.gz
- - **Single-end data:** Rosa_chinensis.fq.gz
- - **Supported suffixes:** .fq.gz, .fq, .fastq.gz, or .fastq.
+> **Note:**       
+> The filename of each raw data file (without suffix) must match the species name in `My_Spname.txt`.    
+> **Both paired-end and single-end data are supported.**   
+         
+> **For example,** if `Rosa_chinensis` is listed in My_Spname.txt, its raw data files should be named as follows:    
+> **Paired-end data:** `Rosa_chinensis_1.fq.gz` and `Rosa_chinensis_2.fq.gz`    
+> **Single-end data:** `Rosa_chinensis.fq.gz`    
+> **Supported suffixes:** `.fq.gz`, `.fq`, `.fastq.gz`, or `.fastq`.    
 ---
 ### c. Target Sequences (Necessary)
 - The required format for the target sequences file is nearly identical to that used in [HybPiper](https://github.com/mossmatters/HybPiper).
 - The only difference is that in HybSuite, the gene name for a target sequence must be placed immediately after the final hyphen (`-`) in the header line (see example showed below).
-- For an example, see the `Reference.fasta` file in [the test dataset](https://github.com/Yuxuanliu-HZAU/HybSuite/wiki/Test-dataset#1-files-in-input).
+- For example, see the `Reference.fasta` file in [the test dataset](https://github.com/Yuxuanliu-HZAU/HybSuite/wiki/Test-dataset#1-files-in-input).
 - For more details, refer to [HybPiper's documentation](https://github.com/mossmatters/HybPiper#target-sequences) to edit your target file.
       
 ```
