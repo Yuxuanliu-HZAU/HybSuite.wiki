@@ -26,13 +26,14 @@
         * [IQTREE](https://github.com/Yuxuanliu-HZAU/HybSuite/wiki/Results-and-output-files#07-concatenation-based_trees---oi---iqtree)
 		* [RAxML](https://github.com/Yuxuanliu-HZAU/HybSuite/wiki/Results-and-output-files#07-concatenation-based_trees---oi---raxml)
 		* [RAxML-NG](https://github.com/Yuxuanliu-HZAU/HybSuite/wiki/Results-and-output-files#07-concatenation-based_trees---oi---raxml-ng)
-* [08-Coalescent-based_trees](https://github.com/Yuxuanliu-HZAU/HybSuite/wiki/Results-and-output-files#06-coalescent-based_trees)
-    * [01-Gene_trees](https://github.com/Yuxuanliu-HZAU/HybSuite/wiki/Results-and-output-files#08-coalescent-based_trees---oi---01-gene_trees)
-    * [02-Rerooted_gene_trees](https://github.com/Yuxuanliu-HZAU/HybSuite/wiki/Results-and-output-files#08-coalescent-based_trees---oi---02-rerooted_gene_trees)
-    * [03-Combined_gene_trees](https://github.com/Yuxuanliu-HZAU/HybSuite/wiki/Results-and-output-files#08-coalescent-based_trees---oi---03-combined_gene_trees)
-    * [04-Species_tree](https://github.com/Yuxuanliu-HZAU/HybSuite/wiki/Results-and-output-files#08-coalescent-based_trees---oi---04-species_tree)
-    * [05-05-Recalculated_bl_species_tree]()
-	* [06-PhyParts_PieCharts](https://github.com/Yuxuanliu-HZAU/HybSuite/wiki/Results-and-output-files#08-coalescent-based_trees---oi---06-phyparts_piecharts)
+* [08-Coalescent-based_trees](https://github.com/Yuxuanliu-HZAU/HybSuite/wiki/Results-and-output-files#08-coalescent-based_trees)
+    * [`<OI>`](https://github.com/Yuxuanliu-HZAU/HybSuite/wiki/Results-and-output-files#07-concatenation-based_trees---oi)   
+		* [01-Gene_trees](https://github.com/Yuxuanliu-HZAU/HybSuite/wiki/Results-and-output-files#08-coalescent-based_trees---oi---01-gene_trees)
+		* [02-Rerooted_gene_trees](https://github.com/Yuxuanliu-HZAU/HybSuite/wiki/Results-and-output-files#08-coalescent-based_trees---oi---02-rerooted_gene_trees)
+		* [03-Combined_gene_trees](https://github.com/Yuxuanliu-HZAU/HybSuite/wiki/Results-and-output-files#08-coalescent-based_trees---oi---03-combined_gene_trees)
+		* [04-Species_tree](https://github.com/Yuxuanliu-HZAU/HybSuite/wiki/Results-and-output-files#08-coalescent-based_trees---oi---04-species_tree)
+		* [05-05-Recalculated_bl_species_tree]()
+		* [06-PhyParts_PieCharts](https://github.com/Yuxuanliu-HZAU/HybSuite/wiki/Results-and-output-files#08-coalescent-based_trees---oi---06-phyparts_piecharts)
 ---
 ## Output File Naming Conventions
 
@@ -272,18 +273,18 @@ A directory containing original and filtered HRS sequences, including the recove
 03-Orthology_inference/
 └── HRS/
     ├── 01-Original_HRS_sequences
-		└── <locus_name>.FNA
-	├── 02-Original_HRS_sequences_reports_and_heatmap
-		├── Original_HRS_heatmap.png
-		└── Original_HRS_seq_lengths.tsv
-	├── 03-Filtered_HRS_sequences
-		└── <locus_name>.FNA
-	└── 04-Filtered_HRS_sequences_reports_and_heatmap
-		├── Filtered_HRS_heatmap.png
-		├── Filtered_HRS_seq_lengths.tsv
-		├── Filtered_out_HRS_seqs_with_low_length_info.tsv
-		├── Filtered_out_samples_with_low_locus_coverage_info.tsv
-		└── Filtered_out_loci_with_low_sample_coverage_info.tsv
+        └── <locus_name>.FNA
+    ├── 02-Original_HRS_sequences_reports_and_heatmap
+        ├── Original_HRS_heatmap.png
+        └── Original_HRS_seq_lengths.tsv
+    ├── 03-Filtered_HRS_sequences
+        └── <locus_name>.FNA
+    └── 04-Filtered_HRS_sequences_reports_and_heatmap
+        ├── Filtered_HRS_heatmap.png
+        ├── Filtered_HRS_seq_lengths.tsv
+        ├── Filtered_out_HRS_seqs_with_low_length_info.tsv
+        ├── Filtered_out_samples_with_low_locus_coverage_info.tsv
+        └── Filtered_out_loci_with_low_sample_coverage_info.tsv
 ```
 
 - `01-Original_HRS_sequences`
@@ -316,18 +317,18 @@ A directory containing original and filtered RLWP sequences, including the recov
 03-Orthology_inference/
 └── RLWP/
     ├── 01-Original_RLWP_sequences
-		└── <locus_name>.FNA
-	├── 02-Original_RLWP_sequences_reports_and_heatmap
-		├── Original_RLWP_heatmap.png
-		└── Original_RLWP_seq_lengths.tsv
-	├── 03-Filtered_RLWP_sequences
-		└── <locus_name>.FNA
-	└── 04-Filtered_RLWP_sequences_reports_and_heatmap
-		├── Filtered_RLWP_heatmap.png
-		├── Filtered_RLWP_seq_lengths.tsv
-		├── Filtered_out_RLWP_seqs_with_low_length_info.tsv
-		├── Filtered_out_samples_with_low_locus_coverage_info.tsv
-		└── Filtered_out_loci_with_low_sample_coverage_info.tsv
+        └── <locus_name>.FNA
+    ├── 02-Original_RLWP_sequences_reports_and_heatmap
+        ├── Original_RLWP_heatmap.png
+        └── Original_RLWP_seq_lengths.tsv
+    ├── 03-Filtered_RLWP_sequences
+        └── <locus_name>.FNA
+    └── 04-Filtered_RLWP_sequences_reports_and_heatmap
+        ├── Filtered_RLWP_heatmap.png
+        ├── Filtered_RLWP_seq_lengths.tsv
+        ├── Filtered_out_RLWP_seqs_with_low_length_info.tsv
+        ├── Filtered_out_samples_with_low_locus_coverage_info.tsv
+        └── Filtered_out_loci_with_low_sample_coverage_info.tsv
 ```
 
 - `01-Original_RLWP_sequences/<locus_name>.FNA`: Files with retrieved sequences in FASTA format, produced by [`hybpiper retrieve_sequences`](https://github.com/mossmatters/HybPiper/wiki/Tutorial#retrieving-sequences) (refered to RLWP sequences in the following).    
@@ -373,9 +374,9 @@ A directory containing original and filtered RLWP sequences, including the recov
 └── PhyloPyPruner/
     ├── Input
     ├── Output_LS
-	├── Output_MI
-	├── Output_MO
-	├── Output_RT
+    ├── Output_MI
+    ├── Output_MO
+    ├── Output_RT
     └── Output_1to1
 ```
 - `PhyloPyPruner/Input`: A directory containing trimmed alignments of each loci and their gene trees (input files for running PhyloPyPruner)
@@ -466,13 +467,16 @@ A directory containing species tree inference results (coalescent-based_trees re
     ├── 02-Rerooted_gene_trees
     ├── 03-Combined_gene_trees
     ├── 04-Species_tree
-	├── 05-Recalculated_bl_species_tree
+    ├── 05-Recalculated_bl_species_tree
     ├── 06-PhyParts_PieCharts
     ├── Final_ASTRAL_gene_list.txt
     ├── gene_with_lt_5_seqs.txt
     └── gene_with_mt_5_seqs.txt
 
 ```
+### `08-Coalescent-based_trees` -> `<OI>`
+A directory containing coalescent-based tree results for a specific `<OI>` dataset.  
+
 ### `08-Coalescent-based_trees` -> `<OI>` -> `01-Gene_trees`    
 A directory containing gene trees generated from alignments in the `<OI>` dataset.
 - `<ortholog_group_name>`: A directory containing gene tree of locus `<ortholog_group_name>`.
@@ -502,6 +506,7 @@ A directory containing all processing files and final results for branch length 
 - `partition_recalculating_bl.txt`: The partition file for the `Supermatrix_for_recalculating_bl.fasta`.
 - `RAxML_*.tre`: The processing files generated by RAxML.
 - `ASTRAL_<prefix>_<OI>_sorted_bl_rr.tre` or `wASTRAL_<prefix>_<OI>_sorted_bl_rr.tre`: The ASTRAL/wASTRAL tree with the recalculated branch length.
+- `SortaDate_results` (optional): A directory containing the alignments selected by SortaDate and the resulting tree with recalculated branch length.
 
 ### `08-Coalescent-based_trees` -> `<OI>` -> `06-PhyParts_PieCharts`
 A directory containing visualizing results generated by PhyParts.    
