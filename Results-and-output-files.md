@@ -4,9 +4,9 @@
         * [02-Raw-reads_fastq_gz](https://github.com/Yuxuanliu-HZAU/HybSuite/wiki/Results-and-output-files#ngs_dataset---01-downloaded_raw_data---02-raw-reads_fastq_gz)
     * [02-Downloaded_clean_data](https://github.com/Yuxuanliu-HZAU/HybSuite/wiki/Results-and-output-files#ngs_dataset---02-downloaded_clean_data)
     * [03-My_clean_data](https://github.com/Yuxuanliu-HZAU/HybSuite/wiki/Results-and-output-files#ngs_dataset---03-my_clean_data)
-* [00-logs_and_reports](https://github.com/Yuxuanliu-HZAU/HybSuite/wiki/Results-and-output-files#00-logs_and_reports)
-    * [logs](https://github.com/Yuxuanliu-HZAU/HybSuite/wiki/Results-and-output-files#00-logs_and_reports---logs)
-    * [reports](https://github.com/Yuxuanliu-HZAU/HybSuite/wiki/Results-and-output-files#00-logs_and_reports---reports)
+* [00-logs_and_checklists](https://github.com/Yuxuanliu-HZAU/HybSuite/wiki/Results-and-output-files#00-logs_and_checklists)
+    * [logs](https://github.com/Yuxuanliu-HZAU/HybSuite/wiki/Results-and-output-files#00-logs_and_checklists---logs)
+    * [reports](https://github.com/Yuxuanliu-HZAU/HybSuite/wiki/Results-and-output-files#00-logs_and_checklists---reports)
 * [01-Assembled_data](https://github.com/Yuxuanliu-HZAU/HybSuite/wiki/Results-and-output-files#01-assembled_data)
 * [02-All_paralogs](https://github.com/Yuxuanliu-HZAU/HybSuite/wiki/Results-and-output-files#02-all_paralogs)
     * [01-Original_paralogs](https://github.com/Yuxuanliu-HZAU/HybSuite/wiki/Results-and-output-files#02-all_paralogs---01-original_paralogs)
@@ -132,15 +132,15 @@ A directory containing existing and user-provided cleaned sequencing data.
 A directory containing all logs and checklists files generated during the run.
 
 ```
-00-logs_and_reports/
+00-logs_and_checklists/
 ├── logs/
 └── checklists/
 ```
 
-### `00-logs_and_reports` -> `logs`
+### `00-logs_and_checklists` -> `logs`
 A directory containing log files. All log files for each stage of the pipeline are written to this directory.
 ```
-00-logs_and_reports/
+00-logs_and_checklists/
 └── logs/
     ├── HybSuite_Checking_<current_time>.log    
     ├── HybSuite_cmd_<current_time>.log    
@@ -159,11 +159,11 @@ A directory containing log files. All log files for each stage of the pipeline a
 - `Stage5_Phylogenetic_trees_inference_<current_time>.log`: The log file produced by running the stage5: "Phylogenetic_trees_inference".     
 <br>
 
-### `00-logs_and_reports` -> `checklists`
+### `00-logs_and_checklists` -> `checklists`
 A directory containing checklists files, including species checklists, locus checklists.
 ```
-00-logs_and_reports/
-└── reports/
+00-logs_and_checklists/
+└── checklists/
     ├── Ref_gene_name_list.txt
     ├── All_Spname_list.txt
     ├── NCBI_Spname_list.txt
