@@ -22,14 +22,17 @@
 * [05-Supermatrix](https://github.com/Yuxuanliu-HZAU/HybSuite/wiki/Results-and-output-files#05-supermatrix)
 * [06-ModelTest-NG](https://github.com/Yuxuanliu-HZAU/HybSuite/wiki/Results-and-output-files#04-modeltest-ng)
 * [07-Concatenation-based_trees](https://github.com/Yuxuanliu-HZAU/HybSuite/wiki/Results-and-output-files#07-concatenation-based_trees)
-    * [HRS, RLWP, LS, MI, RT, and/or 1to1](https://github.com/Yuxuanliu-HZAU/HybSuite/wiki/Results-and-output-files/#07-Concatenation-based_trees---hrs-rlwp-ls-mi-mo-rt-andor-1to1)
-        * [IQTREE](https://github.com/Yuxuanliu-HZAU/HybSuite/wiki/Results-and-output-files/#05-concatenated_trees---hrs-rlwp-ls-mi-mo-rt-andor-1to1---iqtree), [RAxML](https://github.com/Yuxuanliu-HZAU/HybSuite/wiki/Results-and-output-files/#05-concatenated_trees---hrs-rlwp-ls-mi-mo-rt-andor-1to1---raxml), and/or [RAxML-NG](https://github.com/Yuxuanliu-HZAU/HybSuite/wiki/Results-and-output-files/#05-concatenated_trees---hrs-rlwp-ls-mi-mo-rt-andor-1to1---raxml-ng)
+    * [<OI>](https://github.com/Yuxuanliu-HZAU/HybSuite/wiki/Results-and-output-files#07-concatenation-based_trees---oi)
+        * [IQTREE](https://github.com/Yuxuanliu-HZAU/HybSuite/wiki/Results-and-output-files#07-concatenation-based_trees---oi---iqtree)
+		* [RAxML](https://github.com/Yuxuanliu-HZAU/HybSuite/wiki/Results-and-output-files#07-concatenation-based_trees---oi---raxml)
+		* [RAxML-NG](https://github.com/Yuxuanliu-HZAU/HybSuite/wiki/Results-and-output-files#07-concatenation-based_trees---oi---raxml-ng)
 * [08-Coalescent-based_trees](https://github.com/Yuxuanliu-HZAU/HybSuite/wiki/Results-and-output-files#06-coalescent-based_trees)
-    * [01-Gene_trees](https://github.com/Yuxuanliu-HZAU/HybSuite/wiki/Results-and-output-files#08-coalescent-based_trees---hrs-rlwp-ls-mi-mo-rt-andor-1to1---01-gene_trees)
-    * [02-Rerooted_gene_trees](https://github.com/Yuxuanliu-HZAU/HybSuite/wiki/Results-and-output-files/#06-coalescent-based_trees---hrs-rlwp-ls-mi-mo-rt-andor-1to1---02-Rerooted_gene_trees)
-    * [03-Combined_gene_trees](https://github.com/Yuxuanliu-HZAU/HybSuite/wiki/Results-and-output-files/#06-coalescent-based_trees---hrs-rlwp-ls-mi-mo-rt-andor-1to1---03-Combined_gene_trees)
-    * [04-ASTRAL_final_trees](https://github.com/Yuxuanliu-HZAU/HybSuite/wiki/Results-and-output-files/#06-coalescent-based_trees---hrs-rlwp-ls-mi-mo-rt-andor-1to1---04-ASTRAL_final_trees), and/or [04-wASTRAL_final_trees](https://github.com/Yuxuanliu-HZAU/HybSuite/wiki/Results-and-output-files/#06-coalescent-based_trees---hrs-rlwp-ls-mi-mo-rt-andor-1to1---04-wASTRAL_final_trees)
-    * [05-PhyParts_PieCharts](https://github.com/Yuxuanliu-HZAU/HybSuite/wiki/Results-and-output-files/#06-coalescent-based_trees---hrs-rlwp-ls-mi-mo-rt-andor-1to1---05-phyparts_piecharts)
+    * [01-Gene_trees](https://github.com/Yuxuanliu-HZAU/HybSuite/wiki/Results-and-output-files#08-coalescent-based_trees---oi---01-gene_trees)
+    * [02-Rerooted_gene_trees](https://github.com/Yuxuanliu-HZAU/HybSuite/wiki/Results-and-output-files#08-coalescent-based_trees---oi---02-rerooted_gene_trees)
+    * [03-Combined_gene_trees](https://github.com/Yuxuanliu-HZAU/HybSuite/wiki/Results-and-output-files#08-coalescent-based_trees---oi---03-combined_gene_trees)
+    * [04-Species_tree](https://github.com/Yuxuanliu-HZAU/HybSuite/wiki/Results-and-output-files#08-coalescent-based_trees---oi---04-species_tree)
+    * [05-05-Recalculated_bl_species_tree]()
+	* [06-PhyParts_PieCharts](https://github.com/Yuxuanliu-HZAU/HybSuite/wiki/Results-and-output-files#08-coalescent-based_trees---oi---06-phyparts_piecharts)
 ---
 ## Output File Naming Conventions
 
@@ -147,10 +150,10 @@ A directory containing log files. All log files for each stage of the pipeline a
     └── Stage5_Phylogenetic_trees_inference_<current_time>.log    
 ```
 - `HybSuite_Checking_<current_time>.log`: The log file produced by running the preparing stage: "HybSuite_Checking".
-- `HybSuite_cmd_<current_time>.log`: The log file recording all commands used by HybSuite-wrapped tools. This file is only generated when `-log_mode` is set to cmd or full.    
+- `HybSuite_cmd_<current_time>.log`: The log file recording all commands used by HybSuite-wrapped tools. This file is only generated when `-log_mode` is set to `cmd` or `full`.    
 - `Stage1_NGS_dataset_construction_<current_time>.log`: The log file produced by running the stage1: "NGS_dataset_construction".   
 - `Stage2_Data_assembly_and_filtered_paralogs_recovering_<current_time>.log`: The log file produced by running the stage2: "Data_assembly_and_filtered_paralogs_recovering".    
-- `Stage3_Orthologs_inference_<current_time>.log`: The log file produced by running the stage3: "Orthologs_inference".     
+- `Stage3_Orthologs_inference_<current_time>.log`: The log file produced by running the stage3: "Orthology_inference".     
 - `Stage4_Sequence_alignment_trimming_and_supermatrix_<current_time>.log`: The log file produced by running the stage4: "Sequence_alignment_trimming_and_supermatrix".
 - `Stage5_Phylogenetic_trees_inference_<current_time>.log`: The log file produced by running the stage5: "Phylogenetic_trees_inference".     
 <br>
@@ -487,19 +490,25 @@ A directory containing the combined gene tree file for the `<OI>` dataset.
 ### `08-Coalescent-based_trees` -> `<OI>` -> `04-Species_tree`    
 A directory containing the final species tree for the `<OI>` dataset, generated by ASTRAL-III.
 - `ASTRAL_<prefix>_<OI>.tre`: The file with species tree infered by ASTRAL-III and generated from rerooted `<OI>` gene trees.
-- `ASTRAL_<prefix>_<OI>_sorted_rr.tre`: The file with the final species tree, rerooted by Phyx, ordered by Newick_Utilis, and with recalculated branch lengths using RAxML.    
-<br>
-If the user chooses to run wASTRAL, the following files will be outputted in this directory:    
-- `wASTRAL_<prefix>_<OI>.tre`: The file with species tree infered by wASTRAL and generated from rerooted `<OI>` gene trees.
-- `wASTRAL_final_ordered_<prefix>_<OI>.tre`: The file with the final species tree, rerooted by Phyx, ordered by Newick_Utilis, and with recalculated branch lengths using RAxML.    
+- `ASTRAL_<prefix>_<OI>_sorted_rr.tre`: The file with the final species tree, rerooted by Phyx, ordered by Newick_Utilis.    
+<br>   
+If you tend to run wASTRAL, the following files will be written in this directory:    
+- `wASTRAL_<prefix>_<OI>.tre`: The file with species tree infered by wASTRAL and generated from rerooted `<OI>` gene trees.   
+- `wASTRAL_<prefix>_<OI>_sorted_rr.tre`: The file with the final species tree, rerooted by Phyx, ordered by Newick_Utilis.    
+
+### `08-Coalescent-based_trees` -> `<OI>` -> `05-Recalculated_bl_species_tree`    
+A directory containing all processing files and final results for branch length recalculation of or ASTRAL/wASTRAL trees.
+- `Supermatrix_for_recalculating_bl.fasta`: The supermatrix concatenated by all gene trees, which is used for branch length recalculation.   
+- `partition_recalculating_bl.txt`: The partition file for the `Supermatrix_for_recalculating_bl.fasta`.
+- `RAxML_*.tre`: The processing files generated by RAxML.
+- `ASTRAL_<prefix>_<OI>_sorted_bl_rr.tre` or `wASTRAL_<prefix>_<OI>_sorted_bl_rr.tre`: The ASTRAL/wASTRAL tree with the recalculated branch length.
 
 ### `08-Coalescent-based_trees` -> `<OI>` -> `06-PhyParts_PieCharts`
 A directory containing visualizing results generated by PhyParts.    
-If the user chooses to run ASTRAL-III, the following files will be outputted in this directory:    
+If you tend to run ASTRAL-III, the following files will be written in this directory:    
 - `ASTRAL_PhyParts.*`: Files containing the PhyParts output files (more details can be found [here](https://bitbucket.org/blackrim/phyparts/src/master/)).   
-- `ASTRAL_PhyPartsPieCharts_<prefix>_<OI>.svg`: The visualization of concordance and conflict between gene trees and the species tree, generated by [PhyPartsPieCharts](https://github.com/mossmatters/phyloscripts/tree/master/phypartspiecharts).
-<br>
-
-If the user chooses to run wASTRAL, the following files will be outputted in this directory:    
+- `ASTRAL_PhyPartsPieCharts_<prefix>_<OI>.svg`: The visualization of concordance and conflict between gene trees and the species tree, generated by [PhyPartsPieCharts](https://github.com/mossmatters/phyloscripts/tree/master/phypartspiecharts).    
+<br>   
+If you tend to run wASTRAL, the following files will be written in this directory:    
 - `wASTRAL_PhyParts.*`: Files containing the PhyParts output files (more details can be found [here](https://bitbucket.org/blackrim/phyparts/src/master/)).    
 - `wASTRAL_PhyPartsPieCharts_<prefix>_<OI>.svg`: The visualization of concordance and conflict between gene trees and the species tree, generated by [PhyPartsPieCharts](https://github.com/mossmatters/phyloscripts/tree/master/phypartspiecharts).
