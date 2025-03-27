@@ -283,19 +283,28 @@ A directory containing original and filtered HRS sequences, including the recove
 		└── Filtered_out_loci_with_low_sample_coverage_info.tsv
 ```
 
-- `01-Original_HRS_sequences/<locus_name>.FNA`: Files with retrieved sequences in FASTA format, produced by [`hybpiper retrieve_sequences`](https://github.com/mossmatters/HybPiper/wiki/Tutorial#retrieving-sequences) (refered to HRS sequences in the following).    
+- `01-Original_HRS_sequences`
+  - `<locus_name>.FNA`: Files with retrieved sequences in FASTA format, produced by [`hybpiper retrieve_sequences`](https://github.com/mossmatters/HybPiper/wiki/Tutorial#retrieving-sequences) (refered to HRS sequences in the following).    
 > **Notes:**     
 > In the HybSuite pipeline, supercontigs are automatically retrieved, including introns and exons, then supercontigs will be retrieved for downstream analysis. HybSuite doesn't support retrieving only introns or exons.
 > Since the downstream analysis needs dna sequences, so users can only retrieve dna sequences, protein sequences are not supported for the next stage.
 
-- `02-Original_HRS_sequences_reports_and_heatmap/Original_HRS_heatmap.png`: A heatmap image file in `*.png` format, depicting the length of the original HRS sequences for each gene and each sample, relative to the mean length (default: mean length, user can define by running `plot_recovery_heatmap.py`) of the sequences in the target file, produced by `plot_recovery_heatmap.py` in Hybsuite
-- `02-Original_HRS_sequences_reports_and_heatmap/Original_HRS_seq_lengths.tsv`: A tsv file recording all original HRS sequences' bp length, length ratio relative to the maximum, and mean length of each locus' sequences in the target file.
-- `03-Filtered_HRS_sequences/<locus_name>.FNA`: Files with filtered HRS sequences in FASTA format, produced by [`hybpiper retrieve_sequences`](https://github.com/mossmatters/HybPiper/wiki/Tutorial#retrieving-sequences).    
-- `04-Filtered_HRS_sequences_reports_and_heatmap/Filtered_HRS_heatmap.png`: A heatmap image file in `*.png` format, depicting the length of the filtered HRS sequences for each gene and each sample, relative to the mean length (default: mean length, user can define by running `plot_recovery_heatmap.py`) of the sequences in the target file, produced by `plot_recovery_heatmap.py` in Hybsuite
-- `04-Filtered_HRS_sequences_reports_and_heatmap/Filtered_HRS_seq_lengths.tsv`: A tsv file recording all filtered HRS sequences' bp length, length ratio relative to the maximum, and mean length of each locus' sequences in the target file.
-- `04-Filtered_HRS_sequences_reports_and_heatmap/Filtered_out_HRS_seqs_with_low_length_info.tsv`: A tsv file recording the information of the HRS sequences with low bp length/length ratio, which has been filtered out from the dataset.
-- `04-Filtered_HRS_sequences_reports_and_heatmap/Filtered_out_samples_with_low_locus_coverage_info.tsv`: A tsv file recording the information of the samples with low locus coverage, which have been filtered out from the dataset.
-- `04-Filtered_HRS_sequences_reports_and_heatmap/Filtered_out_loci_with_low_sample_coverage_info.tsv`: A tsv file recording the information of the loci with low sample coverage, which have been filtered out from the dataset.
+- `02-Original_HRS_sequences_reports_and_heatmap`
+  - `Original_HRS_heatmap.png`: A heatmap image file in `*.png` format, depicting the length of the original HRS sequences for each gene and each sample, relative to the mean length (default: mean length, user can define by running `plot_recovery_heatmap.py`) of the sequences in the target file, produced by `plot_recovery_heatmap.py` in Hybsuite
+- `02-Original_HRS_sequences_reports_and_heatmap`
+  - `Original_HRS_seq_lengths.tsv`: A tsv file recording all original HRS sequences' bp length, length ratio relative to the maximum, and mean length of each locus' sequences in the target file.
+- `03-Filtered_HRS_sequences`
+  - `<locus_name>.FNA`: Files with filtered HRS sequences in FASTA format, produced by [`hybpiper retrieve_sequences`](https://github.com/mossmatters/HybPiper/wiki/Tutorial#retrieving-sequences).    
+- `04-Filtered_HRS_sequences_reports_and_heatmap`
+  - `Filtered_HRS_heatmap.png`: A heatmap image file in `*.png` format, depicting the length of the filtered HRS sequences for each gene and each sample, relative to the mean length (default: mean length, user can define by running `plot_recovery_heatmap.py`) of the sequences in the target file, produced by `plot_recovery_heatmap.py` in Hybsuite
+- `04-Filtered_HRS_sequences_reports_and_heatmap`
+  - `Filtered_HRS_seq_lengths.tsv`: A tsv file recording all filtered HRS sequences' bp length, length ratio relative to the maximum, and mean length of each locus' sequences in the target file.
+- `04-Filtered_HRS_sequences_reports_and_heatmap`
+  - `Filtered_out_HRS_seqs_with_low_length_info.tsv`: A tsv file recording the information of the HRS sequences with low bp length/length ratio, which has been filtered out from the dataset.
+- `04-Filtered_HRS_sequences_reports_and_heatmap`
+  - `Filtered_out_samples_with_low_locus_coverage_info.tsv`: A tsv file recording the information of the samples with low locus coverage, which have been filtered out from the dataset.
+- `04-Filtered_HRS_sequences_reports_and_heatmap`
+  - `Filtered_out_loci_with_low_sample_coverage_info.tsv`: A tsv file recording the information of the loci with low sample coverage, which have been filtered out from the dataset.
 <br>
 
 ### `03-Orthology_inference` -> `RLWP`
@@ -323,14 +332,22 @@ A directory containing original and filtered RLWP sequences, including the recov
 > In the HybSuite pipeline, supercontigs are automatically retrieved, including introns and exons, then supercontigs will be retrieved for downstream analysis. HybSuite doesn't support retrieving only introns or exons.
 > Since the downstream analysis needs dna sequences, so users can only retrieve dna sequences, protein sequences are not supported for the next stage.
 
-- `02-Original_RLWP_sequences_reports_and_heatmap/Original_RLWP_heatmap.png`: A heatmap image file in `*.png` format, depicting the length of the original RLWP sequences for each gene and each sample, relative to the mean length (default: mean length, user can define by running `plot_recovery_heatmap.py`) of the sequences in the target file, produced by `plot_recovery_heatmap.py` in Hybsuite
-- `02-Original_RLWP_sequences_reports_and_heatmap/Original_RLWP_seq_lengths.tsv`: A tsv file recording all original RLWP sequences' bp length, length ratio relative to the maximum, and mean length of each locus' sequences in the target file.
-- `03-Filtered_RLWP_sequences/<locus_name>.FNA`: Files with filtered RLWP sequences in FASTA format, produced by [`hybpiper retrieve_sequences`](https://github.com/mossmatters/HybPiper/wiki/Tutorial#retrieving-sequences).    
-- `04-Filtered_RLWP_sequences_reports_and_heatmap/Filtered_RLWP_heatmap.png`: A heatmap image file in `*.png` format, depicting the length of the filtered RLWP sequences for each gene and each sample, relative to the mean length (default: mean length, user can define by running `plot_recovery_heatmap.py`) of the sequences in the target file, produced by `plot_recovery_heatmap.py` in Hybsuite
-- `04-Filtered_RLWP_sequences_reports_and_heatmap/Filtered_RLWP_seq_lengths.tsv`: A tsv file recording all filtered RLWP sequences' bp length, length ratio relative to the maximum, and mean length of each locus' sequences in the target file.
-- `04-Filtered_RLWP_sequences_reports_and_heatmap/Filtered_out_RLWP_seqs_with_low_length_info.tsv`: A tsv file recording the information of the RLWP sequences with low bp length/length ratio, which has been filtered out from the dataset.
-- `04-Filtered_RLWP_sequences_reports_and_heatmap/Filtered_out_samples_with_low_locus_coverage_info.tsv`: A tsv file recording the information of the samples with low locus coverage, which have been filtered out from the dataset.
-- `04-Filtered_RLWP_sequences_reports_and_heatmap/Filtered_out_loci_with_low_sample_coverage_info.tsv`: A tsv file recording the information of the loci with low sample coverage, which have been filtered out from the dataset.
+- `02-Original_RLWP_sequences_reports_and_heatmap`
+  - `Original_RLWP_heatmap.png`: A heatmap image file in `*.png` format, depicting the length of the original RLWP sequences for each gene and each sample, relative to the mean length (default: mean length, user can define by running `plot_recovery_heatmap.py`) of the sequences in the target file, produced by `plot_recovery_heatmap.py` in Hybsuite
+- `02-Original_RLWP_sequences_reports_and_heatmap`
+  - `Original_RLWP_seq_lengths.tsv`: A tsv file recording all original RLWP sequences' bp length, length ratio relative to the maximum, and mean length of each locus' sequences in the target file.
+- `03-Filtered_RLWP_sequences`
+  - `<locus_name>.FNA`: Files with filtered RLWP sequences in FASTA format, produced by [`hybpiper retrieve_sequences`](https://github.com/mossmatters/HybPiper/wiki/Tutorial#retrieving-sequences).    
+- `04-Filtered_RLWP_sequences_reports_and_heatmap`
+  - `Filtered_RLWP_heatmap.png`: A heatmap image file in `*.png` format, depicting the length of the filtered RLWP sequences for each gene and each sample, relative to the mean length (default: mean length, user can define by running `plot_recovery_heatmap.py`) of the sequences in the target file, produced by `plot_recovery_heatmap.py` in Hybsuite
+- `04-Filtered_RLWP_sequences_reports_and_heatmap`
+  - `Filtered_RLWP_seq_lengths.tsv`: A tsv file recording all filtered RLWP sequences' bp length, length ratio relative to the maximum, and mean length of each locus' sequences in the target file.
+- `04-Filtered_RLWP_sequences_reports_and_heatmap`
+  - `Filtered_out_RLWP_seqs_with_low_length_info.tsv`: A tsv file recording the information of the RLWP sequences with low bp length/length ratio, which has been filtered out from the dataset.
+- `04-Filtered_RLWP_sequences_reports_and_heatmap`
+  - `Filtered_out_samples_with_low_locus_coverage_info.tsv`: A tsv file recording the information of the samples with low locus coverage, which have been filtered out from the dataset.
+- `04-Filtered_RLWP_sequences_reports_and_heatmap`
+  - `Filtered_out_loci_with_low_sample_coverage_info.tsv`: A tsv file recording the information of the loci with low sample coverage, which have been filtered out from the dataset.
 <br>
 
 ### `03-Orthology_inference` -> `ParaGone`
