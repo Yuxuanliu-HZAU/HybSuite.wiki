@@ -32,7 +32,7 @@
 		* [02-Rerooted_gene_trees](https://github.com/Yuxuanliu-HZAU/HybSuite/wiki/Results-and-output-files#08-coalescent-based_trees---oi---02-rerooted_gene_trees)
 		* [03-Combined_gene_trees](https://github.com/Yuxuanliu-HZAU/HybSuite/wiki/Results-and-output-files#08-coalescent-based_trees---oi---03-combined_gene_trees)
 		* [04-Species_tree](https://github.com/Yuxuanliu-HZAU/HybSuite/wiki/Results-and-output-files#08-coalescent-based_trees---oi---04-species_tree)
-		* [05-05-Recalculated_bl_species_tree]()
+		* [05-Recalculated_bl_species_tree](https://github.com/Yuxuanliu-HZAU/HybSuite/wiki/Results-and-output-files#08-coalescent-based_trees---oi---05-recalculated_bl_species_tree)
 		* [06-PhyParts_PieCharts](https://github.com/Yuxuanliu-HZAU/HybSuite/wiki/Results-and-output-files#08-coalescent-based_trees---oi---06-phyparts_piecharts)
 ---
 ## Output File Naming Conventions
@@ -128,13 +128,13 @@ A directory containing existing and user-provided cleaned sequencing data.
 - `<taxon>_clean.single.fq.gz`: File with user-provided compressed cleaned sequencing data (single-end type) in `fq.gz` format (these files will be used to make downstream analysis) .
 ---
 
-## `00-logs_and_reports`
-A directory containing all logs and report files generated during the run.
+## `00-logs_and_checklists`
+A directory containing all logs and checklists files generated during the run.
 
 ```
 00-logs_and_reports/
 ├── logs/
-└── reports/
+└── checklists/
 ```
 
 ### `00-logs_and_reports` -> `logs`
@@ -159,19 +159,26 @@ A directory containing log files. All log files for each stage of the pipeline a
 - `Stage5_Phylogenetic_trees_inference_<current_time>.log`: The log file produced by running the stage5: "Phylogenetic_trees_inference".     
 <br>
 
-### `00-logs_and_reports` -> `reports`
-A directory containing report files in. All report files for each step of the pipeline are written to this directory.
+### `00-logs_and_reports` -> `checklists`
+A directory containing checklists files, including species checklists, locus checklists.
 ```
 00-logs_and_reports/
 └── reports/
-    └── Ref_gene_name_list.txt
+    ├── Ref_gene_name_list.txt
+    ├── All_Spname_list.txt
+    ├── NCBI_Spname_list.txt
+    ├── NCBI_SRR_list.txt
+    └── Other_seqs_Spname_list.txt
 
 ```
+- `Ref_gene_name_list.txt`: A file including the names of all genes in the target sequences (specified by the option `-t`)
 - `All_Spname_list.txt`: A file that includes all sample names from your research.
 - `NCBI_Spname_list.txt`: A file that includes all sample names whose Next Generation Sequencing (NGS) raw data was downloaded from NCBI.
 - `NCBI_SRR_list.txt`: A file that includes all Sequence Read Archive (SRA) IDs used to download NGS raw data from NCBI. These SRA IDs correspond with the sample names listed in the `NCBI_Spname_list.txt` file.
-- `Other_seqs_Spname_list.txt`: A file including the names of all samples whose sequences are present in the directory pointed to by the `-other_seqs` option and are incorporated into the dataset.
-- `Ref_gene_name_list.txt`: A file including the names of all genes in the target sequences (specified by the option `-t`)
+- `Other_seqs_Spname_list.txt`: A file containing the names of all supplemental samples whose sequence files are:
+  - Located in the directory specified by the `-other_seqs` option
+  - Successfully integrated into the final dataset
+
 
 ---
 
@@ -220,7 +227,7 @@ A directory containing all original reports and heatmap.
 02-All_paralogs/
 └── 02-Original_paralog_reports_and_heatmap/
     ├── Original_paralog_heatmap.png
-	└── Original_paralog_report.tsv
+    └── Original_paralog_report.tsv
 ```
 - `Original_paralog_heatmap.png`: A heatmap image file in `*.png` format, depicting the number of original putative paralog sequences for each locus/sample.
 - `Original_paralog_report.tsv`: A tsv file in `*.tsv` format, recording the number of original putative paralog sequences for each locus/sample.
@@ -241,7 +248,7 @@ A directory containing all original reports and heatmap.
 02-All_paralogs/
 └── 04-Filtered_paralog_reports_and_heatmap/
     ├── Filtered_paralog_heatmap.png
-	└── Filtered_paralog_report.tsv
+    └── Filtered_paralog_report.tsv
 ```
 - `Filtered_paralog_heatmap.png`: A heatmap image file in `*.png` format, depicting the number of filtered putative paralog sequences for each locus/sample.
 - `Filtered_paralog_report.tsv`: A tsv file in `*.tsv` format, recording the number of filtered putative paralog sequences for each locus/sample.
@@ -391,7 +398,7 @@ A directory containing trimmed alignments produced by different orthology infere
 ```
 04-Alignments/
 └── <OI>/
-	└──<ortholog_group_name>.trimmed.aln.fasta
+    └──<ortholog_group_name>.trimmed.aln.fasta
 ```
 
 - `<OI>/<ortholog_group_name>.trimmed.aln.fasta`: Trimmed alignments for downstream phylogenomic analysis. These alignments are infered via `<OI>` algorithum.
@@ -496,7 +503,8 @@ A directory containing the final species tree for the `<OI>` dataset, generated 
 - `ASTRAL_<prefix>_<OI>.tre`: The file with species tree infered by ASTRAL-III and generated from rerooted `<OI>` gene trees.
 - `ASTRAL_<prefix>_<OI>_sorted_rr.tre`: The file with the final species tree, rerooted by Phyx, ordered by Newick_Utilis.    
 <br>   
-If you tend to run wASTRAL, the following files will be written in this directory:    
+
+If you tend to run wASTRAL, the following files will be written in this directory:
 - `wASTRAL_<prefix>_<OI>.tre`: The file with species tree infered by wASTRAL and generated from rerooted `<OI>` gene trees.   
 - `wASTRAL_<prefix>_<OI>_sorted_rr.tre`: The file with the final species tree, rerooted by Phyx, ordered by Newick_Utilis.    
 
@@ -514,6 +522,7 @@ If you tend to run ASTRAL-III, the following files will be written in this direc
 - `ASTRAL_PhyParts.*`: Files containing the PhyParts output files (more details can be found [here](https://bitbucket.org/blackrim/phyparts/src/master/)).   
 - `ASTRAL_PhyPartsPieCharts_<prefix>_<OI>.svg`: The visualization of concordance and conflict between gene trees and the species tree, generated by [PhyPartsPieCharts](https://github.com/mossmatters/phyloscripts/tree/master/phypartspiecharts).    
 <br>   
-If you tend to run wASTRAL, the following files will be written in this directory:    
+
+If you tend to run wASTRAL, the following files will be written in this directory:                   
 - `wASTRAL_PhyParts.*`: Files containing the PhyParts output files (more details can be found [here](https://bitbucket.org/blackrim/phyparts/src/master/)).    
 - `wASTRAL_PhyPartsPieCharts_<prefix>_<OI>.svg`: The visualization of concordance and conflict between gene trees and the species tree, generated by [PhyPartsPieCharts](https://github.com/mossmatters/phyloscripts/tree/master/phypartspiecharts).
