@@ -35,7 +35,13 @@
         * [04-ASTRAL_final_trees](https://github.com/Yuxuanliu-HZAU/HybSuite/wiki/Results-and-output-files/#06-coalescent-based_trees---hrs-rlwp-ls-mi-mo-rt-andor-1to1---04-ASTRAL_final_trees), and/or [04-wASTRAL_final_trees](https://github.com/Yuxuanliu-HZAU/HybSuite/wiki/Results-and-output-files/#06-coalescent-based_trees---hrs-rlwp-ls-mi-mo-rt-andor-1to1---04-wASTRAL_final_trees)
         * [05-PhyParts_PieCharts](https://github.com/Yuxuanliu-HZAU/HybSuite/wiki/Results-and-output-files/#06-coalescent-based_trees---hrs-rlwp-ls-mi-mo-rt-andor-1to1---05-phyparts_piecharts)
 ---      
-  
+| Placeholder    | Represents                                                                |
+|----------------|---------------------------------------------------------------------------|
+| `<OI>`         | Any of the 7 orthology inference methods: HRS, RLWP, LS, MI, MO, RT, 1to1 |
+| `<taxon>`      | Taxon name (e.g., `<taxon1>`, `<taxon2>`, etc.) from your NGS raw data    |
+| `<prefix>`     | User-specified output prefix (via `-prefix` option)                       |
+| `<locus_name>` | Target sequence locus (e.g., `<locus_name1>`, `<locus_name2>`, etc.)      |
+ 
 **Assuming that:**   
 - One of the taxon names of the NGS raw data that you will use is `<taxon>`, which stands for `<taxon1>`, `<taxon2>`, `<taxon3>` ...  
 - The prefix of your output files which is specified via the option `-prefix` by the user is `<prefix>`.     
