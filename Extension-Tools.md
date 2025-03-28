@@ -34,41 +34,37 @@ Apart from the main program `HybSuite.sh`, we also offer some extention tools fo
 ### Overview
 - `modified_phypartspiecharts.py` is an enhanced version of the original [`phypartspiecharts.py`](https://github.com/mossmatters/MJPythonNotebooks/blob/master/phypartspiecharts.py) script, specifically designed to visualize gene tree conflict patterns. Based on the method published by Smith et al. in 2015, this script generates pie charts to display gene tree concordance and conflict at phylogenetic tree nodes.
 
-### Usage Examples
+### Usage
 
-- Basic usage:
-The basic usage of `modified_phypartspiecharts.py` is as the same as that of [`phypartspiecharts.py`](https://github.com/mossmatters/MJPythonNotebooks/blob/master/phypartspiecharts.py).
+#### Basic Usage
+- The basic usage of `modified_phypartspiecharts.py` is nearly as the same as that of [`phypartspiecharts.py`](https://github.com/mossmatters/MJPythonNotebooks/blob/master/phypartspiecharts.py). The only difference is that users have to use `--output` to specify the path and filename of the output visiualization results when running `modified_phypartspiecharts.py`, rather than `--svg_name` in [`phypartspiecharts.py`](https://github.com/mossmatters/MJPythonNotebooks/blob/master/phypartspiecharts.py).
+
 ```
-python modified_phypartspiecharts.py species_tree.tre phyparts_prefix 100 species_tree phyparts_root num_genes <options> ...
+python modified_phypartspiecharts.py \
+species_tree phyparts_prefix num_genes ...
 ```
+- **Required Parameters in basic usage**
+  - `species_tree`: Path to species tree file (Newick format)
+  - `phyparts_root`: Prefix of PhyParts output files
+  - `num_genes`: Total number of gene trees
+
 
 ### Extended Functionality
 - Compared to the original version, `modified_phypartspiecharts.py` offers the following major enhancements:
 
-- **Multithreading Support:** Added `-nt/--threads` parameter for multithreaded processing, significantly improving speed for large datasets
+- **Running Efficiency Enhancements**
+  - **Multithreading Support:** Use `-nt/--threads <NUM>` for multithreaded processing, significantly improving speed for large datasets
 
-- **Output Formats:** Support for SVG and PDF format outputs
-- **Tree Display Styles:** Added --tree_type parameter with support for circular, cladogram, and phylogram display modes
-- **Statistical Output:** New --stat parameter to export detailed node statistics to TSV files
-- **Customizable Display:**
-  - `--line_width`: Customize tree branch width.
-  - `--no_italic`: Control whether taxonomic names use italic font.
-  - `--tip_size`: Control leaf node label size.
-  - `--number_size`: Control node number label size.
-  - `--pie_size`: Control pie chart size.
-- **Flexible Number Display:** Customize displayed data types at nodes via the `--show_num_mode` parameter:
-  - **Display absolute counts or proportions**
-  - **Show support/conflict ratios**
-  - **Display original tree support values**
+- **Flexible output mode**
+  - **Support for SVG and PDF format outputs:** Use `--output <output_file>` and specify your outputfile with the extension `.pdf` or `.svg`.
+
 - **Visualization Enhancements**
-  - **Multiple Tree Forms:** Support for circular tree layouts
-  - **Custom Colors:** More flexible color configuration and validation
-  - **Precise Size Control:** Scaling factors for visual element sizing
-  - **High-Resolution Support:** Adjustable DPI parameter for high-quality images
-- **Input Validation**
-  - **File Validation:** Verifies all required input files at startup
-  - **Parameter Validation:** Thoroughly checks all user input parameters with clear error messaging
-  - **Color Validation:** Uses matplotlib to validate color values
+  - **Support for circular, cladogram, and phylogram display types:** use `--tree_type <circular|cladogram|phylo>` 
+  - **Statistical Output:** use `--stat` parameter to export detailed node statistics to TSV files
+- **Customizable Display:**
+  - **Support for controlling tree branch width display:** Use `--line_width <NUM>`
+  - **Support for controlling whether taxonomic names use italic font:** Use `--no_italic`
+  - **Support for controlling leaf node label size:** `--tip_size`
   
 ### Parameters
 - **Required Parameters**
