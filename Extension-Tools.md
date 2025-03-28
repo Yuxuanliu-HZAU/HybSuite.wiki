@@ -50,27 +50,21 @@ species_tree phyparts_prefix num_genes ...
 
 
 ### Extended Functionality
-- Compared to the original version, `modified_phypartspiecharts.py` offers the following major enhancements:
+Compared to the original version, `modified_phypartspiecharts.py` offers the following major enhancements:
 
-- **Running Efficiency Enhancements**
-  - **Multithreading Support:** Use `-nt/--threads <NUM>` for multithreaded processing, significantly improving speed for large datasets
+#### Running Efficiency Enhancements
+- **Multithreading Support:** Use `-nt/--threads <NUM>` for multithreaded processing, significantly improving speed for large datasets
 
-- **Flexible output mode**
-  - **Support for SVG and PDF format outputs:** Use `--output <output_file>` and specify your outputfile with the extension `.pdf` or `.svg`.
+#### Output Files Enhancements
+- **Support for SVG and PDF format outputs:** use `--output <output_file>` and specify your outputfile with the extension `.pdf` or `.svg`.
+- **Additional Statistical Output:** use `--stat` parameter to export detailed node statistics to TSV files
 
-- **Visualization Enhancements**
-  - **Support for circular, cladogram, and phylogram display types:** use `--tree_type <circular|cladogram|phylo>` 
-  - **Statistical Output:** use `--stat` parameter to export detailed node statistics to TSV files
-- **Customizable Display:**
-  - **Support for controlling tree branch width display:** Use `--line_width <NUM>`
-  - **Support for controlling whether taxonomic names use italic font:** Use `--no_italic`
-  - **Support for controlling leaf node label size:** `--tip_size`
-  
-### Parameters
-- **Required Parameters**
-`species_tree`: Path to species tree file (Newick format)
-`phyparts_root`: Prefix of PhyParts output files
-`num_genes`: Total number of gene trees
+#### Visualization Enhancements
+- **Support for circular, cladogram, and phylogram display types:** use `--tree_type <circular|cladogram|phylo>` 
+- **Support for controlling tree branch width display:** use `--line_width <NUM>`
+- **Support for controlling whether taxonomic names use italic font:** use `--no_italic`
+- **Support for controlling leaf node label size:** use `--tip_size`
+
 - **Optional Parameters**
 ```
 options:
