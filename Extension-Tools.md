@@ -30,9 +30,9 @@ Apart from the main program `HybSuite.sh`, we also offer some extention tools fo
 
 
 ## 6. modified_phypartspiecharts.py
-
 ### Overview
-- `modified_phypartspiecharts.py` is an enhanced version of the original [`phypartspiecharts.py`](https://github.com/mossmatters/MJPythonNotebooks/blob/master/phypartspiecharts.py) script, specifically designed to visualize gene tree conflict patterns. Based on the method published by Smith et al. in 2015, this script generates pie charts to display gene tree concordance and conflict at phylogenetic tree nodes.
+- `modified_phypartspiecharts.py` is an enhanced version of the original [`phypartspiecharts.py`](https://github.com/mossmatters/MJPythonNotebooks/blob/master/phypartspiecharts.py) script, specifically designed to visualize gene tree conflict patterns. Based on the method published by [Smith et al. in 2015](https://bmcecolevol.biomedcentral.com/articles/10.1186/s12862-015-0423-0), this script generates pie charts to display gene tree concordance and conflict at phylogenetic tree nodes.
+<br>
 
 ### Basic Usage
 
@@ -46,7 +46,7 @@ species_tree phyparts_prefix num_genes ...
   - `species_tree`: Path to species tree file (Newick format)
   - `phyparts_root`: Prefix of PhyParts output files
   - `num_genes`: Total number of gene trees
-
+<br>
 
 ### Extended Functionality
 Compared to the original version, `modified_phypartspiecharts.py` offers the following extended functionality:
@@ -75,6 +75,7 @@ Compared to the original version, `modified_phypartspiecharts.py` offers the fol
 - **Support for controlling node number label size:** use `--number_size <NUM>`
 - **Support for controlling pie chart size:** use `--pie_size <NUM>`
 - **Support for flexible number displayed on branches:** use `--show_num_mode <NUM>`
+<br>
 
 ### **Optional Parameters**
 ```
@@ -117,6 +118,7 @@ options:
   -nt THREADS, --threads THREADS
                         Number of threads to use (default: 1)
 ```
+
 
 
 ## 7. Fasta_formatter.py
