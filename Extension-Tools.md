@@ -10,7 +10,85 @@ Apart from the main program `HybSuite.sh`, we also offer some extention tools fo
 * [8. HybSuite_renaming_hybpiper_assembled_data.sh]()
 ---
 ## 1. plot_paralog_heatmap.py
+### Overview  
+**`plot_paralog_heatmap.py`** is a Python script for analyzing and visualizing paralog distribution patterns across samples and loci. Part of the HybSuite toolkit, it processes FASTA alignment files to generate:  
+- **Paralog count tables** (TSV format)  
+- **Customizable heatmap visualizations** (PNG/PDF/SVG)  
+- **Species lists** with normalized taxonomy  
 
+---
+
+### Basic Usage  
+```bash
+python plot_paralog_heatmap.py \
+    -i <input_dir> \
+    [-opr <counts.tsv>] [-oph <heatmap.png>] \
+    [options]
+```
+
+Required Parameter:
+
+`-i/--input_dir`: Directory containing FASTA files (formatted as locus_paralogs.fasta)
+
+### Outputs (at least one required):
+
+`-opr`: Generate paralog count table
+`-oph`: Generate heatmap visualization
+
+### Extended Features
+- 1. Parallel Processing
+  - Multithreading: Accelerate FASTA processing with --threads <NUM>
+- 2. Data Processing
+  - Species name normalization: Automatically handles variants (var., subsp., f.)
+  - Custom species filtering: Use `--species_list` to specify target taxa
+  - Output control: Export normalized species list with `--output_species_list`
+  
+| Parameter                  | Description                                    | Default |
+|----------------------------|------------------------------------------------|---------|
+| `--color`                  | Color scheme (`black`,`blue`,`red`,`green` et al)  | `black` |
+| `--dpi`                    | Image resolution (dots per inch)               | `300`   |
+| `--fig_length`/`--fig_height` | Figure dimensions (inches)                   | auto    |
+| `--sample_font`/`--gene_font` | Label font sizes (points)                    | `10`    |
+| `--show_values`            | Display counts ≥2 in cells                     | `False` |
+| `--add_markers`            | Visual markers: dots (1s) / diagonal lines (0s)| `False` |
+
+### Full Options
+```
+options:
+  -h, --help            show this help message and exit
+  -i INPUT_DIR, --input_dir INPUT_DIR
+                        Directory containing FASTA files with paralog sequences
+  -t THREADS, --threads THREADS
+                        Number of threads to use for processing (default: 1)
+  -opr OUTPUT_PARALOG_REPORT, --output_paralog_report OUTPUT_PARALOG_REPORT
+                        Output TSV file containing paralog counts for each species and locus. If not specified, no TSV file will be
+                        generated
+  -oph OUTPUT_PARALOG_HEATMAP, --output_paralog_heatmap OUTPUT_PARALOG_HEATMAP
+                        Output heatmap visualization (format determined by file extension, e.g., .png, .pdf). If not specified, no
+                        heatmap will be generated
+  --species_list SPECIES_LIST
+                        File containing list of species to include in the analysis (one species per line)
+  --output_species_list OUTPUT_SPECIES_LIST
+                        Output file to save the list of processed species
+  --dpi DPI             DPI (dots per inch) for output image (default: 300)
+  --fig_length FIG_LENGTH
+                        Figure length in inches (default: auto-calculated based on number of loci)
+  --fig_height FIG_HEIGHT
+                        Figure height in inches (default: auto-calculated based on number of species)
+  --sample_font SAMPLE_FONT
+                        Font size for sample labels in points (default: 10)
+  --gene_font GENE_FONT
+                        Font size for gene labels in points (default: 10)
+  --hide_xlabels        Hide x-axis labels (locus names)
+  --hide_ylabels        Hide y-axis labels (sample names)
+  --no_grid             Do not show grid lines in heatmap
+  --color {black,blue,red,green,purple,orange,yellow,brown,pink}
+                        Color scheme for heatmap gradient (default: black)
+  --show_values         Show numerical values in heatmap cells (only for values >= 2)
+  --grid_color GRID_COLOR
+                        Color for grid lines in heatmap (default: grey)
+  --add_markers         Add visual markers in cells (dots for 1s, diagonal lines for 0s)
+```
 
 
 
