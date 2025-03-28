@@ -118,10 +118,10 @@ options:
   -nt THREADS, --threads THREADS
                         Number of threads to use (default: 1)
 ```
-## Citation
+### Citation
 If using this tool, please cite:   
 
-- [Original `phypartspiecharts.py`]([`phypartspiecharts.py`](https://github.com/mossmatters/MJPythonNotebooks/blob/master/phypartspiecharts.py))
+- [Original-`phypartspiecharts.py`]([`phypartspiecharts.py`](https://github.com/mossmatters/MJPythonNotebooks/blob/master/phypartspiecharts.py))
 
 
 
