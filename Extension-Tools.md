@@ -34,10 +34,9 @@ Apart from the main program `HybSuite.sh`, we also offer some extention tools fo
 ### Overview
 - `modified_phypartspiecharts.py` is an enhanced version of the original [`phypartspiecharts.py`](https://github.com/mossmatters/MJPythonNotebooks/blob/master/phypartspiecharts.py) script, specifically designed to visualize gene tree conflict patterns. Based on the method published by Smith et al. in 2015, this script generates pie charts to display gene tree concordance and conflict at phylogenetic tree nodes.
 
-### Usage
+### Basic Usage
 
-#### Basic Usage
-- The basic usage of `modified_phypartspiecharts.py` is nearly as the same as that of [`phypartspiecharts.py`](https://github.com/mossmatters/MJPythonNotebooks/blob/master/phypartspiecharts.py). The only difference is that users have to use `--output` to specify the path and filename of the output visiualization results when running `modified_phypartspiecharts.py`, rather than `--svg_name` in [`phypartspiecharts.py`](https://github.com/mossmatters/MJPythonNotebooks/blob/master/phypartspiecharts.py).
+The basic usage of `modified_phypartspiecharts.py` is nearly as the same as that of [`phypartspiecharts.py`](https://github.com/mossmatters/MJPythonNotebooks/blob/master/phypartspiecharts.py). The only difference is that users have to use `--output` to specify the path and filename of the output visiualization results when running `modified_phypartspiecharts.py`, rather than `--svg_name` in [`phypartspiecharts.py`](https://github.com/mossmatters/MJPythonNotebooks/blob/master/phypartspiecharts.py).
 
 ```
 python modified_phypartspiecharts.py \
