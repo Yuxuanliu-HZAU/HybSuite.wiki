@@ -50,16 +50,16 @@ species_tree phyparts_prefix num_genes ...
 
 
 ### Extended Functionality
-Compared to the original version, `modified_phypartspiecharts.py` offers the following major enhancements:
+Compared to the original version, `modified_phypartspiecharts.py` offers the following extended functionality:
 
-#### Running Efficiency Enhancements
+#### a. Running Efficiency Control
 - **Multithreading Support:** Use `-nt/--threads <NUM>` for multithreaded processing, significantly improving speed for large datasets
 
-#### Output Files Enhancements
+#### b. Output Files Control
 - **Support for SVG and PDF format outputs:** use `--output <output_file>` and specify your outputfile with the extension `.pdf` or `.svg`.
 - **Additional Statistical Output:** use `--stat` parameter to export detailed node statistics to TSV files
 
-#### Visualization Enhancements
+#### c. Extended Visualization Functionality
 - **Support for circular, cladogram, and phylogram display types:** use `--tree_type <circular|cladogram|phylo>` 
 - **Support for controlling tree branch width display:** use `--line_width <NUM>`
 - **Support for controlling whether taxonomic names use italic font:** use `--no_italic`
