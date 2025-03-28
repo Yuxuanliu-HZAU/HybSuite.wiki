@@ -32,7 +32,6 @@ Apart from the main program `HybSuite.sh`, we also offer some extention tools fo
 ## 6. modified_phypartspiecharts.py
 ### Overview
 - `modified_phypartspiecharts.py` is an enhanced version of the original [`phypartspiecharts.py`](https://github.com/mossmatters/MJPythonNotebooks/blob/master/phypartspiecharts.py) script, specifically designed to visualize gene tree conflict patterns. Based on the method published by [Smith et al. in 2015](https://bmcecolevol.biomedcentral.com/articles/10.1186/s12862-015-0423-0), this script generates pie charts to display gene tree concordance and conflict at phylogenetic tree nodes.
-<br>
 
 ### Basic Usage
 
@@ -46,7 +45,6 @@ species_tree phyparts_prefix num_genes ...
   - `species_tree`: Path to species tree file (Newick format)
   - `phyparts_root`: Prefix of PhyParts output files
   - `num_genes`: Total number of gene trees
-<br>
 
 ### Extended Functionality
 Compared to the original version, `modified_phypartspiecharts.py` offers the following extended functionality:
@@ -66,7 +64,6 @@ Compared to the original version, `modified_phypartspiecharts.py` offers the fol
   - Support/Conflict_Ratio: Ratio of supporting to conflicting genes
   - The file also includes the average support/conflict ratio across all internal nodes at the end.
 
-
 #### c. Extended Visualization Functionality
 - **Support for circular, cladogram, and phylogram display types:** use `--tree_type <circular|cladogram|phylo>` 
 - **Support for controlling tree branch width display:** use `--line_width <NUM>`
@@ -75,7 +72,6 @@ Compared to the original version, `modified_phypartspiecharts.py` offers the fol
 - **Support for controlling node number label size:** use `--number_size <NUM>`
 - **Support for controlling pie chart size:** use `--pie_size <NUM>`
 - **Support for flexible number displayed on branches:** use `--show_num_mode <NUM>`
-<br>
 
 ### **Optional Parameters**
 ```
@@ -118,10 +114,11 @@ options:
   -nt THREADS, --threads THREADS
                         Number of threads to use (default: 1)
 ```
-### Citation
-If using this tool, please cite:   
 
-- [Original-`phypartspiecharts.py`]([`phypartspiecharts.py`](https://github.com/mossmatters/MJPythonNotebooks/blob/master/phypartspiecharts.py))
+### Citation
+If using this tool, please cite:
+
+- Original `phypartspiecharts.py`: [https://github.com/mossmatters/MJPythonNotebooks/blob/master/phypartspiecharts.py](https://github.com/mossmatters/MJPythonNotebooks/blob/master/phypartspiecharts.py)
 
 
 
