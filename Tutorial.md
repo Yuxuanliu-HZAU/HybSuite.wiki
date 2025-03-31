@@ -22,8 +22,8 @@
 
 ## 1. HybSuite Pipeline Input
 ### a. Input Folder (Necessary)
-Containing necessary input `.txt` files.     
-Textfiles in the following should be optionally or necessarily provided in the input folder. The absolute path to the input folder (`<input_directory>`) needs to be specified by the parameter `-i` and the structure of the input folder should be:    
+This folder should contain the necessary input `.txt` files.     
+The following text files should be provided optionally or necessarily provided in the input folder. The absolute path to the input folder (`<input_directory>`) must be specified using the `-i` option, and the structure of the input folder should be as follows:    
 ```
 <input_directory>/
 ├── SRR_Spname.txt (optional)
@@ -33,7 +33,7 @@ Textfiles in the following should be optionally or necessarily provided in the i
 
 #### **(1) Species name lists for two sources of raw reads**       
 
-You can optionally provide at least one of the **two following types of species name lists** for two sources of raw reads in the `<input directory>` specified by `-i`:     
+You can optionally provide at least one of the **two following types of species name lists** for the two sources of raw reads in the `<input directory>` specified by the `-i` option:     
     
   - **Type1: `SRR_Spname.txt`** (optional)     
   A list of SRA accession numbers (typically starting with SRR or ERR) and their corresponding species names.    
