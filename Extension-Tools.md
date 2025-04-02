@@ -54,47 +54,7 @@ Required Parameter:
 
 ### Full Options
 ```
-options:
-  -h, --help            show this help message and exit
-  --taxon_subst TAXON_SUBST
-                        Comma-delimited file to translate tip names.
-  --output OUTPUT       Output filename with extension (.svg or .pdf)
-  --output_node_tree    Generate an additional tree file with '_nodes' suffix showing:
-                        - All node identifiers in the tree
-                        - No pie charts
-                        - No numerical annotations
-  --no_ladderize        Don't ladderize tree
-  --to_csv              Export data to CSV
-  --tree_type {circle,cladogram,phylo}
-                        Tree visualization type (default: cladogram)
-  --line_width VT_LINE_WIDTH
-                        Width of tree branches (default: 0)
-  --no_italic           Display species names in normal font style (default: italic)
-  --tip_size TIP_SIZE_FACTOR
-                        Scale factor for tip label font size (default: 1.0)
-  --number_size NUMBER_SIZE_FACTOR
-                        Scale factor for gene tree count font size (default: 1.0)
-  --show_num_mode SHOW_NUM_MODE
-                        Control what numbers to show on branches (specify 0-2 digits):
-                        0: Hide all numbers
-                        1: Number of genes supporting species tree (blue)
-                        2: Number of genes conflicting with species tree (red+green)
-                        3: Number of genes with no signal (gray)
-                        4: Proportion of supporting genes (blue/total)
-                        5: Proportion of conflicting genes ((red+green)/total)
-                        6: Proportion of no signal genes (gray/total)
-                        7: Ratio of supporting to conflicting genes (blue/(red+green))
-                        8: Original node support values from the input tree
-                        Example: --show_num_mode 0  (hide all numbers)
-                                --show_num_mode 1  (show only support number)
-                                --show_num_mode 12 (default, show support and conflict numbers)
-                                --show_num_mode 47 (show support number and support/conflict ratio)
-                                --show_num_mode 8  (show original node support values)
-  --pie_size PIE_SIZE_FACTOR
-                        Scale factor for pie chart size (default: 1.0)
-  --stat STAT_OUTPUT    Output file path for node statistics (TSV format)
-  -nt THREADS, --threads THREADS
-                        Number of threads to use (default: 1)
+
 ```
 
 
@@ -139,7 +99,7 @@ Compared to the original version, `modified_phypartspiecharts.py` offers the fol
 
 #### b. Output Files Control
 - **Support for SVG and PDF format outputs:** use `--output <output_file>` and specify your outputfile with the extension `.pdf` or `.svg`.
-- **Additional Statistical Output:** use `--stat` parameter to export detailed node statistics to TSV files.    
+- **Additional Statistical Output:** use `--stat` parameter to export detailed node statistics to TSV files, for example:    
 ```
 Node    Support(blue)   TopConflict(green)    OtherConflict(red)    NoSignal(gray)    Support/Total_Ratio
 node1   50             20                     10                    20                 0.5000
@@ -177,7 +137,10 @@ options:
   --taxon_subst TAXON_SUBST
                         Comma-delimited file to translate tip names.
   --output OUTPUT       Output filename with extension (.svg or .pdf)
-  --show_nodes          Show tree with labeled nodes
+  --output_node_tree    Generate an additional tree file with '_nodes' suffix showing:
+                        - All node identifiers in the tree
+                        - No pie charts
+                        - No numerical annotations
   --no_ladderize        Don't ladderize tree
   --to_csv              Export data to CSV
   --tree_type {circle,cladogram,phylo}
@@ -209,8 +172,7 @@ options:
                         Scale factor for pie chart size (default: 1.0)
   --stat STAT_OUTPUT    Output file path for node statistics (TSV format)
   -nt THREADS, --threads THREADS
-                        Number of threads to use (default: 1)
-```
+                        Number of threads to use (default: 1)```
 
 ### Citation
 If using this tool, please cite:
