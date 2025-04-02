@@ -173,6 +173,7 @@ options:
   --stat STAT_OUTPUT    Output file path for node statistics (TSV format)
   -nt THREADS, --threads THREADS
                         Number of threads to use (default: 1)```
+```
 
 ### Citation
 If using this tool, please cite:
