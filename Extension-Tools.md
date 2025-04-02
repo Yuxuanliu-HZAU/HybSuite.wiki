@@ -107,7 +107,9 @@ Compared to the original version, `modified_phypartspiecharts.py` offers the fol
   - `OtherConflict(red)`: Number of genes with other conflict
   - `NoSignal(gray)`: Number of genes with no signal
   - `Support/Total_Ratio`: Ratio of supporting to conflicting genes    
+
   The file also includes the average ratios for internal nodes including `Support/Total Ratio`, `Conflict/Total Ratio`, `NoSignal/Total Ratio`.    
+
   **For example:**
 ```
 Node    Support(blue)   TopConflict(green)    OtherConflict(red)    NoSignal(gray)    Support/Total_Ratio
