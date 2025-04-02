@@ -56,38 +56,45 @@ Required Parameter:
 ```
 options:
   -h, --help            show this help message and exit
-  -i INPUT_DIR, --input_dir INPUT_DIR
-                        Directory containing FASTA files with paralog sequences
-  -t THREADS, --threads THREADS
-                        Number of threads to use for processing (default: 1)
-  -opr OUTPUT_PARALOG_REPORT, --output_paralog_report OUTPUT_PARALOG_REPORT
-                        Output TSV file containing paralog counts for each species and locus. If not specified, no TSV file will be
-                        generated
-  -oph OUTPUT_PARALOG_HEATMAP, --output_paralog_heatmap OUTPUT_PARALOG_HEATMAP
-                        Output heatmap visualization (format determined by file extension, e.g., .png, .pdf). If not specified, no
-                        heatmap will be generated
-  --species_list SPECIES_LIST
-                        File containing list of species to include in the analysis (one species per line)
-  --output_species_list OUTPUT_SPECIES_LIST
-                        Output file to save the list of processed species
-  --dpi DPI             DPI (dots per inch) for output image (default: 300)
-  --fig_length FIG_LENGTH
-                        Figure length in inches (default: auto-calculated based on number of loci)
-  --fig_height FIG_HEIGHT
-                        Figure height in inches (default: auto-calculated based on number of species)
-  --sample_font SAMPLE_FONT
-                        Font size for sample labels in points (default: 10)
-  --gene_font GENE_FONT
-                        Font size for gene labels in points (default: 10)
-  --hide_xlabels        Hide x-axis labels (locus names)
-  --hide_ylabels        Hide y-axis labels (sample names)
-  --no_grid             Do not show grid lines in heatmap
-  --color {black,blue,red,green,purple,orange,yellow,brown,pink}
-                        Color scheme for heatmap gradient (default: black)
-  --show_values         Show numerical values in heatmap cells (only for values >= 2)
-  --grid_color GRID_COLOR
-                        Color for grid lines in heatmap (default: grey)
-  --add_markers         Add visual markers in cells (dots for 1s, diagonal lines for 0s)
+  --taxon_subst TAXON_SUBST
+                        Comma-delimited file to translate tip names.
+  --output OUTPUT       Output filename with extension (.svg or .pdf)
+  --output_node_tree    Generate an additional tree file with '_nodes' suffix showing:
+                        - All node identifiers in the tree
+                        - No pie charts
+                        - No numerical annotations
+  --no_ladderize        Don't ladderize tree
+  --to_csv              Export data to CSV
+  --tree_type {circle,cladogram,phylo}
+                        Tree visualization type (default: cladogram)
+  --line_width VT_LINE_WIDTH
+                        Width of tree branches (default: 0)
+  --no_italic           Display species names in normal font style (default: italic)
+  --tip_size TIP_SIZE_FACTOR
+                        Scale factor for tip label font size (default: 1.0)
+  --number_size NUMBER_SIZE_FACTOR
+                        Scale factor for gene tree count font size (default: 1.0)
+  --show_num_mode SHOW_NUM_MODE
+                        Control what numbers to show on branches (specify 0-2 digits):
+                        0: Hide all numbers
+                        1: Number of genes supporting species tree (blue)
+                        2: Number of genes conflicting with species tree (red+green)
+                        3: Number of genes with no signal (gray)
+                        4: Proportion of supporting genes (blue/total)
+                        5: Proportion of conflicting genes ((red+green)/total)
+                        6: Proportion of no signal genes (gray/total)
+                        7: Ratio of supporting to conflicting genes (blue/(red+green))
+                        8: Original node support values from the input tree
+                        Example: --show_num_mode 0  (hide all numbers)
+                                --show_num_mode 1  (show only support number)
+                                --show_num_mode 12 (default, show support and conflict numbers)
+                                --show_num_mode 47 (show support number and support/conflict ratio)
+                                --show_num_mode 8  (show original node support values)
+  --pie_size PIE_SIZE_FACTOR
+                        Scale factor for pie chart size (default: 1.0)
+  --stat STAT_OUTPUT    Output file path for node statistics (TSV format)
+  -nt THREADS, --threads THREADS
+                        Number of threads to use (default: 1)
 ```
 
 
