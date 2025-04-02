@@ -130,7 +130,7 @@ Sum of all ratios: 1.0000
 - **Support for controlling pie chart size:** use `--pie_size <NUM>`
 - **Support for flexible number displayed on branches:** use `--show_num_mode <NUM>`
 
-### **Optional Parameters**
+### **Full Options**
 ```
 options:
   -h, --help            show this help message and exit
