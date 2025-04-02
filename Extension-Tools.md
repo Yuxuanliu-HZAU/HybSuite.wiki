@@ -112,15 +112,16 @@ Compared to the original version, `modified_phypartspiecharts.py` offers the fol
 
   **For example:**
 ```
-Node    Support(blue)   TopConflict(green)    OtherConflict(red)    NoSignal(gray)    Support/Total_Ratio
-node1   50             20                     10                    20                 0.5000
-node2   40             30                     15                    15                 0.4000
-node3   60             0                      0                     40                 0.6000
+Node    Support(blue)    TopConflict(green)    OtherConflict(red)    NoSignal(gray)    Support/Total_Ratio    Conflict/Total_Ratio    NoSignal/Total_Ratio
+0       87              0                      0                      157               0.3566                 0.0000                   0.6434
+1       209             9                      25                     1                 0.8566                 0.1393                   0.0041
+2       230             2                      5                      7                 0.9426                 0.0287                   0.0287
+...
 
 Average ratios for internal nodes only:
-Support/Total Ratio: 0.5000
-Conflict/Total Ratio: 0.3000
-NoSignal/Total Ratio: 0.2000
+Support/Total Ratio: 0.6404
+Conflict/Total Ratio: 0.2613
+NoSignal/Total Ratio: 0.0984
 Sum of all ratios: 1.0000
 ```
 
