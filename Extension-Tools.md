@@ -73,7 +73,7 @@ Required Parameter:
 ## 5. filter_seqs_by_sample_and_locus_coverage.py
 
 
-
+---
 ## 6. modified_phypartspiecharts.py
 ### Overview
 - `modified_phypartspiecharts.py` is an enhanced version of the original [`phypartspiecharts.py`](https://github.com/mossmatters/MJPythonNotebooks/blob/master/phypartspiecharts.py) script, specifically designed to visualize gene tree conflict patterns. Based on the method published by [Smith et al. in 2015](https://bmcecolevol.biomedcentral.com/articles/10.1186/s12862-015-0423-0), this script generates pie charts to display gene tree concordance and conflict at phylogenetic tree nodes.
@@ -180,7 +180,7 @@ If using this tool, please cite:
 
 - Original `phypartspiecharts.py`: [https://github.com/mossmatters/MJPythonNotebooks/blob/master/phypartspiecharts.py](https://github.com/mossmatters/MJPythonNotebooks/blob/master/phypartspiecharts.py)
 
-
+---
 
 ## 7. Fasta_formatter.py
 
