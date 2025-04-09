@@ -1,13 +1,13 @@
 # Welcome to the Extension Tools in HybSuite!
 Apart from the main program `HybSuite.sh`, we also offer some extention tools for results visualization and statistic analysis. This page will tell you how to use them.
-* [1. plot_paralog_heatmap.py]()
-* [2. plot_recovery_heatmap.py]()
-* [3. RLWP.py]()
-* [4. filter_seqs_by_length.py]()
-* [5. filter_seqs_by_sample_and_locus_coverage.py]()
+* [1. plot_paralog_heatmap.py](https://github.com/Yuxuanliu-HZAU/HybSuite/wiki/Extension-Tools#1-plot_paralog_heatmappy)
+* [2. plot_recovery_heatmap.py](https://github.com/Yuxuanliu-HZAU/HybSuite/wiki/Extension-Tools#2-plot_recovery_heatmappy)
+* [3. RLWP.py](https://github.com/Yuxuanliu-HZAU/HybSuite/wiki/Extension-Tools#3-rlwppy)
+* [4. filter_seqs_by_length.py](https://github.com/Yuxuanliu-HZAU/HybSuite/wiki/Extension-Tools#4-filter_seqs_by_lengthpy)
+* [5. filter_seqs_by_sample_and_locus_coverage.py](https://github.com/Yuxuanliu-HZAU/HybSuite/wiki/Extension-Tools#5-filter_seqs_by_sample_and_locus_coveragepy)
 * [6. modified_phypartspiecharts.py](https://github.com/Yuxuanliu-HZAU/HybSuite/wiki/Extension-Tools#6-modified_phypartspiechartspy)
-* [7. Fasta_formatter.py]()
-* [8. HybSuite_renaming_hybpiper_assembled_data.sh]()
+* [7. Fasta_formatter.py](https://github.com/Yuxuanliu-HZAU/HybSuite/wiki/Extension-Tools#7-fasta_formatterpy)
+* [8. HybSuite_renaming_hybpiper_assembled_data.sh](https://github.com/Yuxuanliu-HZAU/HybSuite/wiki/Extension-Tools#8-hybsuite_renaming_hybpiper_assembled_datash)
 ---
 ## 1. plot_paralog_heatmap.py
 ### Overview  
@@ -72,7 +72,7 @@ python plot_paralog_heatmap.py \
     -oph <heatmap.png> \
     [options] ...
 ```
-- Required Parameters in basic usage
+- **Required Parameters in basic usage**
   - `-i/--input_dir`: Directory containing FASTA files with paralogous sequences (formatted as <locus_name>_paralogs.fasta)
   - At least one output option must be specified:
     - `-opr, --output_paralog_report`: Generate a TSV file containing paralog counts
