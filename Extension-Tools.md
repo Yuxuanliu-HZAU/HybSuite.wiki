@@ -13,7 +13,7 @@ Apart from the main program `HybSuite.sh`, we also offer some extention tools fo
 ### Overview  
 **Paralogs are homologous genes that arise from gene duplication within the same species. `plot_paralog_heatmap.py`** is a Python script for analyzing and visualizing paralog distribution patterns across samples and loci. As a part of the HybSuite toolkit, it processes unaligned FASTA file for each locus to:  
 - Count paralogous sequences for each sample at each locus and generate a TSV format data table recording the counts.
-- Create heatmap visualizations showing paralog distribution patterns and adjust the image dimensions automatically according to the number of samples and loci.
+- Generate heatmaps to visualize paralog distribution patterns, with auto-adjusted dimensions based on sample and locus counts.
 - Support multi-threading for improved efficiency.
 
 ### Installing Dependencies
@@ -70,28 +70,25 @@ python plot_paralog_heatmap.py \
     -i <input_dir> \
     -opr <counts.tsv> \
     -oph <heatmap.png> \
-    [options]
+    [options] ...
 ```
+- Required Parameters in basic usage
+  - `-i/--input_dir`: Directory containing FASTA files with paralogous sequences (formatted as <locus_name>_paralogs.fasta)
+  - At least one output option must be specified:
+    - `-opr, --output_paralog_report`: Generate a TSV file containing paralog counts
+    - `oph, --output_paralog_heatmap`: Generate a heatmap visualization (format determined by file extension)
 
-### Required Parameters:
-
-- `-i/--input_dir`: Directory containing FASTA files with paralogous sequences (formatted as <locus_name>_paralogs.fasta)
-- At least one output option must be specified:
- - `-opr, --output_paralog_report`: Generate a TSV file containing paralog counts
- - `oph, --output_paralog_heatmap`: Generate a heatmap visualization (format determined by file extension)
-
-### Optional Parameters:
-#### general options:
+### Full Options:
 ```
+General options:
   -t THREADS, --threads THREADS
                         Number of threads to use for processing (default: 1)
   --species_list SPECIES_LIST
                         File containing list of species to include in the analysis (one species per line)
   --output_species_list OUTPUT_SPECIES_LIST
                         Output file to save the list of processed species
-```
-#### Heatmap Customization Options:
-```  
+
+Heatmap customization options:  
   --dpi DPI             DPI (dots per inch) for output image (default: 300)
   --fig_length FIG_LENGTH
                         Figure length in inches (default: auto-calculated based on number of loci)
@@ -129,10 +126,10 @@ Sample3   0       2       1
   - **Darker color**: Multiple sequences (≥2), representing putative paralogs.
 
 ### Use Cases
-- 1. **Paralog Distribution Analysis:** Identify which species and genes tend to have more paralogs
-- 2. **Data Quality Assessment:** Evaluate completeness of sequencing and assembly
-- 3. **Evolutionary Analysis:** Study gene duplication events across different species
-- 4. **Data Visualization:** Generate high-quality visualizations for papers or reports
+1. **Paralog Distribution Analysis:** Identify which species and genes tend to have more paralogs
+2. **Data Quality Assessment:** Evaluate completeness of sequencing and assembly
+3. **Evolutionary Analysis:** Study gene duplication events across different species
+4. **Data Visualization:** Generate high-quality visualizations for papers or reports
 
 ### Tips and Tricks
 - For large datasets, increase the thread count (-t parameter) to speed up processing
