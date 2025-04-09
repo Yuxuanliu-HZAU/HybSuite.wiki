@@ -11,29 +11,125 @@ Apart from the main program `HybSuite.sh`, we also offer some extention tools fo
 ---
 ## 1. plot_paralog_heatmap.py
 ### Overview  
-**`plot_paralog_heatmap.py`** is a Python script for analyzing and visualizing paralog distribution patterns across samples and loci. Part of the HybSuite toolkit, it processes FASTA alignment files to generate:  
-- **Paralog count tables** (TSV format)  
-- **Customizable heatmap visualizations** (PNG/PDF/SVG)  
-- **Species lists** with normalized taxonomy  
+**Paralogs are homologous genes that arise from gene duplication within the same species. `plot_paralog_heatmap.py`** is a Python script for analyzing and visualizing paralog distribution patterns across samples and loci. As a part of the HybSuite toolkit, it processes unaligned FASTA file for each locus to:  
+- Count paralogous sequences for each sample at each locus and generate a TSV format data table recording the counts.
+- Create heatmap visualizations showing paralog distribution patterns
+- Support multi-threading for improved efficiency
 
----
+### Installing Dependencies
+- If you've already installed all HybSuite dependencies in `<conda1_env>`, activate it to run this script: 
+```
+conda activate <conda1_env>
+```
+- Otherwise, manually install the dependencies first:
+```bash
+pip install pandas seaborn matplotlib numpy
+```
+
+### Input File Requirements
+The script processes the following input files:
+1. **Input Directory** (Required, specified by `-i/--input_dir`):
+- A directory containing multiple FASTA format files, each FASTA file represents a locus and contains sequences from multiple samples. Files should be named `<locus_name>.fasta` or `<locus_name>_paralogs.fasta`.
+- FASTA File Format Requirements:**
+  - Sequence headers start with '>'
+  - Header format should be `>sample_name [other information]` or simply `>sample_name`
+  - Mutiple sequences in one sample in one locus are allowed. 
+  > **NOTE:** If a sample has only one single sequence in one locus, it means this sequence is the orthology one. If a single sample have multiple sequences in one locus, it means these seuqences are putative paralogs.
+- Example FASTA file content (gene1.fasta):
+```
+>Sample1
+ATGCTAGCTAGCTAGCTAGCTAGCTAGCTA
+>Sample2
+ATGCTAGCTATCGATCGATCGATCGATCGA
+>Sample3
+ATGCTCGATCGATCGATCGATCGATCGATC
+```
+The paralog sequence FASTA files retrieved by `hybpiper paralog_retriever` can directly be the input files for  this script. For example, the `5942_paralogs_all.fasta` in our dataset:    
+```
+>Elaeagnus_angustifolia.main NODE_1_length_1285_cov_267.250828,Elaeagnus-pungens-Elaeagnus_pungens,0,201,98.51,(1),312,915
+ACCTTCCTTGACCTCAAGACCGCACCACCCGAAACAGCTCGAGCCGTCGTTCACCGAGCC
+ATCATTACAGACCTGCAGAACAAACGCCGTGGCACCGCCTCAACCCTTACCCGCGGTGAG
+GTTAGAGGTGGCGGAAAGAAGCCCTACCCACAAAAGAAAACGGGTAGGGCTCGACAGGGG
+TCCAAGAGAACTCCACTCCGGCCAGGTGGAGGAGTCGTCTTTGGGCCTAAGCCCAGAGAT
+TGGAGCATCAAGATCAATAGAAAGGAGAAAAGGTTGGCGATTTCGACAGCAATGTCTAGT
+GCAGCTGCGAATACGATCGTGGTGGAGGATTTTTGGGACAATATGGATAAACCCAGGACG
+AAGGATTTTATAGCTGCTATGAAGAGGTGGGGTTTAAATCCACCGGGAGAGAAAGCTATG
+TTTATGATGGACGAAATTTCGGATAACGTGAGGCTTTCAAGTAGAAATATTCCGAAAGTG
+AAGGTTTTGACCCCGAGGACTTTGAATTTGTTTGATATTTTAAATGCGGATAAGTTGGTG
+CTTACCCCTGCTGCTGTGGATTACTTGAATGGACGTTATGGTGTTAATTATGAGGGTGAG
+AGT
+>Elaeagnus_angustifolia.0 NODE_2_length_1266_cov_276.023549,Elaeagnus-pungens-Elaeagnus_pungens,2,201,89.95,(-1),301,898
+CTTGATCTCAAAACAGCACCACCCGAAACTGCTCGAGCCGTCGTTCACCGAGCCATAATC
+ACAGACCTCCAAAACAAACGCCGTGGGACTGCCTCAACCCTAACCCGTGGTGAGGTTAGA
+GGTGGTGGGAAAAAACCTTACCCACAAAAGAAAACGGGTCGGGCCCGACAAGGGTCCAAG
+AGAACTCCACTCCGTCCCGGTGGAGGTGTCGTTTTTGGTCCTAAGCCCAGAGATTGGACC
+ATCAAGATCAATAGGAAGGAAAAGAGGTTGGCAATTTCGACAGCAATGGTTAGTGCTGCT
+ACGAATACGATTGTGGTGGAGGATTTTGGGGACAAGTTTGAGAAACCCAAGACGAAGGAG
+TTCATAGAGGCAATGAAGAGGTGGGGTTTGGACCCACCGGAAGAGAAAGCTATGTTTTTG
+ATGGAGGAGATATCTGATAATGTGAGGCTTTCGAGTAGAAATGTACCAAAAGTGAAGGTT
+TTGACACCAAGGACTTTGAATTTGTTTGATATTTTGAATGCTGATAAGTTGATTCTTTCC
+CCTGCTACTGTGGATTACTTGAATGCTCGATATGGGGCTAATTATGAGGGGGAGAAT
+>Elaeagnus_macrophylla.main NODE_2_length_1269_cov_183.823826,Elaeagnus-pungens-Elaeagnus_pungens,0,201,88.06,(1),297,900
+ACATACCTCGATCTCAAAACAGCACCACCCGAAACAGCTCGAGCCGTCGTTCACCGAGCC
+ATAATCACAGACCTCCAAAACAAACGCCCTGGGACTGCCTCAACCCTTACCCGCGGTGAG
+GTTAGAGGTGGTGGAAAGAAACCTTACCCACAAAAGAAAACGGGTCGCGCTCGACAAGGG
+TCAAAAAGAACTCCACTCCGTCCAGGTGGAGGTGTCGTTTTTGGGCCTAAGCCCAGAGAT
+TGGACCATCAAGATCAATAGGAAGGAAAAGAGGTTGGCAATTTCGACAGCAATGGTTAGT
+GCTGCTACGAATACGATTGTAGTGGAGCATTTTGGGGACAAGTTTGAGAAACCCAAGACG
+AAGGGGTTCATAGAGGCAATGAAGAGGTGGGGTTTGGACCCACCTGAAGTGAAAGCTATG
+TTTTTGATGGAGGAGATATCTGATAATGTGAGGCTTTCGAGTAGAAATGTACCAAAAGTG
+AAGGTTTTGACACCAAGGACTTTGAATTTGTTTGATATTTTGAATGCTGATAAGTTGATT
+CTTTCCCCTGCTACTGTGGATTACTTGAATGCTCGATATGGGGCAAATTATGAGGGTGAG
+AAT
+...
+```
+
+
+2. **Optional Species List File:**
+If you want to analyze only specific species, you can provide a species list file:
+```
+Sample1
+Sample2
+Sample3
+```
 
 ### Basic Usage  
 ```bash
 python plot_paralog_heatmap.py \
     -i <input_dir> \
-    [-opr <counts.tsv>] [-oph <heatmap.png>] \
+    -opr <counts.tsv> \
+    -oph <heatmap.png> \
     [options]
 ```
 
-Required Parameter:
+### Required Parameters:
 
-`-i/--input_dir`: Directory containing FASTA files (formatted as locus_paralogs.fasta)
+- `-i/--input_dir`: Directory containing FASTA files with paralogous sequences (formatted as <locus_name>_paralogs.fasta)
+- At least one output option must be specified:
+ - `-opr, --output_paralog_report`: Generate a TSV file containing paralog counts
+ - `oph, --output_paralog_heatmap`: Generate a heatmap visualization (format determined by file extension)
 
-### Outputs (at least one required):
+### Optional Parameters:
+- `-t, --threads`: Number of threads to use for processing (default: 1)
+- `--species_list`: File containing list of species to include in the analysis (one per line)
+- `--output_species_list`: Output file to save the list of processed species
+#### Heatmap Customization Options:
+- `--dpi`: DPI for output image (default: 300)
+- `--fig_length`: Figure length in inches (default: auto-calculated based on number of loci)
+- `--fig_height`: Figure height in inches (default: auto-calculated based on number of species)
+- `--sample_font`: Font size for sample labels in points (default: 10)
+- `--gene_font`: Font size for gene labels in points (default: 10)
+- `--hide_xlabels`: Hide x-axis labels (locus names)
+- `--hide_ylabels`: Hide y-axis labels (sample names)
+- `--no_grid`: Do not show grid lines in heatmap
+- `--color`: Color scheme for heatmap gradient (default: black)
+ - Options: black, blue, red, green, purple, orange, yellow, brown, pink
+- `--show_values`: Show numerical values in heatmap cells (only for values ≥ 2)
+- `--grid_color`: Color for grid lines in heatmap (default: grey)
+- `--add_markers`: Add visual markers (dots for 1s, diagonal lines for 0s)
 
-`-opr`: Generate paralog count table
-`-oph`: Generate heatmap visualization
+
+
 
 ### Extended Features
 - 1. Parallel Processing
@@ -52,7 +148,34 @@ Required Parameter:
 | `--show_values`            | Display counts ≥2 in cells                     | `False` |
 | `--add_markers`            | Visual markers: dots (1s) / diagonal lines (0s)| `False` |
 
-### Full Options
+### Output Examples
+- **TSV Report (paralog_counts.tsv):**
+```
+Species   gene1   gene2   gene3
+Sample1   2       1       0
+Sample2   1       1       1
+Sample3   0       2       1
+```
+
+### Heatmap Visualization
+The heatmap uses color intensity to represent the number of paralogous sequences:
+- **White**: No sequences (0)
+- **Light color**: Single sequence (1), representing single copy orthologs.
+- **Darker color**: Multiple sequences (≥2), representing putative paralogs.
+
+### Use Cases
+- 1. **Paralog Distribution Analysis:** Identify which species and genes tend to have more paralogs
+- 2. **Data Quality Assessment:** Evaluate completeness of sequencing and assembly
+- 3. **Evolutionary Analysis:** Study gene duplication events across different species
+- 4. **Data Visualization:** Generate high-quality visualizations for papers or reports
+
+### Tips and Tricks
+- For large datasets, increase the thread count (-t parameter) to speed up processing
+- If sample names are long, use a smaller sample font size (--sample_font)
+- This script can adjust the image dimensions automatically (which might be best for visualization in many cases). You can also use `--fig_length` and `--fig_height` to manually adjust your image.
+- Use --show_values to display specific paralog counts directly on the heatmap (for counts ≥2)
+
+
 ```
 
 ```
