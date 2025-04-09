@@ -250,18 +250,19 @@ options:
                         4: Proportion of supporting genes (blue/total)
                         5: Proportion of conflicting genes ((red+green)/total)
                         6: Proportion of no signal genes (gray/total)
-                        7: Ratio of supporting to conflicting genes (blue/(red+green))
-                        8: Original node support values from the input tree
+                        7: Ratio of supporting to all signal genes (blue/(blue+red+green))
+                        8: Ratio of conflicting to all signal genes (red+green/(blue+red+green))
+                        9: Original node support values from the input tree
                         Example: --show_num_mode 0  (hide all numbers)
                                 --show_num_mode 1  (show only support number)
                                 --show_num_mode 12 (default, show support and conflict numbers)
                                 --show_num_mode 47 (show support number and support/conflict ratio)
-                                --show_num_mode 8  (show original node support values)
+                                --show_num_mode 9  (show original node support values)
   --pie_size PIE_SIZE_FACTOR
                         Scale factor for pie chart size (default: 1.0)
   --stat STAT_OUTPUT    Output file path for node statistics (TSV format)
   -nt THREADS, --threads THREADS
-                        Number of threads to use (default: 1)```
+                        Number of threads to use (default: 1)
 ```
 
 ### Citation
