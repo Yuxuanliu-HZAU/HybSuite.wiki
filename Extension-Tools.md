@@ -110,43 +110,36 @@ python plot_paralog_heatmap.py \
  - `oph, --output_paralog_heatmap`: Generate a heatmap visualization (format determined by file extension)
 
 ### Optional Parameters:
-- `-t, --threads`: Number of threads to use for processing (default: 1)
-- `--species_list`: File containing list of species to include in the analysis (one per line)
-- `--output_species_list`: Output file to save the list of processed species
+#### general options:
+```
+  -t THREADS, --threads THREADS
+                        Number of threads to use for processing (default: 1)
+  --species_list SPECIES_LIST
+                        File containing list of species to include in the analysis (one species per line)
+  --output_species_list OUTPUT_SPECIES_LIST
+                        Output file to save the list of processed species
+```
 #### Heatmap Customization Options:
-- `--dpi`: DPI for output image (default: 300)
-- `--fig_length`: Figure length in inches (default: auto-calculated based on number of loci)
-- `--fig_height`: Figure height in inches (default: auto-calculated based on number of species)
-- `--sample_font`: Font size for sample labels in points (default: 10)
-- `--gene_font`: Font size for gene labels in points (default: 10)
-- `--hide_xlabels`: Hide x-axis labels (locus names)
-- `--hide_ylabels`: Hide y-axis labels (sample names)
-- `--no_grid`: Do not show grid lines in heatmap
-- `--color`: Color scheme for heatmap gradient (default: black)
- - Options: black, blue, red, green, purple, orange, yellow, brown, pink
-- `--show_values`: Show numerical values in heatmap cells (only for values ≥ 2)
-- `--grid_color`: Color for grid lines in heatmap (default: grey)
-- `--add_markers`: Add visual markers (dots for 1s, diagonal lines for 0s)
-
-
-
-
-### Extended Features
-- 1. Parallel Processing
-  - Multithreading: Accelerate FASTA processing with --threads <NUM>
-- 2. Data Processing
-  - Species name normalization: Automatically handles variants (var., subsp., f.)
-  - Custom species filtering: Use `--species_list` to specify target taxa
-  - Output control: Export normalized species list with `--output_species_list`
-  
-| Parameter                  | Description                                    | Default |
-|----------------------------|------------------------------------------------|---------|
-| `--color`                  | Color scheme (`black`,`blue`,`red`,`green` et al)  | `black` |
-| `--dpi`                    | Image resolution (dots per inch)               | `300`   |
-| `--fig_length`/`--fig_height` | Figure dimensions (inches)                   | auto    |
-| `--sample_font`/`--gene_font` | Label font sizes (points)                    | `10`    |
-| `--show_values`            | Display counts ≥2 in cells                     | `False` |
-| `--add_markers`            | Visual markers: dots (1s) / diagonal lines (0s)| `False` |
+```  
+  --dpi DPI             DPI (dots per inch) for output image (default: 300)
+  --fig_length FIG_LENGTH
+                        Figure length in inches (default: auto-calculated based on number of loci)
+  --fig_height FIG_HEIGHT
+                        Figure height in inches (default: auto-calculated based on number of species)
+  --sample_font SAMPLE_FONT
+                        Font size for sample labels in points (default: 10)
+  --gene_font GENE_FONT
+                        Font size for gene labels in points (default: 10)
+  --hide_xlabels        Hide x-axis labels (locus names)
+  --hide_ylabels        Hide y-axis labels (sample names)
+  --no_grid             Do not show grid lines in heatmap
+  --color {black,blue,red,green,purple,orange,yellow,brown,pink}
+                        Color scheme for heatmap gradient (default: black)
+  --show_values         Show numerical values in heatmap cells (only for values >= 2)
+  --grid_color GRID_COLOR
+                        Color for grid lines in heatmap (default: grey)
+  --add_markers         Add visual markers in cells (dots for 1s, diagonal lines for 0s)
+```
 
 ### Output Examples
 - **TSV Report (paralog_counts.tsv):**
@@ -158,10 +151,10 @@ Sample3   0       2       1
 ```
 
 ### Heatmap Visualization
-The heatmap uses color intensity to represent the number of paralogous sequences:
-- **White**: No sequences (0)
-- **Light color**: Single sequence (1), representing single copy orthologs.
-- **Darker color**: Multiple sequences (≥2), representing putative paralogs.
+- The heatmap uses color intensity to represent the number of paralogous sequences:
+  - **White**: No sequences (0)
+  - **Light color**: Single sequence (1), representing single copy orthologs.
+  - **Darker color**: Multiple sequences (≥2), representing putative paralogs.
 
 ### Use Cases
 - 1. **Paralog Distribution Analysis:** Identify which species and genes tend to have more paralogs
