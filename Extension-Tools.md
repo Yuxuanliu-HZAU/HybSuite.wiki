@@ -217,7 +217,7 @@ Sum of all ratios: 1.0000
 - **Support for controlling pie chart size:** use `--pie_size <NUM>`
 - **Support for controlling leaf node label size:** use `--tip_size <NUM>`
 - **Support for controlling node number label size:** use `--number_size <NUM>`
-- **Support for circular, cladogram, and phylogram display types:** use `--tree_type <circular|cladogram|phylo>` 
+- **Support for circular, cladogram, and phylogram display types:** use `--tree_type <circular|cladogram>` 
 
 ![](https://github.com/Yuxuanliu-HZAU/HybSuite/blob/master/images/Github_wiki_page-modified_phypartspiecharts.png)
 
@@ -236,7 +236,7 @@ options:
   --no_ladderize        Don't ladderize tree
   --to_csv              Export data to CSV
   --tree_type {circle,cladogram,phylo}
-                        Tree visualization type (default: cladogram)
+                        Tree visualization type (cladogram or circle, default: cladogram)
   --line_width VT_LINE_WIDTH
                         Width of tree branches (default: 0)
   --no_italic           Display species names in normal font style (default: italic)
