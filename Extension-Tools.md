@@ -146,20 +146,20 @@ Sample3   0       2       1
 
 
 
-## 2. plot_recovery_heatmap.py
+## 2. [`plot_recovery_heatmap.py`](https://github.com/Yuxuanliu-HZAU/HybSuite/blob/master/bin/plot_recovery_heatmap.py)
 
 
-## 3. RLWP.py
+## 3. [`RLWP.py`](https://github.com/Yuxuanliu-HZAU/HybSuite/blob/master/bin/RLWP.py)
 
 
-## 4. filter_seqs_by_length.py
+## 4. [`filter_seqs_by_length.py`](https://github.com/Yuxuanliu-HZAU/HybSuite/blob/master/bin/filter_seqs_by_length.py)
 
 
-## 5. filter_seqs_by_sample_and_locus_coverage.py
+## 5. [`filter_seqs_by_sample_and_locus_coverage.py`](https://github.com/Yuxuanliu-HZAU/HybSuite/blob/master/bin/filter_seqs_by_sample_and_locus_coverage.py)
 
 
 ---
-## 6. modified_phypartspiecharts.py
+## 6. [`modified_phypartspiecharts.py`](https://github.com/Yuxuanliu-HZAU/HybSuite/blob/master/bin/modified_phypartspiecharts.py)
 ### Overview
 - `modified_phypartspiecharts.py` is an enhanced version of the original [`phypartspiecharts.py`](https://github.com/mossmatters/MJPythonNotebooks/blob/master/phypartspiecharts.py) script, specifically designed to visualize gene tree conflict patterns. Based on the method published by [Smith et al. in 2015](https://bmcecolevol.biomedcentral.com/articles/10.1186/s12862-015-0423-0), this script generates pie charts to display gene tree concordance and conflict at phylogenetic tree nodes.
 
@@ -275,9 +275,9 @@ If using this tool, please cite:
 
 ---
 
-## 7. Fasta_formatter.py
+## 7. [`Fasta_formatter.py`](https://github.com/Yuxuanliu-HZAU/HybSuite/blob/master/bin/Fasta_formatter.py)
 
 
-## 8. HybSuite_renaming_hybpiper_assembled_data.sh
+## 8. [`HybSuite_renaming_hybpiper_assembled_data.sh`](https://github.com/Yuxuanliu-HZAU/HybSuite/blob/master/bin/HybSuite_renaming_hybpiper_assembled_data.sh)
 
 
