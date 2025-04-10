@@ -211,13 +211,16 @@ Sum of all ratios: 1.0000
 ```
 
 #### c. Extended Visualization Functionality
-- **Support for circular, cladogram, and phylogram display types:** use `--tree_type <circular|cladogram|phylo>` 
-- **Support for controlling tree branch width display:** use `--line_width <NUM>`
 - **Support for controlling whether taxonomic names use italic font:** use `--no_italic`
+- **Support for flexible number displayed on branches:** use `--show_num_mode <NUM>`
+- **Support for controlling tree branch width display:** use `--line_width <NUM>`
+- **Support for controlling pie chart size:** use `--pie_size <NUM>`
 - **Support for controlling leaf node label size:** use `--tip_size <NUM>`
 - **Support for controlling node number label size:** use `--number_size <NUM>`
-- **Support for controlling pie chart size:** use `--pie_size <NUM>`
-- **Support for flexible number displayed on branches:** use `--show_num_mode <NUM>`
+- **Support for circular, cladogram, and phylogram display types:** use `--tree_type <circular|cladogram|phylo>` 
+
+![](https://github.com/Yuxuanliu-HZAU/HybSuite/blob/master/images/Github_wiki_page-modified_phypartspiecharts.png)
+
 
 ### **Full Options**
 ```
