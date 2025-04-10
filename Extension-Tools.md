@@ -9,7 +9,7 @@ Apart from the main program `HybSuite.sh`, we also offer some extention tools fo
 * [7. Fasta_formatter.py](https://github.com/Yuxuanliu-HZAU/HybSuite/wiki/Extension-Tools#7-fasta_formatterpy)
 * [8. HybSuite_renaming_hybpiper_assembled_data.sh](https://github.com/Yuxuanliu-HZAU/HybSuite/wiki/Extension-Tools#8-hybsuite_renaming_hybpiper_assembled_datash)
 ---
-## 1. `plot_paralog_heatmap.py` (click [here](https://github.com/Yuxuanliu-HZAU/HybSuite/blob/master/bin/plot_paralog_heatmap.py) to download)
+## 1. [`plot_paralog_heatmap.py`](https://github.com/Yuxuanliu-HZAU/HybSuite/blob/master/bin/plot_paralog_heatmap.py)
 ### Overview  
 **Paralogs are homologous genes that arise from gene duplication within the same species. `plot_paralog_heatmap.py`** is a Python script for analyzing and visualizing paralog distribution patterns across samples and loci. As a part of the HybSuite toolkit, it processes unaligned FASTA file for each locus to:  
 - Count paralogous sequences for each sample at each locus and generate a TSV format data table recording the counts.
