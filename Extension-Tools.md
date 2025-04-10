@@ -193,21 +193,27 @@ Compared to the original version, `modified_phypartspiecharts.py` offers the fol
   - `NoSignal(gray)`: Number of genes with no signal
   - `Support/Total_Ratio`: Ratio of supporting to conflicting genes    
 
-  The file also includes the average ratios for internal nodes including `Support/Total Ratio`, `Conflict/Total Ratio`, `NoSignal/Total Ratio`.    
+  The file also includes the average ratios for internal nodes including `Support/Total Ratio`, `Conflict/Total Ratio`, `NoSignal/Total Ratio`, `Support/Signal_Ratio` and `Conflict/Signal_Ratio`.
 
   **For example:**
 ```
-Node    Support(blue)    TopConflict(green)    OtherConflict(red)    NoSignal(gray)    Support/Total_Ratio    Conflict/Total_Ratio    NoSignal/Total_Ratio
-0       87              0                      0                      157               0.3566                 0.0000                   0.6434
-1       209             9                      25                     1                 0.8566                 0.1393                   0.0041
-2       230             2                      5                      7                 0.9426                 0.0287                   0.0287
-...
+Node	Support(blue)	TopConflict(green)	OtherConflict(red)	NoSignal(gray)	Support/Total_Ratio	Conflict/Total_Ratio	NoSignal/Total_Ratio	Support/Signal_Ratio	Conflict/Signal_Ratio
+0	85	0	0	157	0.3512	0.0000	0.6488	1.0000	0.0000
+1	202	7	31	2	0.8347	0.1570	0.0083	0.8417	0.1583
+2	135	41	59	7	0.5579	0.4132	0.0289	0.5745	0.4255
+3	205	6	20	11	0.8471	0.1074	0.0455	0.8874	0.1126
+4	123	22	91	6	0.5083	0.4669	0.0248	0.5212	0.4788
+5	164	33	36	9	0.6777	0.2851	0.0372	0.7039	0.2961
+6	190	18	29	5	0.7851	0.1942	0.0207	0.8017	0.1983
+7	91	35	112	4	0.3760	0.6074	0.0165	0.3824	0.6176
+8	129	18	86	9	0.5331	0.4298	0.0372	0.5536	0.4464
 
 Average ratios for internal nodes only:
-Support/Total Ratio: 0.6404
-Conflict/Total Ratio: 0.2613
-NoSignal/Total Ratio: 0.0984
-Sum of all ratios: 1.0000
+Support/Total Ratio: 0.6079
+Conflict/Total Ratio: 0.2957
+NoSignal/Total Ratio: 0.0964
+Support/Signal Ratio: 0.6963
+Conflict/Signal Ratio: 0.3037
 ```
 
 #### c. Extended Visualization Functionality
