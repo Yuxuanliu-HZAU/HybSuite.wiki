@@ -120,24 +120,41 @@ Sample3   0       2       1
 ```
 
 #### **Heatmap Visualization**
-- The heatmap uses color intensity to represent the number of paralogous sequences:
+- The heatmap uses color intensity to represent the number of recovered sequences:
   - **White**: No sequences (0)
   - **Light color**: Single sequence (1), representing single copy orthologs.
   - **Darker color**: Multiple sequences (≥2), representing putative paralogs.
-
+  - use `--show_values` to show the specific numbers of recovered sequences in each locus of each sample.
 - For example, the following figure is the default output of our test dataset `100 loci dataset`.     
 You can find it in `<output_dir>/02-All_paralogs/04-Filtered_paralog_reports_and_heatmap/Filtered_paralog_heatmap.png` after running HybSuite by following our guide.      
 
 ![](https://github.com/Yuxuanliu-HZAU/HybSuite/blob/master/images/test_dataset-paralog_heatmap_default.png)
-- You can use `-color_style` to change a new color theme:
+
+- If you don't use `--show_values`, the specific numbers of recovered sequences will not be displayed:
+
+![](https://github.com/Yuxuanliu-HZAU/HybSuite/blob/master/images/test_dataset-paralog_heatmap_no_value.png)
+
+- To clearly show the type of sequence in each locus of each sample, you can use `--add_markers` plus `--show_value` to add markers and numbers to the figure:
+  - `X`: No sequences (0)
+  - `·`: Single sequence (1), representing single copy orthologs.
+  - `<number>`: Multiple sequences (≥2), representing putative paralogs.
 ```
-python plot_paralog_heatmap.py ... -color_style red 
+python plot_paralog_heatmap.py ... -add_markers --show_value
+```
+![](https://github.com/Yuxuanliu-HZAU/HybSuite/blob/master/images/test_dataset-paralog_heatmap_markers.png)
+
+- You can use `--color` to change a new color theme:
+```
+python plot_paralog_heatmap.py ... --color red 
 ```
 ![](https://github.com/Yuxuanliu-HZAU/HybSuite/blob/master/images/test_dataset-paralog_heatmap_red_color.png)
 ```
-python plot_paralog_heatmap.py ... -color_style blue 
+python plot_paralog_heatmap.py ... --color blue 
 ```
 ![](https://github.com/Yuxuanliu-HZAU/HybSuite/blob/master/images/test_dataset-paralog_heatmap_blue_color.png)
+
+
+
 ### Use Cases
 1. **Paralog Distribution Analysis:** Identify which species and genes tend to have more paralogs
 2. **Data Quality Assessment:** Evaluate completeness of sequencing and assembly
