@@ -125,7 +125,9 @@ Sample3   0       2       1
   - **Light color**: Single sequence (1), representing single copy orthologs.
   - **Darker color**: Multiple sequences (≥2), representing putative paralogs.
 
-- For example, the following figure is the default output of our test dataset `100 loci dataset`. You can find it in `<output_dir>/02-All_paralogs/04-Filtered_paralog_reports_and_heatmap/Filtered_paralog_heatmap.png` after running HybSuite by following our guide.    
+- For example, the following figure is the default output of our test dataset `100 loci dataset`.     
+You can find it in `<output_dir>/02-All_paralogs/04-Filtered_paralog_reports_and_heatmap/Filtered_paralog_heatmap.png` after running HybSuite by following our guide.      
+
 ![](https://github.com/Yuxuanliu-HZAU/HybSuite/blob/master/images/test_dataset-paralog_heatmap_default.png)
 - You can use `-color_style` to change a new color theme:
 ```
