@@ -29,7 +29,7 @@ pip install pandas seaborn matplotlib numpy
 ### Input File Requirements
 The script processes the following input files:
 #### **1. Input Directory** (Required, specified by `-i/--input_dir`):
-- A directory containing multiple FASTA format files, each FASTA file represents a locus and contains sequences from multiple samples. Files should be named `<locus_name>.fasta` or `<locus_name>_paralogs.fasta`.
+- A directory containing multiple FASTA format files, each FASTA file represents a locus and contains sequences from multiple samples. Files should be named `<locus_name>.fasta`, `<locus_name>_paralogs.fasta` or `<locus_name>_paralogs_all.fasta`.
 - FASTA File Format Requirements:**
   - Sequence headers start with '>'
   - Header format should be `>sample_name [other information]` or simply `>sample_name`
