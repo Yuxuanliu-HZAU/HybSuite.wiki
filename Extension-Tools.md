@@ -124,17 +124,16 @@ Sample3   0       2       1
   - **White**: No sequences (0)
   - **Light color**: Single sequence (1), representing single copy orthologs.
   - **Darker color**: Multiple sequences (≥2), representing putative paralogs.
-  - use `--show_values` to show the specific numbers of recovered sequences in each locus of each sample.
 - For example, the following figure is the default output of our test dataset `100 loci dataset`.     
-You can find it in `<output_dir>/02-All_paralogs/04-Filtered_paralog_reports_and_heatmap/Filtered_paralog_heatmap.png` after running HybSuite by following our guide.      
+You can find it in `<output_dir>/02-All_paralogs/04-Filtered_paralog_reports_and_heatmap/Filtered_paralog_heatmap.png` after running HybSuite by following our guide. In the HybSuite stage 2 pipeline, this script was applied to generate the heatmaps for original paralogs and filtered paralogs and by default, `--show_values` is used to display the specific numbers of recovered sequences in each locus of each sample.      
 
 ![](https://github.com/Yuxuanliu-HZAU/HybSuite/blob/master/images/test_dataset-paralog_heatmap_default.png)
 
-- If you don't use `--show_values`, the specific numbers of recovered sequences will not be displayed:
+- When running this script manually, the recovered sequence counts won't display if you don't use the `--show_values` option.:
 
 ![](https://github.com/Yuxuanliu-HZAU/HybSuite/blob/master/images/test_dataset-paralog_heatmap_no_value.png)
 
-- To clearly show the type of sequence in each locus of each sample, you can use `--add_markers` plus `--show_value` to add markers and numbers to the figure:
+- To clearly show the type of sequence in each locus of each sample, it is advisable to use `--add_markers` plus `--show_value` to add markers and numbers to the figure:
   - `X`: No sequences (0)
   - `·`: Single sequence (1), representing single copy orthologs.
   - `<number>`: Multiple sequences (≥2), representing putative paralogs.
@@ -143,7 +142,7 @@ python plot_paralog_heatmap.py ... -add_markers --show_value
 ```
 ![](https://github.com/Yuxuanliu-HZAU/HybSuite/blob/master/images/test_dataset-paralog_heatmap_markers.png)
 
-- You can use `--color` to change a new color theme:
+- Besides, you can also use `--color` to change a new color theme:
 ```
 python plot_paralog_heatmap.py ... --color red 
 ```
@@ -152,8 +151,7 @@ python plot_paralog_heatmap.py ... --color red
 python plot_paralog_heatmap.py ... --color blue 
 ```
 ![](https://github.com/Yuxuanliu-HZAU/HybSuite/blob/master/images/test_dataset-paralog_heatmap_blue_color.png)
-
-
+> **NOTE:** Our script only provides nine color themes, they are `black(default)`, `red`, `blue`, `purple`, `green`, `orange`, `yellow`, `brown` and `pink`.
 
 ### Use Cases
 1. **Paralog Distribution Analysis:** Identify which species and genes tend to have more paralogs
