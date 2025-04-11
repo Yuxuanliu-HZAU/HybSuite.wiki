@@ -148,6 +148,145 @@ Sample3   0       2       1
 
 ## 2. [`plot_recovery_heatmap.py`](https://github.com/Yuxuanliu-HZAU/HybSuite/blob/master/bin/plot_recovery_heatmap.py)
 
+### Overview
+`plot_recovery_heatmap.py` is a specialized visualization tool within the HybSuite toolkit designed to analyze and visualize sequence recovery rates across multiple samples and loci. This powerful utility generates heatmaps that display the percentage of sequence length recovered for each gene in each taxon, relative to either the average or maximum length of reference sequences.
+The tool offers critical insights for researchers working with target capture data by highlighting:
+- Which loci are recovering well across your samples
+- Which samples show poor overall recovery
+- Patterns of recovery that might indicate systematic biases or issues
+Key features:
+- Calculates sequence lengths from FASTA files
+- Generates comprehensive sequence length tables in TSV format
+- Creates customizable heatmaps with multiple color schemes
+- Supports comparison against mean or maximum reference lengths
+- Offers extensive visualization options including value display and grid customization
+- Provides multi-threading support for processing large datasets
+
+### Installing Dependencies
+- If you've already installed all HybSuite dependencies in `<conda1_env>`, activate it to run this script: 
+```
+conda activate <conda1_env>
+```
+- Otherwise, manually install the dependencies first:
+```bash
+pip install biopython pandas seaborn matplotlib numpy
+```
+The script requires:
+- Python 3.6 or higher
+- Biopython (for sequence parsing)
+- NumPy and Pandas (for data manipulation)
+- Matplotlib and Seaborn (for visualization)
+The script automatically checks for required packages and will provide clear error messages if any are missing.
+
+### Input File Requirements
+#### Required input:
+1. **Directory of FASTA files** - Each file should contain sequences for a single locus across multiple samples
+- Supported file extensions: `.fna`, `.fasta`, `.fa`.
+- Each sequence header should start with the species/sample name (e.g., `>species_name rest_of_header`).
+2. **Reference sequences file** - A single FASTA file containing reference sequences for all target loci
+- Each sequence ID should include the locus name at the end, separated by a hyphen (e.g., `>ref-locusnameA`).
+- The script automatically detects whether references are nucleotide or protein sequences.
+#### Optional input:
+- Species list file - A simple text file with one species name per line
+ - If not provided, species names will be automatically extracted from the FASTA files
+
+### Basic Usage
+The basic command to run the script requires only the input directory and reference file:
+```bash
+python plot_recovery_heatmap.py -i /path/to/fasta_files -r /path/to/reference.fasta \
+-output_heatmap /path/to/recovery_heatmap(without_suffix)
+```
+**This will:**
+1. Calculate sequence lengths for each sample and locus.
+2. Generate a `seq_lengths.tsv` file in the current directory. (use `--output_seq_lengths` to change the output path).
+3. Create a heatmap image named `recovery_heatmap.png` in the directory `/path/to/`.
+**Common options:**
+```bash
+# Use maximum reference length instead of average
+python plot_recovery_heatmap.py -i /path/to/fasta_files -r /path/to/reference.fasta --use_max
+
+# Specify output locations
+python plot_recovery_heatmap.py -i /path/to/fasta_files -r /path/to/reference.fasta \
+  --output_seq_lengths results/lengths.tsv \
+  --output_heatmap results/heatmap
+
+# Change heatmap appearance
+python plot_recovery_heatmap.py -i /path/to/fasta_files -r /path/to/reference.fasta \
+  --color blue \
+  --show_values \
+  --heatmap_filetype pdf
+```
+
+### Output Examples
+The script generates two main outputs:
+1. **Sequence Lengths Table** (TSV format)
+```
+   Sample/Locus    locusnameA    locusnameB    locusnameC    ...
+   MeanLength(Targetfile)    450    380    520    ...
+   MaxLength(Targetfile)    510    390    550    ...
+   species1    450    320    500    ...
+   species2    430    370    490    ...
+   ...
+```
+2. **Recovery Heatmap** (image file)
+- The heatmap visualizes recovery rates from 0 (white) to 1.0 (full color intensity)
+- Each cell represents the ratio of sequence length to reference length
+- Rows represent species/samples, columns represent loci
+- Color intensity indicates recovery percentage
+
+### Use Cases
+**Evaluating Target Capture Success**
+The primary use case is evaluating the success of a target capture experiment:
+
+**Comparing Sequence Recovery Before and After Processing**
+Compare original and filtered data to evaluate the impact of your sequence filtering strategies:
+
+
+
+### Full Options
+```
+options:
+  -h, --help            show this help message and exit
+  -i INPUT_DIR, --input_dir INPUT_DIR
+                        Directory containing FASTA files for each locus
+  -r REFERENCE, --ref REFERENCE
+                        Reference sequences file (FASTA format)
+  -s SPECIES_LIST, --species_list SPECIES_LIST
+                        File containing list of species names (one per line). If not provided, species names will be extracted from FASTA files
+  --output_species_list OUTPUT_SPECIES_LIST, -osp OUTPUT_SPECIES_LIST
+                        Output file for extracted species list (when species_list is not provided)
+  --output_heatmap OUTPUT_HEATMAP, -oh OUTPUT_HEATMAP
+                        Output path and filename for the heatmap (default: recovery_heatmap)
+  --output_seq_lengths OUTPUT_SEQ_LENGTHS, -osl OUTPUT_SEQ_LENGTHS
+                        Output file for sequence lengths (TSV format). If not provided, sequence lengths will be written to seq_lengths.tsv in current directory
+  -t THREADS, --threads THREADS
+                        Number of threads to use (default: 1)
+  --color {purple,red,yellow,green,blue,black}
+                        Color scheme for the heatmap (default: black)
+  --figure_height FIGURE_HEIGHT
+                        Height dimension (inches) for the heatmap
+  --figure_length FIGURE_LENGTH
+                        Length dimension (inches) for the heatmap
+  --gene_text_size GENE_TEXT_SIZE
+                        Size (points) for gene text labels
+  --heatmap_dpi HEATMAP_DPI
+                        DPI for the heatmap (default: 300)
+  --heatmap_filetype {png,pdf,eps,tiff,svg}
+                        File type for the heatmap (default: png)
+  --no_grid             Do not show grid lines in the heatmap
+  --no_heatmap          Do not create recovery heatmap, only output sequence lengths
+  --no_xlabels          Do not show x-axis (loci) labels
+  --no_ylabels          Do not show y-axis (samples) labels
+  --sample_text_size SAMPLE_TEXT_SIZE
+                        Size (points) for sample text labels
+  --show_values         Show recovery rate values in heatmap cells (except for zero values)
+  --title TITLE         Main title of the heatmap (default: "Percentage length recovery for each gene")
+  --use_max             Use maximum length instead of average length from reference sequences
+  --xlabel XLABEL       X-axis label (default: "Locus")
+  --ylabel YLABEL       Y-axis label (default: "Sample")
+
+```
+
 
 ## 3. [`RLWP.py`](https://github.com/Yuxuanliu-HZAU/HybSuite/blob/master/bin/RLWP.py)
 
