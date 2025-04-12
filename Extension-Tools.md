@@ -164,15 +164,7 @@ python plot_paralog_heatmap.py ... --color blue
 - If sample names are long, use a smaller sample font size (--sample_font)
 - This script can adjust the image dimensions automatically (which might be best for visualization in many cases). You can also use `--fig_length` and `--fig_height` to manually adjust your image.
 - Use --show_values to display specific paralog counts directly on the heatmap (for counts ≥2)
-
-
-```
-
-```
-
-
-
-
+---
 
 ## 2. [`plot_recovery_heatmap.py`](https://github.com/Yuxuanliu-HZAU/HybSuite/blob/master/bin/plot_recovery_heatmap.py)
 
@@ -315,12 +307,13 @@ options:
 
 ```
 
+---
 
 ## 3. [`RLWP.py`](https://github.com/Yuxuanliu-HZAU/HybSuite/blob/master/bin/RLWP.py)
 
 ### Overview 
 
-RLWP (Remove Loci With Paralogs) is a Python script within the HybSuite toolkit designed to filter out genetic loci with excessive paralog occurrences. Paralogs are gene copies that arise from gene duplication events and can complicate phylogenetic analyses. This tool identifies and removes loci that exceed a user-defined threshold of paralog presence across samples, helping to improve the quality of downstream analyses by maintaining only single-copy orthologous markers.
+`RLWP.py` (**R**emove **L**oci **W**ith **P**aralogs) is a Python script within the HybSuite toolkit designed to filter out genetic loci with excessive paralog occurrences. Paralogs are gene copies that arise from gene duplication events and can complicate phylogenetic analyses. This tool identifies and removes loci that exceed a user-defined threshold of paralog presence across samples, helping to improve the quality of downstream analyses by maintaining only single-copy orthologous markers.
 Key features:
 - Filters loci based on paralog occurrence statistics
 - Supports multi-threading for improved performance
@@ -379,7 +372,7 @@ python RLWP.py -i <input_directory> -p paralog_reports.tsv -s 3 -o filtered_data
 
 - **Performance Optimization:** For large datasets, increase thread count to speed up processing
 
-
+---
 
 
 
