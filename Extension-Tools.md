@@ -468,6 +468,82 @@ python filter_seqs_by_length.py -i captured_exons -r reference.fasta \
 
 ## 5. [`filter_seqs_by_sample_and_locus_coverage.py`](https://github.com/Yuxuanliu-HZAU/HybSuite/blob/master/bin/filter_seqs_by_sample_and_locus_coverage.py)
 
+### Overview
+[`filter_sequences_by_sample_and_locus_coverage`](https://github.com/Yuxuanliu-HZAU/HybSuite/blob/master/bin/filter_seqs_by_sample_and_locus_coverage.py) is a Python tool designed to remove samples with low loci coverage and loci with low sample coverage in phylogenomic dataset based on user-defined threshold.
+
+This tool can:
+- Filter samples and loci based on minimum coverage thresholds
+- Generate reports of removed samples and loci
+- Process files in parallel to improve performance
+
+### Installing Dependencies
+- Key dependencies:
+  - **BioPython**: For sequence handling
+  - **Pandas**: For reporting and data manipulation
+  - **Python 3.6+**: For pathlib and f-string support
+
+- If you've already installed all HybSuite dependencies in `<conda1_env>`, activate it to run this script: 
+```
+conda activate <conda1_env>
+```
+- Otherwise, manually install the dependencies first:
+```bash
+pip install biopython pandas
+```
+
+### Input File Requirements
+The tool processes FASTA files in a directory with the following requirements:
+1. **A directory containing sequence files in FASTA format**: 
+- Supported extensions: `.fa`, `.fasta`, `.fna`, `.fas`, `FNA` (case-insensitive).
+- Each file is assumed to contain sequences from a single locus.
+- Filename determines locus ID (e.g., the locus name of `GeneName.fasta` is `GeneName`).
+
+### Basic Usage
+```
+python filter_seqs_by_sample_and_locus_coverage.py -i input_directory --min_sample_coverage 0.5 --min_locus_coverage 0.7
+```
+
+#### Required parameters
+- `-i, --input`: Directory containing FASTA files.
+- `--min_sample_coverage`: Minimum sample coverage ratio (0-1) for each locus (default: 0.0)
+- `--min_locus_coverage: Minimum locus coverage ratio (0-1) for each sample (default: 0.0)
+
+#### Optional parameters
+- `-o, --output_dir`: Directory for filtered sequences (if not specified, original files are modified)
+- `-t, --threads`: Number of threads to use (default: 1)
+- `--removed_samples_info`: Output TSV file for removed samples coverage information
+- `--removed_loci_info`: Output TSV file for removed loci coverage information
+
+### Output Examples
+- Example of **`removed_samples.tsv`** (specified by `--removed_samples_info`):
+```
+Sample  Locus_Coverage
+Species1    0.45
+Species2    0.32
+```
+
+- Example of **`removed_loci.tsv`** (specified by `--removed_loci_info`):
+```
+Locus   Sample_Coverage
+Locus1  0.38
+Locus2  0.42
+```
+
+### Use Cases
+- Cleaning phylogenomic dataset:
+```
+python filter_seqs_by_sample_and_locus_coverage.py \
+-i assembled_loci/ -o filtered_loci/ \
+--min_sample_coverage 0.6 --min_locus_coverage 0.5 \
+--removed_samples_info removed_samples.tsv --removed_loci_info removed_loci.tsv
+```
+
+### Tips and Tricks
+- **Choosing Coverage Thresholds**: Start with lower thresholds (e.g., 0.3-0.5) and gradually increase until you achieve the desired balance between data completeness and taxon/locus sampling.
+- **Preserving Original Files**: Always use the `-o` option to output to a new directory when experimenting with different thresholds.
+- **Removing Problematic Samples Only**: Set `--min_locus_coverage` without setting `--min_sample_coverage` to filter out only low-coverage samples while keeping all loci.
+- **Tracking Removed Data**: Always use the `--removed_samples_info` and `--removed_loci_info` options to keep records of what was filtered out for documentation and troubleshooting.
+- **Performance Optimization**: Use the `-t` option with a value close to your CPU core count for faster processing of large datasets.
 
 ---
 ## 6. [`modified_phypartspiecharts.py`](https://github.com/Yuxuanliu-HZAU/HybSuite/blob/master/bin/modified_phypartspiecharts.py)
