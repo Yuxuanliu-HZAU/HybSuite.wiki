@@ -377,10 +377,10 @@ python RLWP.py -i <input_directory> -p paralog_reports.tsv -s 3 -o filtered_data
 ## 4. [`filter_seqs_by_length.py`](https://github.com/Yuxuanliu-HZAU/HybSuite/blob/master/bin/filter_seqs_by_length.py)
 
 ### Overview
-·filter_seqs_by_length.py· is a Python tool within the HybSuite package that filters DNA sequences based on length criteria. It allows filtering sequences using absolute minimum length or relative length compared to reference sequences.     
-This script is particularly useful for removing short, potentially truncated sequences before downstream analyses, helping to ensure high-quality datasets for phylogenomic analysis.    
-The script processes multiple FASTA files in parallel, reference file can be DNA or protein sequences.     
-Besides, it provides detailed logging and reporting of filtered sequences, making it easy to track what was removed and why.    
+- [`filter_seqs_by_length.py`](https://github.com/Yuxuanliu-HZAU/HybSuite/blob/master/bin/filter_seqs_by_length.py) is a Python tool within the HybSuite package that filters DNA sequences based on length criteria. It allows filtering sequences using absolute minimum length or relative length compared to reference sequences.     
+- It is particularly useful for removing short, potentially truncated sequences before downstream analyses, helping to ensure high-quality datasets for phylogenomic analysis.    
+- It processes multiple FASTA files in parallel, reference file can be DNA or protein sequences.     
+- It provides detailed logging and reporting of filtered sequences, making it easy to track what was removed and why.    
 
 ### Installing Dependencies
 - Key dependencies:
@@ -414,7 +414,7 @@ pip install biopython pandas
 python filter_seqs_by_length.py -i input_directory --min_length 300
 ```
 
-- Filter using reference sequences:
+- Filter using reference sequences to according to length ratio (compared to mean length or maximum length of each locus in reference file):
 ```
 python filter_seqs_by_length.py -i input_directory -r reference.fasta --mean_length_ratio 0.7
 ```
