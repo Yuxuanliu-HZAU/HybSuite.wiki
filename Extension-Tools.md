@@ -458,11 +458,11 @@ python filter_seqs_by_length.py -i captured_exons -r reference.fasta \
 ```
 
 ### Tips and Tricks
-- `Locus Identification`: Ensure filenames match locus IDs in reference sequences (part after last hyphen).
-- `Preserving Originals`: Always use `--output_dir` when testing filtering parameters to avoid overwriting original files.
-- `Speed Optimization`: Set `-t` to match available CPU cores for maximum performance.
-- `Multiple Filters`: Combining `--min_length` with ratio-based filters creates more stringent filtering.
-- `Protein Sequences`: The script automatically detects the type of reference file (DNA/protein) and adjusts length calculations appropriately.
+- **Locus Identification**: Ensure filenames match locus IDs in reference sequences (part after last hyphen).
+- **Preserving Originals**: Always use `--output_dir` when testing filtering parameters to avoid overwriting original files.
+- **Speed Optimization**: Set `-t` to match available CPU cores for maximum performance.
+- **Multiple Filters**: Combining `--min_length` with ratio-based filters creates more stringent filtering.
+- **Protein Sequences**: The script automatically detects the type of reference file (DNA/protein) and adjusts length calculations appropriately.
 
 ---
 
@@ -530,7 +530,7 @@ Locus2  0.42
 ```
 
 ### Use Cases
-- Cleaning phylogenomic dataset:
+- The following running codes remove loci that appear in less than 60% of samples and samples that have less than 50% of loci.
 ```
 python filter_seqs_by_sample_and_locus_coverage.py \
 -i assembled_loci/ -o filtered_loci/ \
