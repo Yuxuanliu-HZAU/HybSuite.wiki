@@ -313,8 +313,8 @@ options:
 
 ### Overview 
 
-[`RLWP.py`](https://github.com/Yuxuanliu-HZAU/HybSuite/blob/master/bin/RLWP.py) (**R**emove **L**oci **W**ith **P**aralogs) is a Python script within the HybSuite toolkit designed to filter out genetic loci with excessive paralog occurrences. Paralogs are gene copies that arise from gene duplication events and can complicate phylogenetic analyses. This tool identifies and removes loci that exceed a user-defined threshold of paralog presence across samples, helping to improve the quality of downstream analyses by maintaining only single-copy orthologous markers.
-Key features:
+[`RLWP.py`](https://github.com/Yuxuanliu-HZAU/HybSuite/blob/master/bin/RLWP.py) (**R**emove **L**oci **W**ith **P**aralogs) is a Python script within the HybSuite toolkit designed to filter out genetic loci with excessive paralog occurrences. Paralogs are gene copies that arise from gene duplication events and can complicate phylogenetic analyses. This tool identifies and removes loci that exceed a user-defined threshold of paralog presence across samples, helping to improve the quality of downstream analyses by maintaining only single-copy orthologous markers.    
+**Key features:**
 - Filters loci based on paralog occurrence statistics
 - Supports multi-threading for improved performance
 - Provides detailed logging and reporting
@@ -334,7 +334,11 @@ pip install biopython pandas
 ### Input File Requirements
 `RLWP.py` requires two main types of input:
 1. **A directory containing sequence files**: A directory containing nucleotide sequence files in FASTA format (.fa, .fasta, .fna, .fas or their uppercase variants). Each file should represent one locus.
-2. **Paralog statistics file**: A tab-separated values (TSV) file containing paralog counts per sample for each locus. 
+2. **Paralog statistics file**: A tab-separated values (TSV) file containing paralog counts per sample for each locus.
+- `0`: No any sequence is recovered in this loci of the sample.
+- `1`: The only recovered sequence in this loci of the sample is a single-copy orthology sequence.
+- more than `1`: Putative paralogs exist in this loci of the sample.
+ 
 
 **This file should have:**
 - Sample IDs in the first column
@@ -350,6 +354,12 @@ sample1 1       2       1
 sample2 1       1       3
 sample3 2       1       1
 ```
+### Basic Usage
+- **Remove loci where >2 samples show putative paralogs**:
+```
+python RLWP.py -i input_directory -p paralog_statistics.tsv -s 2 -or deletion_report.tsv
+```
+
 #### Required parameters:
 - `-i, --input_dir`: Directory containing sequence files
 - `-p, --paralog_heatma`: Path to paralog statistics file (TSV format)
