@@ -333,8 +333,8 @@ pip install biopython pandas
 
 ### Input File Requirements
 `RLWP.py` requires two main types of input:
-1. **Sequence Files**: A directory containing nucleotide sequence files in FASTA format (.fa, .fasta, .fna, .fas or their uppercase variants). Each file should represent one locus.
-2. **Paralog Statistics File**: A tab-separated values (TSV) file containing paralog counts per sample for each locus. 
+1. **A directory containing sequence files**: A directory containing nucleotide sequence files in FASTA format (.fa, .fasta, .fna, .fas or their uppercase variants). Each file should represent one locus.
+2. **Paralog statistics file**: A tab-separated values (TSV) file containing paralog counts per sample for each locus. 
 
 **This file should have:**
 - Sample IDs in the first column
@@ -374,12 +374,97 @@ python RLWP.py -i <input_directory> -p paralog_reports.tsv -s 3 -o filtered_data
 
 ---
 
-
-
-
-
 ## 4. [`filter_seqs_by_length.py`](https://github.com/Yuxuanliu-HZAU/HybSuite/blob/master/bin/filter_seqs_by_length.py)
 
+### Overview
+·filter_seqs_by_length.py· is a Python tool within the HybSuite package that filters DNA sequences based on length criteria. It allows filtering sequences using absolute minimum length or relative length compared to reference sequences.     
+This script is particularly useful for removing short, potentially truncated sequences before downstream analyses, helping to ensure high-quality datasets for phylogenomic analysis.    
+The script processes multiple FASTA files in parallel, reference file can be DNA or protein sequences.     
+Besides, it provides detailed logging and reporting of filtered sequences, making it easy to track what was removed and why.    
+
+### Installing Dependencies
+- Key dependencies:
+  - **BioPython**: For sequence handling
+  - **Pandas**: For reporting and data manipulation
+  - **Python 3.6+**: For pathlib and f-string support
+
+- If you've already installed all HybSuite dependencies in `<conda1_env>`, activate it to run this script: 
+```
+conda activate <conda1_env>
+```
+- Otherwise, manually install the dependencies first:
+```bash
+pip install biopython pandas
+```
+
+### Input File Requirements
+`filter_seqs_by_length.py` requires two types of input:
+1. **A directory containing sequence files in FASTA format**: 
+- Supported extensions: .fa, .fasta, .fna, .fas (case-insensitive)
+- Each file is assumed to contain sequences from a single locus
+- Filename determines locus ID (e.g., the locus name of `GeneName.fasta` is `GeneName`)
+
+2. **Reference Sequences**
+- The format of reference sequences is as the same as the requirement of HybSuite main program ([here](https://github.com/Yuxuanliu-HZAU/HybSuite/wiki/Tutorial#c-target-sequences-necessary) to check).
+
+
+### Basic Usage
+- Filter sequences by absolute minimum length:
+```
+python filter_seqs_by_length.py -i input_directory --min_length 300
+```
+
+- Filter using reference sequences:
+```
+python filter_seqs_by_length.py -i input_directory -r reference.fasta --mean_length_ratio 0.7
+```
+
+- Combine multiple criteria to filter:
+```
+python filter_seqs_by_length.py -i input_directory -r reference.fasta \
+    --min_length 200 --mean_length_ratio 0.6 --max_length_ratio 0.5
+```
+
+- Save output to a different directory rather than modifing original files:
+```
+python filter_seqs_by_length.py -i input_directory --output_dir filtered_sequences
+```
+- Generate report of removed sequences:
+```
+python filter_seqs_by_length.py -i input_directory -r reference.fasta \
+    --mean_length_ratio 0.7 --output_report removed_seqs.tsv
+```
+
+### Output Examples
+
+#### Filtered FASTA Files
+Filtered sequences are written either:
+1. To the original files (overwriting them)
+2. To a new directory if `--output_dir` is specified
+
+#### Removed Sequences Report
+When using `--output_report`, a TSV file is created with details of removed sequences:
+| File | Sequence_ID | Length | Mean_Length_Ratio | Max_Length_Ratio |
+|------|-------------|--------|-------------------|------------------|
+| gene1.fasta | Sample1_gene1 | 125 | 0.435 | 0.391 |
+| gene2.fasta | Sample3_gene2 | 78 | 0.213 | 0.185 |
+
+### Use Cases
+#### Cleaning Assembled Data
+- Remove truncated sequences resulting from poor assembled and captured sequences:
+```
+python filter_seqs_by_length.py -i captured_exons -r reference.fasta \
+    --mean_length_ratio 0.3 --output_report removed_sequences.tsv
+```
+
+### Tips and Tricks
+- `Locus Identification`: Ensure filenames match locus IDs in reference sequences (part after last hyphen).
+- `Preserving Originals`: Always use `--output_dir` when testing filtering parameters to avoid overwriting original files.
+- `Speed Optimization`: Set `-t` to match available CPU cores for maximum performance.
+- `Multiple Filters`: Combining `--min_length` with ratio-based filters creates more stringent filtering.
+- `Protein Sequences`: The script automatically detects the type of reference file (DNA/protein) and adjusts length calculations appropriately.
+
+---
 
 ## 5. [`filter_seqs_by_sample_and_locus_coverage.py`](https://github.com/Yuxuanliu-HZAU/HybSuite/blob/master/bin/filter_seqs_by_sample_and_locus_coverage.py)
 
