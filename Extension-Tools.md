@@ -11,7 +11,7 @@ Apart from the main program `HybSuite.sh`, we also offer some extention tools fo
 ---
 ## 1. [`plot_paralog_heatmap.py`](https://github.com/Yuxuanliu-HZAU/HybSuite/blob/master/bin/plot_paralog_heatmap.py)
 ### Overview  
-**Paralogs are homologous genes that arise from gene duplication within the same species. `plot_paralog_heatmap.py`** is a Python script for analyzing and visualizing paralog distribution patterns across samples and loci. As a part of the HybSuite toolkit, it processes unaligned FASTA file for each locus to:  
+**Paralogs are homologous genes that arise from gene duplication within the same species.** [`plot_paralog_heatmap.py`](https://github.com/Yuxuanliu-HZAU/HybSuite/blob/master/bin/plot_paralog_heatmap.py) is a Python script for analyzing and visualizing paralog distribution patterns across samples and loci. As a part of the HybSuite toolkit, it processes unaligned FASTA file for each locus to:  
 - Count paralogous sequences for each sample at each locus and generate a TSV format data table recording the counts.
 - Generate heatmaps to visualize paralog distribution patterns, with auto-adjusted dimensions based on sample and locus counts.
 - Support multi-threading for improved efficiency.
@@ -169,7 +169,7 @@ python plot_paralog_heatmap.py ... --color blue
 ## 2. [`plot_recovery_heatmap.py`](https://github.com/Yuxuanliu-HZAU/HybSuite/blob/master/bin/plot_recovery_heatmap.py)
 
 ### Overview
-`plot_recovery_heatmap.py` is a specialized visualization tool within the HybSuite toolkit designed to analyze and visualize sequence recovery rates across multiple samples and loci. This powerful utility generates heatmaps that display the percentage of sequence length recovered for each gene in each taxon, relative to either the average or maximum length of reference sequences.
+[`plot_recovery_heatmap.py`](https://github.com/Yuxuanliu-HZAU/HybSuite/blob/master/bin/plot_recovery_heatmap.py) is a specialized visualization tool within the HybSuite package designed to analyze and visualize sequence recovery rates across multiple samples and loci. This powerful utility generates heatmaps that display the percentage of sequence length recovered for each gene in each taxon, relative to either the average or maximum length of reference sequences.
 The tool offers critical insights for researchers working with target capture data by highlighting:
 - Which loci are recovering well across your samples
 - Which samples show poor overall recovery
@@ -313,7 +313,7 @@ options:
 
 ### Overview 
 
-`RLWP.py` (**R**emove **L**oci **W**ith **P**aralogs) is a Python script within the HybSuite toolkit designed to filter out genetic loci with excessive paralog occurrences. Paralogs are gene copies that arise from gene duplication events and can complicate phylogenetic analyses. This tool identifies and removes loci that exceed a user-defined threshold of paralog presence across samples, helping to improve the quality of downstream analyses by maintaining only single-copy orthologous markers.
+[`RLWP.py`](https://github.com/Yuxuanliu-HZAU/HybSuite/blob/master/bin/RLWP.py) (**R**emove **L**oci **W**ith **P**aralogs) is a Python script within the HybSuite toolkit designed to filter out genetic loci with excessive paralog occurrences. Paralogs are gene copies that arise from gene duplication events and can complicate phylogenetic analyses. This tool identifies and removes loci that exceed a user-defined threshold of paralog presence across samples, helping to improve the quality of downstream analyses by maintaining only single-copy orthologous markers.
 Key features:
 - Filters loci based on paralog occurrence statistics
 - Supports multi-threading for improved performance
@@ -377,7 +377,7 @@ python RLWP.py -i <input_directory> -p paralog_reports.tsv -s 3 -o filtered_data
 ## 4. [`filter_seqs_by_length.py`](https://github.com/Yuxuanliu-HZAU/HybSuite/blob/master/bin/filter_seqs_by_length.py)
 
 ### Overview
-- [`filter_seqs_by_length.py`](https://github.com/Yuxuanliu-HZAU/HybSuite/blob/master/bin/filter_seqs_by_length.py) is a Python tool within the HybSuite package that filters DNA sequences based on length criteria. It allows filtering sequences using absolute minimum length or relative length compared to reference sequences.     
+- [`filter_seqs_by_length.py`](https://github.com/Yuxuanliu-HZAU/HybSuite/blob/master/bin/filter_seqs_by_length.py) is a Python script within the HybSuite package that filters DNA sequences based on length criteria. It allows filtering sequences using absolute minimum length or relative length compared to reference sequences.     
 - It is particularly useful for removing short, potentially truncated sequences before downstream analyses, helping to ensure high-quality datasets for phylogenomic analysis.    
 - It processes multiple FASTA files in parallel, reference file can be DNA or protein sequences.     
 - It provides detailed logging and reporting of filtered sequences, making it easy to track what was removed and why.    
@@ -469,7 +469,7 @@ python filter_seqs_by_length.py -i captured_exons -r reference.fasta \
 ## 5. [`filter_seqs_by_sample_and_locus_coverage.py`](https://github.com/Yuxuanliu-HZAU/HybSuite/blob/master/bin/filter_seqs_by_sample_and_locus_coverage.py)
 
 ### Overview
-[`filter_sequences_by_sample_and_locus_coverage`](https://github.com/Yuxuanliu-HZAU/HybSuite/blob/master/bin/filter_seqs_by_sample_and_locus_coverage.py) is a Python tool designed to remove samples with low loci coverage and loci with low sample coverage in phylogenomic dataset based on user-defined threshold.
+[`filter_sequences_by_sample_and_locus_coverage.py`](https://github.com/Yuxuanliu-HZAU/HybSuite/blob/master/bin/filter_seqs_by_sample_and_locus_coverage.py) is a Python script designed to remove samples with low loci coverage and loci with low sample coverage in phylogenomic dataset based on user-defined threshold.
 
 This tool can:
 - Filter samples and loci based on minimum coverage thresholds
@@ -548,7 +548,7 @@ python filter_seqs_by_sample_and_locus_coverage.py \
 ---
 ## 6. [`modified_phypartspiecharts.py`](https://github.com/Yuxuanliu-HZAU/HybSuite/blob/master/bin/modified_phypartspiecharts.py)
 ### Overview
-- `modified_phypartspiecharts.py` is an enhanced version of the original [`phypartspiecharts.py`](https://github.com/mossmatters/MJPythonNotebooks/blob/master/phypartspiecharts.py) script, specifically designed to visualize gene tree conflict patterns. Based on the method published by [Smith et al. in 2015](https://bmcecolevol.biomedcentral.com/articles/10.1186/s12862-015-0423-0), this script generates pie charts to display gene tree concordance and conflict at phylogenetic tree nodes.
+- [`modified_phypartspiecharts.py`](https://github.com/Yuxuanliu-HZAU/HybSuite/blob/master/bin/modified_phypartspiecharts.py) is an enhanced version of the original [`phypartspiecharts.py`](https://github.com/mossmatters/MJPythonNotebooks/blob/master/phypartspiecharts.py) script, specifically designed to visualize gene tree conflict patterns. Based on the method published by [Smith et al. in 2015](https://bmcecolevol.biomedcentral.com/articles/10.1186/s12862-015-0423-0), this script generates pie charts to display gene tree concordance and conflict at phylogenetic tree nodes.
 
 ### Basic Usage
 
