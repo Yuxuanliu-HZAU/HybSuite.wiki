@@ -57,7 +57,7 @@ bash <the path to HybSuite.sh> -h/--help
 - #### Threads control     
 | Option | Description | Default |
 |--------|-------------|---------|
-| `-nt` | Thread configuration modes for running the HybSuite Pipeline.<br>`AUTO`: HybSuite will automatically determine the optimal number of threads for running each software and stage to ensure efficient and secure execution of the entire process.<br> `<Num>`: Once the user specify this option as a number, HybSuite will run all specified softwares and stages with the same specified number of threads. | 10 |
+| `-nt <NUM/AUTO>` | Thread configuration modes for running the HybSuite Pipeline.<br>`AUTO`: HybSuite will automatically determine the optimal number of threads for running each software and stage to ensure efficient and secure execution of the entire process.<br> `<Num>`: Once the user specify this option as a number, HybSuite will run all specified softwares and stages with the same specified number of threads. | 10 |
 | `-nt_fasterq_dump <NUM>` | Threads for fasterq-dump | 10 |
 | `-nt_pigz <NUM>` | Threads for pigz | 10 |
 | `-nt_trimmomatic <NUM>` | Threads for Trimmomatic-0.39 | 10 |
@@ -75,7 +75,7 @@ bash <the path to HybSuite.sh> -h/--help
 - #### Parallel running control
 | Option | Description | Default |
 |--------|-------------|---------|
-| `-process <INT|all>` | Number of alignments to run concurrently<br>`all` means running all samples concurrently (be cautious to set this option) | 1 |
+| `-process <INT/all>` | Number of alignments to run concurrently<br>`all` means running all samples concurrently (be cautious to set this option) | 1 |
 <br>
 
 - #### Raw data downloading control in stage 1
@@ -97,7 +97,7 @@ bash <the path to HybSuite.sh> -h/--help
 - #### Orthology inference methods control in stage 3
 | Option | Description | Default |
 |--------|-------------|---------|
-| `-OI <1-7|a|b|all>` | Ortholog inference methods: (one or more of them can be chosen)<br>1=HRS,<br>2=RAPP,<br>3=LS,<br>4=MI,<br>5=MO,<br>6=RT,<br> 7=1to1<br>a=PhyloPyPruner, b=ParaGone | 1 |
+| `-OI <1-7/a/b/all>` | Ortholog inference methods: (one or more of them can be chosen)<br>1=HRS,<br>2=RAPP,<br>3=LS,<br>4=MI,<br>5=MO,<br>6=RT,<br> 7=1to1<br>a=PhyloPyPruner, b=ParaGone | 1 |
 <br>
 - #### Trees inference methods control in stage 5
 | Option | Description | Default |
@@ -173,7 +173,7 @@ bash <the path to HybSuite.sh> -h/--help
 |--------|-------------|---------|
 | `-iqtree_bb <NUM>` | Bootstrap replicates | 1000 |
 | `-iqtree_alrt <INT>` | SH-aLRT replicates | 1000 |
-| `-iqtree_run_option <standard|undo>` | IQ-TREE run mode [standard|undo] | undo |
+| `-iqtree_run_option <standard/undo>` | IQ-TREE run mode [standard/undo] | undo |
 | `iqtree_partition <TRUE/FALSE>` | Whether to specify the partition file for running IQ-TREE | TRUE |
 | `-iqtree_constraint_tree <tree_file>` | The pathway to the constraint tree for running IQ-TREE | - | 
 
