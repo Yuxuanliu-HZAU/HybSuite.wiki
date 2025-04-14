@@ -18,7 +18,7 @@
     - [ParaGone Options](https://github.com/Yuxuanliu-HZAU/HybSuite/wiki/Full-pipeline-parameters#paragone-options)
     - [MAFFT Options](https://github.com/Yuxuanliu-HZAU/HybSuite/wiki/Full-pipeline-parameters#mafft-options)
     - [TrimAl Options](https://github.com/Yuxuanliu-HZAU/HybSuite/wiki/Full-pipeline-parameters#trimal-options)
-  - [2.4 Stage 4 Options]
+  - [2.4 Stage 4 Options](https://github.com/Yuxuanliu-HZAU/HybSuite/wiki/Full-pipeline-parameters#24-stage-4-options)
     - [IQ-TREE Options](https://github.com/Yuxuanliu-HZAU/HybSuite/wiki/Full-pipeline-parameters#iq-tree-options)
     - [RAxML Options](https://github.com/Yuxuanliu-HZAU/HybSuite/wiki/Full-pipeline-parameters#raxml-options)
     - [RAxML-NG Options](https://github.com/Yuxuanliu-HZAU/HybSuite/wiki/Full-pipeline-parameters#raxml-ng-options)
@@ -107,7 +107,7 @@ bash <the path to HybSuite.sh> -h/--help
 - #### Trees inference methods control in stage 5
 | Option | Description | Default |
 |--------|-------------|---------|
-| `-tree <1-5/all>` | Tree-building methods:<br>1=IQ-TREE, 2=RAxML, 3=RAxML-NG, 4=ASTRAL-III, 5=wASTRAL | 1 |
+| `-tree <1-5/all>` | Tree inference methods:<br>1=IQ-TREE, 2=RAxML, 3=RAxML-NG, 4=ASTRAL-III, 5=wASTRAL | 1 |
 
 ---
 
@@ -125,6 +125,8 @@ bash <the path to HybSuite.sh> -h/--help
 | `-trimmomatic_sliding_window_s <NUM>` | Sliding window size | 4 |
 | `-trimmomatic_sliding_window_q <NUM>` | Sliding window average quality requirement | 20 |
 
+<br>
+
 ### 2.2 Stage 2 Options
 
 - #### HybPiper Options
@@ -132,6 +134,8 @@ bash <the path to HybSuite.sh> -h/--help
 | Option | Description | Default |
 |--------|-------------|---------|
 | `-hybpiper_m <blast/diamonds>` | Reads mapping methods (for protein reference sequences) | blast |
+
+<br>
 
 ### 2.3 Stage 3 Options
 
@@ -167,6 +171,8 @@ bash <the path to HybSuite.sh> -h/--help
 | `-trimal_gapthreshold <0-1>` | Gap threshold | auto |
 | `-trimal_simthreshold <0-1>` | Similarity threshold | auto |
 | `-trimal_cons <0-100>` | Consensus threshold | auto |
+
+<br>
 
 ### 2.4 Stage 4 Options
 
