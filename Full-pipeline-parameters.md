@@ -54,7 +54,7 @@ bash <the path to HybSuite.sh> -h/--help
 | `-h, --help` | Display help information | - |
 | `-v, --version` | Display version number | - |
 <br>
-- #### Threads control
+- #### Threads control     
 | Option | Description | Default |
 |--------|-------------|---------|
 | `-nt` | Thread configuration modes for running the HybSuite Pipeline.<br>`AUTO`: HybSuite will automatically determine the optimal number of threads for running each software and stage to ensure efficient and secure execution of the entire process.<br> `<Num>`: Once the user specify this option as a number, HybSuite will run all specified softwares and stages with the same specified number of threads. | 10 |
@@ -71,17 +71,20 @@ bash <the path to HybSuite.sh> -h/--help
 | `-nt_astral <NUM>` | Threads for ASTRAL-Ⅲ | 10 |
 | `-nt_wastral <NUM>` | Threads for wASTRAL | 10 |
 <br>
+
 - #### Parallel running control
 | Option | Description | Default |
 |--------|-------------|---------|
 | `-process <INT|all>` | Number of alignments to run concurrently<br>`all` means running all samples concurrently (be cautious to set this option) | 1 |
 <br>
+
 - #### Raw data downloading control in stage 1
 | Option | Description | Default |
 |--------|-------------|---------|
 | `-rm_sra <TRUE/FALSE>` | Whether to remove SRA files after conversion | TRUE |
 | `-download_format <str>` | Downloaded data format `[fastq|fastq_gz]` | `fastq_gz` |
 <br>
+
 - #### Sequences filtering in stage 2
 | Option | Description | Default |
 |--------|-------------|---------|
