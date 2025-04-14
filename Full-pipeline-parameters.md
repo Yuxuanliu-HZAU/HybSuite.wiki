@@ -58,6 +58,7 @@ bash <the path to HybSuite.sh> -h/--help
 | Option | Description | Default |
 |--------|-------------|---------|
 | `-nt <NUM/AUTO>` | Thread configuration modes for running the HybSuite Pipeline.<br>`AUTO`: HybSuite will automatically determine the optimal number of threads for running each software and stage to ensure efficient and secure execution of the entire process.<br> `<Num>`: Once the user specify this option as a number, HybSuite will run all specified softwares and stages with the same specified number of threads. | 10 |
+<br>
 | `-nt_fasterq_dump <NUM>` | Threads for fasterq-dump | 10 |
 | `-nt_pigz <NUM>` | Threads for pigz | 10 |
 | `-nt_trimmomatic <NUM>` | Threads for Trimmomatic-0.39 | 10 |
@@ -205,7 +206,7 @@ bash <the path to HybSuite.sh> -h/--help
 
 | Option | Description | Default |
 |--------|-------------|---------|
-| `phypartspiecharts_tree_type <cladogram|circle>` | The tree type of displaying when running `modified_phypartspiecharts.py` | cladogram |
+| `phypartspiecharts_tree_type <cladogram/circle>` | The tree type of displaying when running `modified_phypartspiecharts.py` | cladogram |
 | `phypartspiecharts_num_mode <num>` | Control what numbers to show on branches (specify 0-2 digits)<br>0: Hide all numbers<br>1: Number of genes supporting species tree (blue)<br>2: Number of genes conflicting with species tree (red+green)<br>3: Number of genes with no signal (gray)<br>4: Proportion of supporting genes (blue/total)<br>5: Proportion of conflicting genes ((red+green)/total)<br>6: Proportion of no signal genes (gray/total)<br>7: Ratio of supporting to all signal genes (blue/(blue+red+green))<br>8: Ratio of conflicting to all signal genes ((red+green)/(blue+red+green))<br>9: Original node support values from the input tree | 12 |
 
 
