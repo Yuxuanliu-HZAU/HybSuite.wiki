@@ -25,7 +25,7 @@ bash <the path to HybSuite.sh> -h/--help
 ```
 
 ## 1. Core Options
-- #### Data Input/Output Control
+- #### Data input/output control
 | Option | Description | Default |
 |--------|-------------|---------|
 | `-i <DIR>` | Set input directory (must include one of two lists)(Absolute Path) | - |
@@ -35,12 +35,11 @@ bash <the path to HybSuite.sh> -h/--help
 | `-prefix <STRING>` | Prefix for output files | HybSuite |
 | `-my_raw_data <DIR>` | Directory containing user-provided raw data | - |
 | `-other_seqs <DIR>` | Additional sequences directory (e.g. PAFTOL data) | - |
-| `-heatmap_color <str>` | Heatmap (paralog_heatmap, recovery_heatmap for HRS and RLWP sequences) color scheme  
- | black |
+| `-heatmap_color <str>` | Heatmap (paralog_heatmap, recovery_heatmap for HRS and RLWP sequences) color scheme | black |
 | `-eas_dir <DIR>` | Pre-assembled data (by HybPiper) directory | `<output_dir>/01-Assembled_data` |
 | `-log_mode <str>` | Logging verbosity [simple|cmd|full] | cmd |
 
-- #### Conda Environments Control 
+- #### Conda environments control 
 | Option | Description | Default |
 |--------|-------------|---------|
 | `-conda1 <STRING>` | Conda environment for HybPiper, MAFFT, TrimAl, IQ-TREE, r, python, etc. | base |
@@ -55,9 +54,7 @@ bash <the path to HybSuite.sh> -h/--help
 | `-h, --help` | Display help information | - |
 | `-v, --version` | Display version number | - |
 <br>
-
-## 2. Thread Options
-
+- #### Threads control
 | Option | Description | Default |
 |--------|-------------|---------|
 | `-nt` | Thread configuration modes for running the HybSuite Pipeline.<br>`AUTO`: HybSuite will automatically determine the optimal number of threads for running each software and stage to ensure efficient and secure execution of the entire process.<br> `<Num>`: Once the user specify this option as a number, HybSuite will run all specified softwares and stages with the same specified number of threads. | 10 |
@@ -74,18 +71,40 @@ bash <the path to HybSuite.sh> -h/--help
 | `-nt_astral <NUM>` | Threads for ASTRAL-Ⅲ | 10 |
 | `-nt_wastral <NUM>` | Threads for wASTRAL | 10 |
 <br>
-
-## 3. Options for running stage 1 to 4
-
-### 3.1 Stage 1 Options
-
-- #### General Options
-
+- #### Parallel running control
 | Option | Description | Default |
 |--------|-------------|---------|
-| `-download_format <fastq/fastq_gz>` | Specify NGS data download format | - |
-| `-rm_sra <TRUE/FALSE>` | Remove SRA format data after conversion | FALSE |
-| `-my_raw_data <DIR>` | Directory for your own NGS raw data (Absolute Path) | - |
+| `-process <INT|all>` | Number of alignments to run concurrently<br>`all` means running all samples concurrently (be cautious to set this option) | 1 |
+<br>
+- #### Raw data downloading control in stage 1
+| Option | Description | Default |
+|--------|-------------|---------|
+| `-rm_sra <TRUE/FALSE>` | Whether to remove SRA files after conversion | TRUE |
+| `-download_format <str>` | Downloaded data format `[fastq|fastq_gz]` | `fastq_gz` |
+<br>
+- #### Sequences filtering in stage 2
+| Option | Description | Default |
+|--------|-------------|---------|
+| `-min_length <INT>` | Minimum sequence length for filtered paralogs and final alignments<br>Sequences (all putative paralogs) shorter than this value will be filtered | 50 |
+| `-mean_length_ratio <0-1>`| Minimum length ratio relative to the mean sequence per locus<br>Sequences (all putative paralogs) shorter than this percentage of the maximum length will be filtered | 0 |
+| `-max_length_ratio <0-1>` | Minimum length ratio relative to the longest sequence per locus<br>Sequences (all putative paralogs) shorter than this percentage of the maximum length will be filtered | 0 |
+| `-min_sample_coverage <0-1>` | Minimum sample coverage<br>For all putative paralogs in stage 2, HRS and RLWP sequences in stage 3<br>Loci lower than this sample coverage will be filtered | 0 |
+| `-min_locus_coverage <0-1>` | Minimum locus coverage for filtered paralogs, and HRS and RLWP sequences<br>For all putative paralogs in stage 2, and orthogroups in stage 3<br>Taxa (samples) with lower than this locus coverage will be filtered | 0 |
+
+- #### Orthology inference methods control in stage 3
+| Option | Description | Default |
+|--------|-------------|---------|
+| `-OI <1-7|a|b|all>` | Ortholog inference methods: (one or more of them can be chosen)<br>1=HRS, 2=RAPP, 3=LS, 4=MI, 5=MO, 6=RT, 7=1to1<br>a=PhyloPyPruner, b=ParaGone | 1 |
+<br>
+- #### Trees inference methods control in stage 5
+| Option | Description | Default |
+|--------|-------------|---------|
+| `-tree <1-5|all>` | Tree-building methods:<br>1=IQ-TREE, 2=RAxML, 3=RAxML-NG, 4=ASTRAL-III, 5=wASTRAL | 1 |
+
+
+## 3. Options for running stage 1 to 5
+
+### 3.1 Stage 1 Options
 
 - #### Trimmomatic Options
 
@@ -99,29 +118,21 @@ bash <the path to HybSuite.sh> -h/--help
 
 ### 3.2 Stage 2 Options
 
-- #### General Options
-
-| Option | Description | Default |
-|--------|-------------|---------|
-| `-eas_dir <DIR>` | hybpiper assemble results directory | `<output directory>/01-HybPiper_results/01-assemble` |
-
 - #### HybPiper Options
 
 | Option | Description | Default |
 |--------|-------------|---------|
-| `-hybpiper_m <blast/diamonds>` | Alignment method | - |
-| `-hybpiper_tr <dna/aa>` | Retrieved sequence type | dna |
-| `-hybpiper_rs <gene/supercontig>` | Statistics sequence type | gene |
+| `-hybpiper_m <blast/diamonds>` | Reads mapping methods (for protein reference sequences) | blast |
 
 ### 3.3 Stage 3 Options
-
-- #### General Options
-
+- #### PhyloPyPruner Options
 | Option | Description | Default |
 |--------|-------------|---------|
-| `-OI <NUM>` | Ortholog inference algorithm (1:HRS; 2:RAPP etc.) | - |
-| `-tree <NUM>` | Phylogenetic tree construction software (1:IQ-TREE etc.) | - |
-| `-other_seqs <DIR>` | Directory for other single-copy sequences | - |
+| `-pp_prune <str>` | Number of parallel alignments | LS |
+| `-pp_min_taxa <NUM>` | The minimum number of taxa to keep the output alignments | 4 |
+| `-pp_min_support <percentage>` | Collapse nodes with less support than `<percentage>` into polytomies | 0 |
+| `-pp_trim_lb` <percentage> | Remove branches longer than `<factor>` standard deviations of all branches | 0 |
+<br>
 
 - #### ParaGone Options
 
@@ -131,15 +142,21 @@ bash <the path to HybSuite.sh> -h/--help
 | `-paragone_tree <iqtree/fasttree>` | Gene tree construction method | fasttree |
 | `-paragone_treeshrink_q_value <NUM>` | TreeShrink q value | 0.05 |
 | `-paragone_cutoff_value <NUM>` | Internal branch length threshold | 0.3 |
+<br>
 
 - #### MAFFT Options
 
 | Option | Description | Default |
 |--------|-------------|---------|
-| `-mafft <STRING>` | MAFFT running parameters | - |
-| `-run_mafft_again <TRUE/FALSE>` | Run MAFFT again | FALSE |
-| `-replace_n <TRUE/FALSE>` | Replace 'n' with '-' | FALSE |
-| `-run_trimal_again <TRUE/FALSE>` | Run trimAL again | TRUE |
+| `-mafft_algorithm <str>` | MAFFT algorithm [auto|linsi] | auto |
+| `-mafft_adjustdirection <TRUE/FALSE>` | Whether to adjust sequence directions | TRUE |
+<br>
+
+- #### TrimAl Options
+| `-trimal_mode <str>` | trimAl mode [automated1|strict] | automated1 |
+| `-trimal_gapthreshold <0-1>` | Gap threshold | auto |
+| `-trimal_simthreshold <0-1>` | Similarity threshold | auto |
+| `-trimal_cons <0-100>` | Consensus threshold | auto |
 
 ### 3.4 Stage 4 Options
 
@@ -148,14 +165,17 @@ bash <the path to HybSuite.sh> -h/--help
 | Option | Description | Default |
 |--------|-------------|---------|
 | `-iqtree_bb <NUM>` | Bootstrap replicates | 1000 |
+| `-iqtree_alrt <INT>` | SH-aLRT replicates | 1000 |
+| `-iqtree_run_option <standard|undo>` | IQ-TREE run mode [standard|undo] | undo |
 | `iqtree_partition <TRUE/FALSE>` | Whether to specify the partition file for running IQ-TREE | TRUE |
+| `-iqtree_constraint_tree <tree_file>` | The pathway to the constraint tree for running IQ-TREE | - | 
 
 - #### RAxML Options
 | Option | Description | Default |
 |--------|-------------|---------|
 | `-raxml_bb <NUM>` | Bootstrap replicates | 1000 |
 | `-raxml_m` | Specify the evolution model to run RAxML | GTRGAMMA |
-| `-raxml_constraint_tree <DIR>` | Constraint tree directory | - |
+| `-raxml_constraint_tree <DIR>` | The pathway to constraint tree file | - |
 
 - #### RAxML-NG Options
 
@@ -163,14 +183,7 @@ bash <the path to HybSuite.sh> -h/--help
 |--------|-------------|---------|
 | `-rng_bs_trees <NUM>` | Bootstrap replicates | 1000 |
 | `-rng_force <TRUE/FALSE>` | Ignore thread warnings | FALSE |
-| `-rng_constraint_tree <DIR>` | Constraint tree directory | - |
-
-- #### ASTRAL-Ⅲ Options
-
-| Option | Description | Default |
-|--------|-------------|---------|
-| `-run_astral_step1 <TRUE/FALSE>` | Whether to skip RAxML single gene tree construction | TRUE |
-| `-run_astral_step2 <TRUE/FALSE>` | whether to skip rerooting single gene trees | TRUE |
+| `-rng_constraint_tree <DIR>` | The pathway to constraint tree file | - |
 
 - #### wASTRAL Options   
 
@@ -180,3 +193,12 @@ bash <the path to HybSuite.sh> -h/--help
 | `-wastral_mode <1/2/3/4>` | Running mode of wASTRAL<br>`1`: hybrid weighting<br>`2`: support only<br>`3`: length only<br>`4`: unweighted | 1 |
 | `-wastral_R <NUM>` | Number of initial rounds of placements | 4 |
 | `-wastral_S <NUM>` | Number of rounds of subsampling per exploration step | 4 |
+
+- #### `modified_phypartspiecharts.py` Options
+
+| Option | Description | Default |
+|--------|-------------|---------|
+| `phypartspiecharts_tree_type <cladogram|circle>` | The tree type of displaying when running `modified_phypartspiecharts.py` | cladogram |
+| `phypartspiecharts_num_mode <num>` | Control what numbers to show on branches (specify 0-2 digits)0: Hide all numbers<br>1: Number of genes supporting species tree (blue)<br>2: Number of genes conflicting with species tree (red+green)<br>3: Number of genes with no signal (gray)<br>4: Proportion of supporting genes (blue/total)<br>5: Proportion of conflicting genes ((red+green)/total)<br>6: Proportion of no signal genes (gray/total)<br>7: Ratio of supporting to all signal genes (blue/(blue+red+green))<br>8: Ratio of conflicting to all signal genes (red+green/(blue+red+green))<br>9: Original node support values from the input tree | 12 |
+
+
