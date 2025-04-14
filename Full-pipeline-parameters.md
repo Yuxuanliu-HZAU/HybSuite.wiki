@@ -8,17 +8,17 @@
   - [Sequences filtering in stage 2](https://github.com/Yuxuanliu-HZAU/HybSuite/wiki/Full-pipeline-parameters#sequences-filtering-in-stage-2)
   - [Orthology inference methods control in stage 3](https://github.com/Yuxuanliu-HZAU/HybSuite/wiki/Full-pipeline-parameters#orthology-inference-methods-control-in-stage-3)
   - [Trees inference methods control in stage 5](https://github.com/Yuxuanliu-HZAU/HybSuite/wiki/Full-pipeline-parameters#Trees-inference-methods-control-in-stage-5)
-- [3.0 Options for running stage 1 to 5](https://github.com/Yuxuanliu-HZAU/HybSuite/wiki/Full-pipeline-parameters#3-options-for-running-stage-1-to-5)
-  - [3.1 Stage 1 Options](https://github.com/Yuxuanliu-HZAU/HybSuite/wiki/Full-pipeline-parameters#31-stage-1-options)
+- [2.0 Options for running stage 1 to 5](https://github.com/Yuxuanliu-HZAU/HybSuite/wiki/Full-pipeline-parameters#2-options-for-running-stage-1-to-5)
+  - [2.1 Stage 1 Options](https://github.com/Yuxuanliu-HZAU/HybSuite/wiki/Full-pipeline-parameters#21-stage-1-options)
     - [Trimmomatic Options](https://github.com/Yuxuanliu-HZAU/HybSuite/wiki/Full-pipeline-parameters#trimmomatic-options)
-  - [3.2 Stage 2 Options](https://github.com/Yuxuanliu-HZAU/HybSuite/wiki/Full-pipeline-parameters#32-stage-2-options)
+  - [2.2 Stage 2 Options](https://github.com/Yuxuanliu-HZAU/HybSuite/wiki/Full-pipeline-parameters#22-stage-2-options)
     - [HybPiper Options](https://github.com/Yuxuanliu-HZAU/HybSuite/wiki/Full-pipeline-parameters#hybpiper-options)
-  - [3.3 Stage 3 Options ](https://github.com/Yuxuanliu-HZAU/HybSuite/wiki/Full-pipeline-parameters#33-stage-3-options)
+  - [2.3 Stage 3 Options ](https://github.com/Yuxuanliu-HZAU/HybSuite/wiki/Full-pipeline-parameters#23-stage-3-options)
     - [PhyloPyPruner Options](https://github.com/Yuxuanliu-HZAU/HybSuite/wiki/Full-pipeline-parameters#phylopypruner-options)
     - [ParaGone Options](https://github.com/Yuxuanliu-HZAU/HybSuite/wiki/Full-pipeline-parameters#paragone-options)
     - [MAFFT Options](https://github.com/Yuxuanliu-HZAU/HybSuite/wiki/Full-pipeline-parameters#mafft-options)
     - [TrimAl Options](https://github.com/Yuxuanliu-HZAU/HybSuite/wiki/Full-pipeline-parameters#trimal-options)
-  - [3.4 Stage 4 Options]
+  - [2.4 Stage 4 Options]
     - [IQ-TREE Options](https://github.com/Yuxuanliu-HZAU/HybSuite/wiki/Full-pipeline-parameters#iq-tree-options)
     - [RAxML Options](https://github.com/Yuxuanliu-HZAU/HybSuite/wiki/Full-pipeline-parameters#raxml-options)
     - [RAxML-NG Options](https://github.com/Yuxuanliu-HZAU/HybSuite/wiki/Full-pipeline-parameters#raxml-ng-options)
@@ -111,9 +111,9 @@ bash <the path to HybSuite.sh> -h/--help
 
 ---
 
-## 3. Options for running stage 1 to 5
+## 2.0 Options for running stage 1 to 5
 
-### 3.1 Stage 1 Options
+### 2.1 Stage 1 Options
 
 - #### Trimmomatic Options
 
@@ -125,7 +125,7 @@ bash <the path to HybSuite.sh> -h/--help
 | `-trimmomatic_sliding_window_s <NUM>` | Sliding window size | 4 |
 | `-trimmomatic_sliding_window_q <NUM>` | Sliding window average quality requirement | 20 |
 
-### 3.2 Stage 2 Options
+### 2.2 Stage 2 Options
 
 - #### HybPiper Options
 
@@ -133,7 +133,7 @@ bash <the path to HybSuite.sh> -h/--help
 |--------|-------------|---------|
 | `-hybpiper_m <blast/diamonds>` | Reads mapping methods (for protein reference sequences) | blast |
 
-### 3.3 Stage 3 Options
+### 2.3 Stage 3 Options
 
 - #### PhyloPyPruner Options
 | Option | Description | Default |
@@ -168,7 +168,7 @@ bash <the path to HybSuite.sh> -h/--help
 | `-trimal_simthreshold <0-1>` | Similarity threshold | auto |
 | `-trimal_cons <0-100>` | Consensus threshold | auto |
 
-### 3.4 Stage 4 Options
+### 2.4 Stage 4 Options
 
 - #### IQ-TREE Options
 
