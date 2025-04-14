@@ -57,8 +57,7 @@ bash <the path to HybSuite.sh> -h/--help
 - #### Threads control     
 | Option | Description | Default |
 |--------|-------------|---------|
-| `-nt <NUM/AUTO>` | Thread configuration modes for running the HybSuite Pipeline.<br>`AUTO`: HybSuite will automatically determine the optimal number of threads for running each software and stage to ensure efficient and secure execution of the entire process.<br> `<Num>`: Once the user specify this option as a number, HybSuite will run all specified softwares and stages with the same specified number of threads. | 10 |
-<br>
+| `-nt <NUM/AUTO>` | Thread configuration modes for running the HybSuite Pipeline.`AUTO`: HybSuite will automatically determine the optimal number of threads for running each software and stage to ensure efficient and secure execution of the entire process. `<Num>`: Once the user specify this option as a number, HybSuite will run all specified softwares and stages with the same specified number of threads. | 10 |
 | `-nt_fasterq_dump <NUM>` | Threads for fasterq-dump | 10 |
 | `-nt_pigz <NUM>` | Threads for pigz | 10 |
 | `-nt_trimmomatic <NUM>` | Threads for Trimmomatic-0.39 | 10 |
