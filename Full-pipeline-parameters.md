@@ -94,7 +94,7 @@ bash <the path to HybSuite.sh> -h/--help
 - #### Orthology inference methods control in stage 3
 | Option | Description | Default |
 |--------|-------------|---------|
-| `-OI <1-7|a|b|all>` | Ortholog inference methods: (one or more of them can be chosen)<br>1=HRS, 2=RAPP, 3=LS, 4=MI, 5=MO, 6=RT, 7=1to1<br>a=PhyloPyPruner, b=ParaGone | 1 |
+| `-OI <1-7|a|b|all>` | Ortholog inference methods: (one or more of them can be chosen)<br>1=HRS,<br>2=RAPP,<br>3=LS,<br>4=MI,<br>5=MO,<br>6=RT,<br> 7=1to1<br>a=PhyloPyPruner, b=ParaGone | 1 |
 <br>
 - #### Trees inference methods control in stage 5
 | Option | Description | Default |
@@ -125,6 +125,7 @@ bash <the path to HybSuite.sh> -h/--help
 | `-hybpiper_m <blast/diamonds>` | Reads mapping methods (for protein reference sequences) | blast |
 
 ### 3.3 Stage 3 Options
+
 - #### PhyloPyPruner Options
 | Option | Description | Default |
 |--------|-------------|---------|
@@ -153,6 +154,9 @@ bash <the path to HybSuite.sh> -h/--help
 <br>
 
 - #### TrimAl Options
+
+| Option | Description | Default |
+|--------|-------------|---------|
 | `-trimal_mode <str>` | trimAl mode [automated1|strict] | automated1 |
 | `-trimal_gapthreshold <0-1>` | Gap threshold | auto |
 | `-trimal_simthreshold <0-1>` | Similarity threshold | auto |
@@ -199,6 +203,6 @@ bash <the path to HybSuite.sh> -h/--help
 | Option | Description | Default |
 |--------|-------------|---------|
 | `phypartspiecharts_tree_type <cladogram|circle>` | The tree type of displaying when running `modified_phypartspiecharts.py` | cladogram |
-| `phypartspiecharts_num_mode <num>` | Control what numbers to show on branches (specify 0-2 digits)0: Hide all numbers<br>1: Number of genes supporting species tree (blue)<br>2: Number of genes conflicting with species tree (red+green)<br>3: Number of genes with no signal (gray)<br>4: Proportion of supporting genes (blue/total)<br>5: Proportion of conflicting genes ((red+green)/total)<br>6: Proportion of no signal genes (gray/total)<br>7: Ratio of supporting to all signal genes (blue/(blue+red+green))<br>8: Ratio of conflicting to all signal genes (red+green/(blue+red+green))<br>9: Original node support values from the input tree | 12 |
+| `phypartspiecharts_num_mode <num>` | Control what numbers to show on branches (specify 0-2 digits)<br>0: Hide all numbers<br>1: Number of genes supporting species tree (blue)<br>2: Number of genes conflicting with species tree (red+green)<br>3: Number of genes with no signal (gray)<br>4: Proportion of supporting genes (blue/total)<br>5: Proportion of conflicting genes ((red+green)/total)<br>6: Proportion of no signal genes (gray/total)<br>7: Ratio of supporting to all signal genes (blue/(blue+red+green))<br>8: Ratio of conflicting to all signal genes ((red+green)/(blue+red+green))<br>9: Original node support values from the input tree | 12 |
 
 
