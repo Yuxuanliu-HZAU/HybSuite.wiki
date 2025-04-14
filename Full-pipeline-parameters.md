@@ -1,22 +1,30 @@
-- [1. General Options](https://github.com/Yuxuanliu-HZAU/HybSuite/wiki/Full-pipeline-parameters#1-general-options) 
-- [2. Thread Options](https://github.com/Yuxuanliu-HZAU/HybSuite/wiki/Full-pipeline-parameters#2-thread-options)   
-- [3. Options for running stage 1 to 4](https://github.com/Yuxuanliu-HZAU/HybSuite/wiki/Full-pipeline-parameters#3-options-for-running-stage-1-to-4) 
+- [1.0 Core Options](https://github.com/Yuxuanliu-HZAU/HybSuite/wiki/Full-pipeline-parameters#1-core-options) 
+  - [Data input/output control](https://github.com/Yuxuanliu-HZAU/HybSuite/wiki/Full-pipeline-parameters#data-inputoutput-control)
+  - [Conda environments control](https://github.com/Yuxuanliu-HZAU/HybSuite/wiki/Full-pipeline-parameters#conda-environments-control)
+  - [Stages and steps control](https://github.com/Yuxuanliu-HZAU/HybSuite/wiki/Full-pipeline-parameters#stages-and-steps-control)
+  - [Threads control](https://github.com/Yuxuanliu-HZAU/HybSuite/wiki/Full-pipeline-parameters#threads-control) 
+  - [Parallel running control](https://github.com/Yuxuanliu-HZAU/HybSuite/wiki/Full-pipeline-parameters#parallel-running-control)
+  - [Raw data downloading control in stage 1](https://github.com/Yuxuanliu-HZAU/HybSuite/wiki/Full-pipeline-parameters#raw-data-downloading-control-in-stage-1)
+  - [Sequences filtering in stage 2](https://github.com/Yuxuanliu-HZAU/HybSuite/wiki/Full-pipeline-parameters#sequences-filtering-in-stage-2)
+  - [Orthology inference methods control in stage 3](https://github.com/Yuxuanliu-HZAU/HybSuite/wiki/Full-pipeline-parameters#orthology-inference-methods-control-in-stage-3)
+  - [Trees inference methods control in stage 5](https://github.com/Yuxuanliu-HZAU/HybSuite/wiki/Full-pipeline-parameters#Trees-inference-methods-control-in-stage-5)
+- [3.0 Options for running stage 1 to 5](https://github.com/Yuxuanliu-HZAU/HybSuite/wiki/Full-pipeline-parameters#3-options-for-running-stage-1-to-5)
   - [3.1 Stage 1 Options](https://github.com/Yuxuanliu-HZAU/HybSuite/wiki/Full-pipeline-parameters#31-stage-1-options)
-    - [3.1.1 General Options](https://github.com/Yuxuanliu-HZAU/HybSuite/wiki/Full-pipeline-parameters#general-options)
-    - [3.1.2 Trimmomatic Options](https://github.com/Yuxuanliu-HZAU/HybSuite/wiki/Full-pipeline-parameters#trimmomatic-options)
+    - [Trimmomatic Options](https://github.com/Yuxuanliu-HZAU/HybSuite/wiki/Full-pipeline-parameters#trimmomatic-options)
   - [3.2 Stage 2 Options](https://github.com/Yuxuanliu-HZAU/HybSuite/wiki/Full-pipeline-parameters#32-stage-2-options)
-    - [3.2.1 General Options](https://github.com/Yuxuanliu-HZAU/HybSuite/wiki/Full-pipeline-parameters#general-options)
-    - [3.2.2 HybPiper Options](https://github.com/Yuxuanliu-HZAU/HybSuite/wiki/Full-pipeline-parameters#hybpiper-options)
-  - [3.3 Stage 3 Options](https://github.com/Yuxuanliu-HZAU/HybSuite/wiki/Full-pipeline-parameters#33-stage-3-options)
-    - [3.3.1 General Options](https://github.com/Yuxuanliu-HZAU/HybSuite/wiki/Full-pipeline-parameters#general-options)
-    - [3.3.2 ParaGone Options](https://github.com/Yuxuanliu-HZAU/HybSuite/wiki/Full-pipeline-parameters#paragone-options)
-    - [3.3.3 MAFFT Options](https://github.com/Yuxuanliu-HZAU/HybSuite/wiki/Full-pipeline-parameters#mafft-options)
-  - [3.4 Stage 4 Options](https://github.com/Yuxuanliu-HZAU/HybSuite/wiki/Full-pipeline-parameters#34-stage-4-options)
-    - [3.4.1 IQ-TREE Options](https://github.com/Yuxuanliu-HZAU/HybSuite/wiki/Full-pipeline-parameters#iq-tree-options)
-    - [3.4.2 RAxML Options](https://github.com/Yuxuanliu-HZAU/HybSuite/wiki/Full-pipeline-parameters#raxml-options)
-    - [3.4.3 RAxML-NG Options](https://github.com/Yuxuanliu-HZAU/HybSuite/wiki/Full-pipeline-parameters#raxml-ng-options)
-    - [3.4.4 ASTRAL-Ⅲ Options](https://github.com/Yuxuanliu-HZAU/HybSuite/wiki/Full-pipeline-parameters#astral-%E2%85%B2-options)
-    - [3.4.5 wASTRAL Options](https://github.com/Yuxuanliu-HZAU/HybSuite/wiki/Full-pipeline-parameters#wastral-options)
+    - [HybPiper Options](https://github.com/Yuxuanliu-HZAU/HybSuite/wiki/Full-pipeline-parameters#hybpiper-options)
+  - [3.3 Stage 3 Options ](https://github.com/Yuxuanliu-HZAU/HybSuite/wiki/Full-pipeline-parameters#33-stage-3-options)
+    - [PhyloPyPruner Options](https://github.com/Yuxuanliu-HZAU/HybSuite/wiki/Full-pipeline-parameters#phylopypruner-options)
+    - [ParaGone Options](https://github.com/Yuxuanliu-HZAU/HybSuite/wiki/Full-pipeline-parameters#paragone-options)
+    - [MAFFT Options](https://github.com/Yuxuanliu-HZAU/HybSuite/wiki/Full-pipeline-parameters#mafft-options)
+    - [TrimAl Options](https://github.com/Yuxuanliu-HZAU/HybSuite/wiki/Full-pipeline-parameters#trimal-options)
+  - [3.4 Stage 4 Options]
+    - [IQ-TREE Options](https://github.com/Yuxuanliu-HZAU/HybSuite/wiki/Full-pipeline-parameters#iq-tree-options)
+    - [RAxML Options](https://github.com/Yuxuanliu-HZAU/HybSuite/wiki/Full-pipeline-parameters#raxml-options)
+    - [RAxML-NG Options](https://github.com/Yuxuanliu-HZAU/HybSuite/wiki/Full-pipeline-parameters#raxml-ng-options)
+    - [wASTRAL Options](https://github.com/Yuxuanliu-HZAU/HybSuite/wiki/Full-pipeline-parameters#wastral-options)
+    - [**`modified_phypartspiecharts.py`** Options](https://github.com/Yuxuanliu-HZAU/HybSuite/wiki/Full-pipeline-parameters#modified_phypartspiechartspy-options)
+
 ---
 
 This page provides the full options and parameters for each subcommand, along with additional explanations and links where necessary. The available subcommands can be viewed using the command:    
@@ -24,7 +32,7 @@ This page provides the full options and parameters for each subcommand, along wi
 bash <the path to HybSuite.sh> -h/--help
 ```
 
-## 1. Core Options
+## 1.0 Core Options
 - #### Data input/output control
 | Option | Description | Default |
 |--------|-------------|---------|
@@ -57,33 +65,30 @@ bash <the path to HybSuite.sh> -h/--help
 - #### Threads control     
 | Option | Description | Default |
 |--------|-------------|---------|
-| `-nt <NUM/AUTO>` | Thread configuration modes for running the HybSuite Pipeline.`AUTO`: HybSuite will automatically determine the optimal number of threads for running each software and stage to ensure efficient and secure execution of the entire process. `<Num>`: Once the user specify this option as a number, HybSuite will run all specified softwares and stages with the same specified number of threads. | 10 |
-| `-nt_fasterq_dump <NUM>` | Threads for fasterq-dump | 10 |
-| `-nt_pigz <NUM>` | Threads for pigz | 10 |
-| `-nt_trimmomatic <NUM>` | Threads for Trimmomatic-0.39 | 10 |
-| `-nt_hybpiper <NUM>` | Threads for HybPiper | 10 |
-| `-nt_paragone <NUM>` | Threads for ParaGone | 10 |
-| `-nt_mafft <NUM>` | Threads for MAFFT | 10 |
-| `-nt_modeltest_ng <NUM>` | Threads for ModelTest-NG | 10 |
-| `-nt_raxml <NUM>` | Threads for RAxML | 10 |
-| `-nt_iqtree <NUM>` | Threads for IQ-TREE | 10 |
-| `-nt_raxmlng <NUM>` | Threads for RAxML-NG | 10 |
-| `-nt_astral <NUM>` | Threads for ASTRAL-Ⅲ | 10 |
-| `-nt_wastral <NUM>` | Threads for wASTRAL | 10 |
-<br>
+| `-nt <NUM/AUTO>` | Thread configuration modes for running the HybSuite Pipeline.<br>**`AUTO`**: HybSuite will automatically determine the optimal number of threads for running each software and stage to ensure efficient and secure execution of the entire process.<br>**`<Num>`**: Once the user specify this option as a number, HybSuite will run all specified softwares and stages with the same specified number of threads. | 1 |
+| `-nt_fasterq_dump <NUM>` | Threads for fasterq-dump | 1 |
+| `-nt_pigz <NUM>` | Threads for pigz | 1 |
+| `-nt_trimmomatic <NUM>` | Threads for Trimmomatic-0.39 | 1 |
+| `-nt_hybpiper <NUM>` | Threads for HybPiper | 1 |
+| `-nt_paragone <NUM>` | Threads for ParaGone | 1 |
+| `-nt_mafft <NUM>` | Threads for MAFFT | 1 |
+| `-nt_modeltest_ng <NUM>` | Threads for ModelTest-NG | 1 |
+| `-nt_raxml <NUM>` | Threads for RAxML | 1 |
+| `-nt_iqtree <NUM>` | Threads for IQ-TREE | 1 |
+| `-nt_raxmlng <NUM>` | Threads for RAxML-NG | 1 |
+| `-nt_astral <NUM>` | Threads for ASTRAL-Ⅲ | 1 |
+| `-nt_wastral <NUM>` | Threads for wASTRAL | 1 |
 
 - #### Parallel running control
 | Option | Description | Default |
 |--------|-------------|---------|
-| `-process <INT/all>` | Number of alignments to run concurrently<br>`all` means running all samples concurrently (be cautious to set this option) | 1 |
-<br>
+| `-process <INT/all>` | Number of alignments to run concurrently<br>**`all`** means running all samples concurrently (be cautious to set this option) | 1 |
 
 - #### Raw data downloading control in stage 1
 | Option | Description | Default |
 |--------|-------------|---------|
 | `-rm_sra <TRUE/FALSE>` | Whether to remove SRA files after conversion | TRUE |
-| `-download_format <str>` | Downloaded data format `[fastq|fastq_gz]` | `fastq_gz` |
-<br>
+| `-download_format <str>` | Downloaded data format `[fastq/fastq_gz]` | `fastq_gz` |
 
 - #### Sequences filtering in stage 2
 | Option | Description | Default |
@@ -98,12 +103,13 @@ bash <the path to HybSuite.sh> -h/--help
 | Option | Description | Default |
 |--------|-------------|---------|
 | `-OI <1-7/a/b/all>` | Ortholog inference methods: (one or more of them can be chosen)<br>1=HRS,<br>2=RAPP,<br>3=LS,<br>4=MI,<br>5=MO,<br>6=RT,<br> 7=1to1<br>a=PhyloPyPruner, b=ParaGone | 1 |
-<br>
+
 - #### Trees inference methods control in stage 5
 | Option | Description | Default |
 |--------|-------------|---------|
-| `-tree <1-5|all>` | Tree-building methods:<br>1=IQ-TREE, 2=RAxML, 3=RAxML-NG, 4=ASTRAL-III, 5=wASTRAL | 1 |
+| `-tree <1-5/all>` | Tree-building methods:<br>1=IQ-TREE, 2=RAxML, 3=RAxML-NG, 4=ASTRAL-III, 5=wASTRAL | 1 |
 
+---
 
 ## 3. Options for running stage 1 to 5
 
@@ -136,7 +142,6 @@ bash <the path to HybSuite.sh> -h/--help
 | `-pp_min_taxa <NUM>` | The minimum number of taxa to keep the output alignments | 4 |
 | `-pp_min_support <percentage>` | Collapse nodes with less support than `<percentage>` into polytomies | 0 |
 | `-pp_trim_lb` <percentage> | Remove branches longer than `<factor>` standard deviations of all branches | 0 |
-<br>
 
 - #### ParaGone Options
 
@@ -146,21 +151,19 @@ bash <the path to HybSuite.sh> -h/--help
 | `-paragone_tree <iqtree/fasttree>` | Gene tree construction method | fasttree |
 | `-paragone_treeshrink_q_value <NUM>` | TreeShrink q value | 0.05 |
 | `-paragone_cutoff_value <NUM>` | Internal branch length threshold | 0.3 |
-<br>
 
 - #### MAFFT Options
 
 | Option | Description | Default |
 |--------|-------------|---------|
-| `-mafft_algorithm <str>` | MAFFT algorithm [auto|linsi] | auto |
+| `-mafft_algorithm <str>` | MAFFT algorithm `[auto/linsi]` | auto |
 | `-mafft_adjustdirection <TRUE/FALSE>` | Whether to adjust sequence directions | TRUE |
-<br>
 
 - #### TrimAl Options
 
 | Option | Description | Default |
 |--------|-------------|---------|
-| `-trimal_mode <str>` | trimAl mode [automated1|strict] | automated1 |
+| `-trimal_mode <str>` | trimAl mode `[automated1/strict]` | automated1 |
 | `-trimal_gapthreshold <0-1>` | Gap threshold | auto |
 | `-trimal_simthreshold <0-1>` | Similarity threshold | auto |
 | `-trimal_cons <0-100>` | Consensus threshold | auto |
