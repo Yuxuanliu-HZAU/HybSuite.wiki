@@ -24,20 +24,36 @@ This page provides the full options and parameters for each subcommand, along wi
 bash <the path to HybSuite.sh> -h/--help
 ```
 
-## 1. General Options
-
+## 1. Core Options
+- #### Data Input/Output Control
 | Option | Description | Default |
 |--------|-------------|---------|
-| `-h, --help` | Display help information | - |
-| `-v, --version` | Display version number | - |
 | `-i <DIR>` | Set input directory (must include one of two lists)(Absolute Path) | - |
 | `-o <DIR>` | Set output directory | `<input directory>/HybSuite_results` |
 | `-d <DIR>` | Set database directory | `<output directory>/NGS_dataset` |
 | `-t <DIR>` | Set absolute path of HybPiper target file | - |
 | `-prefix <STRING>` | Prefix for output files | HybSuite |
-| `-conda1 <STRING>` | Conda environment for r, python, etc. | - |
-| `-conda2 <STRING>` | Conda environment for ParaGone | - |
-| `-skip <0/1/2/3>` | Skip specified steps of the HybSuite pipeline:<br> `0`: Skip running the stage of `HybSuite_checking`<br> `1`: Skip running `hybpiper stats`, `hybpiper recovery_heatmap`, `hybpiper retrieve_sequences`, `hybpiper filter_by_length`, and `hybpiper paralog_retriever`.<br> `2`: Skip adding other single copy orthology sequences<br> `3`: Skip running ParaGone | - |
+| `-my_raw_data <DIR>` | Directory containing user-provided raw data | - |
+| `-other_seqs <DIR>` | Additional sequences directory (e.g. PAFTOL data) | - |
+| `-heatmap_color <str>` | Heatmap (paralog_heatmap, recovery_heatmap for HRS and RLWP sequences) color scheme  
+ | black |
+| `-eas_dir <DIR>` | Pre-assembled data (by HybPiper) directory | `<output_dir>/01-Assembled_data` |
+| `-log_mode <str>` | Logging verbosity [simple|cmd|full] | cmd |
+
+- #### Conda Environment Control 
+| Option | Description | Default |
+|--------|-------------|---------|
+| `-conda1 <STRING>` | Conda environment for HybPiper, MAFFT, TrimAl, IQ-TREE, r, python, etc. | base |
+| `-conda2 <STRING>` | Conda environment for ParaGone | base |
+
+- #### Stages and steps control
+| Option | Description | Default |
+|--------|-------------|---------|
+| `-skip_stage <STR>` | Skip specific stages (Format: "0123" or "012"):<br>0="HybSuite checking";<br>1="Stage 1";<br>2="Stage 2";<br>3="Stage 3";<br>4="Stage 4" | - |
+| `-skip_genetree_for_coalescent <STR>` | Whether to skip constructing single-gene trees for ASTRAL/wASTRAL when running stage 5;<br>TRUE="Skip", FALSE="NO skipping" | base |
+| `-run_phyparts` | Whether to run Phyparts and [`modified_phypartspiecharts`](https://github.com/Yuxuanliu-HZAU/HybSuite/wiki/Extension-Tools#6-modified_phypartspiechartspy) for ASTRAL/wASTRAL trees | FALSE |
+| `-h, --help` | Display help information | - |
+| `-v, --version` | Display version number | - |
 <br>
 
 ## 2. Thread Options
