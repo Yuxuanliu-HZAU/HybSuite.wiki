@@ -53,7 +53,7 @@ bash <the path to HybSuite.sh> -h/--help
 | `-run_phyparts` | Whether to run Phyparts and [`modified_phypartspiecharts`](https://github.com/Yuxuanliu-HZAU/HybSuite/wiki/Extension-Tools#6-modified_phypartspiechartspy) for ASTRAL/wASTRAL trees | FALSE |
 | `-h, --help` | Display help information | - |
 | `-v, --version` | Display version number | - |
-<br>
+
 - #### Threads control     
 | Option | Description | Default |
 |--------|-------------|---------|
