@@ -40,7 +40,7 @@ bash <the path to HybSuite.sh> -h/--help
 | `-eas_dir <DIR>` | Pre-assembled data (by HybPiper) directory | `<output_dir>/01-Assembled_data` |
 | `-log_mode <str>` | Logging verbosity [simple|cmd|full] | cmd |
 
-- #### Conda Environment Control 
+- #### Conda Environments Control 
 | Option | Description | Default |
 |--------|-------------|---------|
 | `-conda1 <STRING>` | Conda environment for HybPiper, MAFFT, TrimAl, IQ-TREE, r, python, etc. | base |
