@@ -18,7 +18,7 @@
     - [ParaGone options](https://github.com/Yuxuanliu-HZAU/HybSuite/wiki/Full-pipeline-parameters#paragone-options)
     - [MAFFT options](https://github.com/Yuxuanliu-HZAU/HybSuite/wiki/Full-pipeline-parameters#mafft-options)
     - [TrimAl options](https://github.com/Yuxuanliu-HZAU/HybSuite/wiki/Full-pipeline-parameters#trimal-options)
-  - [2.4 Stage 4 options](https://github.com/Yuxuanliu-HZAU/HybSuite/wiki/Full-pipeline-parameters#24-stage-4-options)
+  - [2.4 Stage 5 options](https://github.com/Yuxuanliu-HZAU/HybSuite/wiki/Full-pipeline-parameters#24-stage-5-options)
     - [IQ-TREE options](https://github.com/Yuxuanliu-HZAU/HybSuite/wiki/Full-pipeline-parameters#iq-tree-options)
     - [RAxML options](https://github.com/Yuxuanliu-HZAU/HybSuite/wiki/Full-pipeline-parameters#raxml-options)
     - [RAxML-NG options](https://github.com/Yuxuanliu-HZAU/HybSuite/wiki/Full-pipeline-parameters#raxml-ng-options)
