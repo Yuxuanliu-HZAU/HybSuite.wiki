@@ -174,7 +174,7 @@ bash <the path to HybSuite.sh> -h/--help
 
 <br>
 
-### 2.4 Stage 4 options
+### 2.4 Stage 5 options
 
 - #### IQ-TREE options
 
