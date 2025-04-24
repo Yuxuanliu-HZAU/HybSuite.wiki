@@ -58,7 +58,7 @@ bash <the path to HybSuite.sh> -h/--help
 |--------|-------------|---------|
 | `-skip_stage <STR>` | Skip specific stages (Format: "0123" or "012"):<br>0="HybSuite checking";<br>1="Stage 1";<br>2="Stage 2";<br>3="Stage 3";<br>4="Stage 4" | - |
 | `-skip_genetree_for_coalescent <STR>` | Whether to skip constructing single-gene trees for ASTRAL/wASTRAL when running stage 5;<br>TRUE="Skip", FALSE="NO skipping" | base |
-| `-run_phyparts` | Whether to run Phyparts and [`modified_phypartspiecharts`](https://github.com/Yuxuanliu-HZAU/HybSuite/wiki/Extension-Tools#6-modified_phypartspiechartspy) for ASTRAL/wASTRAL trees | FALSE |
+| `-run_phyparts` | Whether to run Phyparts and [`modified_phypartspiecharts`](https://github.com/Yuxuanliu-HZAU/HybSuite/wiki/Extension-Tools#6-modified_phypartspiechartspy) for ASTRAL/wASTRAL trees;<br>TRUE="Run", FALSE="Skip" | FALSE |
 | `-h, --help` | Display help information | - |
 | `-v, --version` | Display version number | - |
 
