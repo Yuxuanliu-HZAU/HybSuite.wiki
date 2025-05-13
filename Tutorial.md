@@ -23,7 +23,7 @@
 ## 1. HybSuite Pipeline Input
 ### a. Input Folder (Necessary)
 This folder should contain the necessary input `.txt` files.     
-The following text files should be provided optionally or necessarily provided in the input folder. The absolute path to the input folder (`<input_directory>`) must be specified using the `-i` option, and the structure of the input folder should be as follows:    
+The following text files should be provided optionally or necessarily provided in the input folder. The absolute path to the input folder (`<input_directory>`) must be specified using the `-input_list` option, and the structure of the input folder should be as follows:    
 ```
 <input_directory>/
 ├── SRR_Spname.txt (optional)
@@ -33,7 +33,7 @@ The following text files should be provided optionally or necessarily provided i
 
 #### **(1) Species name lists for two sources of raw reads**       
 
-You can optionally provide at least one of the **two following types of species name lists** for the two sources of raw reads in the `<input directory>` specified by the `-i` option:     
+You can optionally provide at least one of the **two following types of species name lists** for the two sources of raw reads in the `<input directory>` specified by the `-input_list` option:     
     
   - **Type1: `SRR_Spname.txt`** (optional)     
   A list of SRA accession numbers (typically starting with SRR or ERR) and their corresponding species names.    
@@ -104,29 +104,29 @@ The HybSuite pipeline consists of five sequential stages. To execute the pipelin
 ### a. Full Pipeline Execution
 To run the entire pipeline:
 ```  
-bash HybSuite.sh --full_pipeline [options]...
+bash HybSuite.sh full_pipeline [options]...
 ```
 
 ### b. Partial Pipeline Execution
 To run the pipeline up to a specific stage, use the following subcommands:   
 #### (1) Run until finishing stage 1
 ```  
-bash HybSuite.sh --run_to_stage1 [options]...
+bash HybSuite.sh run_to_stage1 [options]...
 ```
 
 #### (2) Run until finishing stage 1-2
 ```
-bash HybSuite.sh --run_to_stage2 [options]...
+bash HybSuite.sh run_to_stage2 [options]...
 ```
 
 #### (3) Run until finishing stage 1-3
 ```
-bash HybSuite.sh --run_to_stage3 [options]...
+bash HybSuite.sh run_to_stage3 [options]...
 ```
 
 #### (4) Run until finishing stage 1-4
 ```
-bash HybSuite.sh --run_to_stage4 [options]...
+bash HybSuite.sh run_to_stage4 [options]...
 ```
 ---
 ## 3. Configuring HybSuite Parameters
@@ -135,23 +135,20 @@ To achieve high-quality phylogenomic results, HybSuite provides approximately 10
 ### a. Required Parameters    
 The following parameters must be specified when running HybSuite (failure to do so will cause HybSuite to exit during execution): 
 ```
--i <DIR>                             Absolute path to <input_directory>                                                                                                                                
+-input_list <FILE>                   Path to the file listing                                                                                                                              
 -o <DIR>                             Absolute path to <output_directory> (Default: <input_dir>/HybSuite_results)                                                                                                              
 -t <FILE>                            Absolute path to the target file for data assembly
--conda1 <ENV>                        Conda environment for main tools
 ```
  - `-i`: The absolute path to the input directory must be provided. For more information on the input directory, see the [Tutorial](https://github.com/Yuxuanliu-HZAU/HybSuite/wiki/Tutorial#the-input-folder-necessary))
  - `-o`: The absolute path to the output directory must be provided. All results and output files will be saved in this directory. For more details on the output structure, refer to [Results and Output Files](https://github.com/Yuxuanliu-HZAU/HybSuite/wiki/Results-and-output-files).
- - `-t`: Required if running at least stage 2 (all subcommands except --run_to_stage1). Specify the absolute path to the target file.   
- - `-conda1`: Specify the Conda environment name for main tools. (Use `-conda2 <conda2_environment_name>` if enabling ParaGone.)
+ - `-t`: Required if running at least stage 2 (all subcommands except `run_to_stage1`). Specify the absolute path to the target file.  
 
  - Example command:
 ```
-bash HybSuite.sh --full_pipeline \
+bash HybSuite.sh full_pipeline \
 -i <input_directory> \
 -o <output_directory> \
 -t <target_file> \
--conda1 <conda1_environment_name>
 ```
 
 ### b. Key Parameteres   
@@ -246,9 +243,9 @@ ATGACTGCAATTTTAGAGAGACGCGAAAGCGAAAGCCTATGGGGTCGCTTCTGTAATTGGATAACCAGCACTGAAAACCG
 -nt_wastral <INT>                    wASTRAL threads (Default: 1)
 ```
  - **Purpose:** These options allow you to specify the thread number for individual tools within HybSuite.
- - **Example command:** (`[necessary_parameters]` include `-i`, `-o`, `-t`, `-conda1`, which have been discussed below)
+ - **Example command:** (`[necessary_parameters]` include `-i`, `-o`, `-t`, which have been discussed below)
 ```
-bash HybSuite.sh --full_pipeline \
+bash HybSuite.sh full_pipeline \
 [necessary_parameters] \
 -nt 8
 ```
@@ -263,7 +260,7 @@ bash HybSuite.sh --full_pipeline \
  - **Caution:** Setting `-process all` will process all samples in parallel, which may heavily strain server resources.
  - **Example command:**
 ```
-bash HybSuite.sh --full_pipeline \
+bash HybSuite.sh full_pipeline \
 [necessary_parameters] \
 -process 8
 ```
@@ -311,8 +308,8 @@ bash HybSuite.sh --full_pipeline \
 ```
  - **Purpose:** For concatenation-based approaches, HybSuite uses [ModelTest-NG](https://academic.oup.com/mbe/article/37/1/291/5552155) to select the best-fit model based on the corrected Akaike Information Criterion (AICc).
  - **Bypass ModelTest-NG:** Set `-run_modeltest_ng FALSE` to rely on:
-    - IQ-TREE: Automatically selects the best-fit model using the -M option.
-    - RAxML-NG: Automatically selects the best-fit model using the --model parameter.
+    - IQ-TREE: Automatically selects the best-fit model using the `-M` option.
+    - RAxML-NG: Automatically selects the best-fit model using the `--model` parameter.
     - RAxML: Requires specifying a model using the -raxml_m option (default: GTRGAMMA).
 
 ```
