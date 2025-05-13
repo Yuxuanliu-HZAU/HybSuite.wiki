@@ -23,22 +23,24 @@ bash HybSuite.sh -h
 _Why does the user need to install dependencies in two conda environments? Click [here](https://github.com/Yuxuanliu-HZAU/HybSuite?tab=readme-ov-file#dependencies) to check._
 
 ### Method 1: Run `Install_all_dependencies.sh` to install all dependencies in one go (more recommended)     
-The most convenient way to install all dependencies for HybSuite is directly running our script: `HybSuite-master/Install_all_dependencies.sh` to install all desired dependencies. You can define the names of these two conda environments while running this command by option `-conda1` and `-conda2`.   
-Before running this script, it's better to stay in the base conda environment.
+The most convenient way to install all dependencies for HybSuite is directly running our script: `HybSuite-master/Install_all_dependencies.sh` to install all desired dependencies.   
+Before running this script, activate the your target conda environment.
 ```bash********
-conda activate base
-bash HybSuite-master/Install_all_dependencies.sh -conda1 <conda1_environment_name> -conda2 <conda2_environment_name>
+conda activate <conda_environment_name>
+bash HybSuite-master/Install_all_dependencies.sh
 ```
 ### Method 2: Install dependencies manually
-If you fail to install some dependencies when running `Install_all_dependencies.sh`, then it is more advisable to install dependencies manually. Just follow the following steps:      
-#### (1) Recommended step-by-step commands to install dependencies in the `conda1` environment (specified by `<conda1_environment_name>`):     
+If you fail to install some dependencies when running `Install_all_dependencies.sh`, then it is more advisable to install dependencies manually. Just follow the following steps:       
 ```
-conda create -n <conda1_environment_name>
-conda activate <conda1_environment_name>
+conda create -n <conda_environment_name>
+conda activate <conda_environment_name>
 conda install conda-forge::mamba -y
-conda install bioconda::sra-tools
+mamba install python=3.9.15 -y
 mamba install bioconda::hybpiper -y
-mamba install bioconda::phyx -y
+mamba install bioconda::paragone -y
+mamba install bioconda::amas -y
+mamba install bioconda::sra-tools -y
+mamba install conda-forge::pigz -y
 mamba install bioconda::newick_utils -y
 mamba install bioconda::mafft -y
 mamba install bioconda::trimal -y
@@ -49,28 +51,20 @@ mamba install r
 pip install ete3
 pip install PyQt5
 pip install phylopypruner
+pip install phykit
 ```
 ```
 R
 install.packages("phytools")
 install.packages("ape")
 ```
-
-#### (2) Recommended step-by-step commands to install dependencies in the `conda2` environment (specified by `<conda2_environment_name>`):     
-```
-conda create -n <conda2_environment_name>
-conda activate <conda2_environment_name>
-conda install conda-forge::mamba -y
-mamba install bioconda::paragone -y
-``` 
 ---
 ## 3. Dependencies
 
-#### (1) Dependencies for `conda1` environment
-
 * [sra-tools](https://github.com/ncbi/sra-tools)
-* [HybPiper](https://github.com/mossmatters/HybPiper)
-* [Phyx](https://github.com/FePhyFoFum/phyx)
+* [pigz](https://github.com/madler/pigz)
+* [HybPiper](https://github.com/mossmatters/HybPiper)>=2.2.0
+* [ParaGone](https://github.com/chrisjackson-pellicle/ParaGone)=1.1.1
 * [Newick_Utilities](https://github.com/tjunier/newick_utils)
 * [MAFFT](https://github.com/GSLBiotech/mafft)  
 * [TrimAl](https://github.com/inab/trimal)
@@ -81,11 +75,8 @@ mamba install bioconda::paragone -y
 * [R](https://www.r-project.org/about.html)≥3.2.0
     * [ape](https://cran.r-project.org/web/packages/ape/index.html)
     * [phytools](https://cran.r-project.org/web/packages/phytools/index.html)
-* [Python](https://www.python.org/downloads/)
+* [Python](https://www.python.org/downloads/)=3.9.15
     * [ete3](http://etetoolkit.org/)
     * [PyQt5](https://pypi.org/project/PyQt5/)
     * [PhyloPyPruner](https://pypi.org/project/phylopypruner/)
-
-#### (2) Dependencies for `conda2` environment
- 
-* [ParaGone](https://github.com/chrisjackson-pellicle/ParaGone).
+    * [PhyKit](https://github.com/JLSteenwyk/PhyKIT)
