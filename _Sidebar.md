@@ -1,8 +1,13 @@
-.wiki-rightbar .markdown-body {
-  font-size: 18px !important;
-  font-family: Arial, sans-serif !important;
-  color: #333 !important;
-}
+<style>
+  /* 强制覆盖 GitHub 的侧边栏样式 */
+  .wiki-sidebar .wiki-pages-box .wiki-more-pages-link,
+  .wiki-sidebar .wiki-pages-box .wiki-page-link {
+    font-size: 20px !important;  /* 调整字体大小 */
+    font-family: Arial, sans-serif !important;
+    color: #333 !important;
+  }
+</style>
+
 
 ### HybSuite all wiki pages
 
