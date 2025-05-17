@@ -34,9 +34,9 @@ HybSuite provides significant improvements over existing Hyb-Seq analysis tools 
 - Supports both full pipeline execution and modular stage-specific operations
 - Minimizes manual intervention while maintaining flexibility
 
-### 2. Dataset integration
+### 2. Unique functionality of integrating pre-assembled sequences
 
-- Allows for integrating pre-assembled loci sequences into the working dataset. (see [here](https://github.com/Yuxuanliu-HZAU/HybSuite/wiki/Tips-for-running-HybSuite#1-integrating-pre-assembled-sequences) to grasp the skills)
+- Allows for integrating pre-assembled loci sequences into the working dataset. (click [here](https://github.com/Yuxuanliu-HZAU/HybSuite/wiki/Tips-for-running-HybSuite#1-integrating-pre-assembled-sequences) to grasp skills)
 
 ### 3. Customizable sequences filtering strategies
 
@@ -44,25 +44,22 @@ HybSuite provides significant improvements over existing Hyb-Seq analysis tools 
 - Configurable thresholds for read depth, missing data, and sequence quality
 - Enables dataset optimization for different study goals
 
-
 ### 4. Advanced paralog-handling methods
 
 - Implements 7 distinct methods for paralog detection and processing
 - Includes both similarity-based and topology-based approaches
 - Improves orthology assessment accuracy
 
-### 5. Multi-Method Phylogenetics
+### 5. Multi-method Phylogenetic tree inference
 
-- Concatenation methods: IQ-TREE, RAxML, RAxML-NG
-- Coalescent methods: ASTRAL-III, wASTRAL
+- Integrated softwares for concatenation-based methods: [IQ-TREE](https://github.com/iqtree/iqtree2), [RAxML](https://github.com/stamatak/standard-RAxML), and [RAxML-NG](https://github.com/amkozlov/raxml-ng)
+- Integrated softwares for coalescent-based methods: [ASTRAL-III](https://github.com/smirarab/ASTRAL) or [wASTRAL](https://github.com/chaoszhang/ASTER/blob/master/tutorial/wastral.md)
 
-### 6. Integrated Visualization
-
-- Built-in tools for tree annotation and quality assessment
-- Generates publication-ready figures
-- Simplified interpretation of complex results
+### 6. Integrated visualization tools
+- `plot_paralog_heatmap.py` (click [here]() to grasp skills);
+- `plot_recovery_heatmap.py` (click [here](https://github.com/Yuxuanliu-HZAU/HybSuite/wiki/Extension-tools#2-plot_recovery_heatmappy) to grasp skills)
+- `modified_phypartspiecharts.py` (click [here](https://github.com/Yuxuanliu-HZAU/HybSuite/wiki/Extension-tools#6-modified_phypartspiechartspy) to grasp skills)
 
 ### 7. High-Performance Computing
 
-- Parallel processing across samples and loci
-- Efficient resource utilization for large datasets
+- Parallel processing across samples and loci (option `-process`), which can significantly improve computational efficiency.
