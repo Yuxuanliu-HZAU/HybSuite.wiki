@@ -1,13 +1,14 @@
 <style>
-  /* 强制覆盖 GitHub 的侧边栏样式 */
-  .wiki-sidebar .wiki-pages-box .wiki-more-pages-link,
   .wiki-sidebar .wiki-pages-box .wiki-page-link {
-    font-size: 20px !important;  /* 调整字体大小 */
-    font-family: Arial, sans-serif !important;
-    color: #333 !important;
+    font-size: 16px !important;
+    font-weight: 500 !important;
+    color: #222 !important;
+  }
+  .wiki-sidebar .wiki-pages-box .wiki-more-pages-link {
+    font-size: 15px !important;
+    color: #555 !important;
   }
 </style>
-
 
 ### HybSuite all wiki pages
 
