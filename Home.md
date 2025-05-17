@@ -1,6 +1,10 @@
+* [Links to other HybSuite wiki pages](https://github.com/Yuxuanliu-HZAU/HybSuite/wiki#links-to-other-hybsuite-wiki-pages)
+* [HybSuite workflow](https://github.com/Yuxuanliu-HZAU/HybSuite/wiki#hybsuite-workflow)
+* [Key advantages of HybSuite](https://github.com/Yuxuanliu-HZAU/HybSuite/wiki#key-advantages-of-hybsuite)
+---
 Welcome to the HybSuite wiki! These documents offer detailed installation guides and usage tutorials for HybSuite.
 
-## Links to all HybSuite wiki pages:
+## Links to other HybSuite wiki pages
 
 [1. Installation](Installation)
 
@@ -18,13 +22,13 @@ Welcome to the HybSuite wiki! These documents offer detailed installation guides
 
 ---
 
-## HybSuite workflow:
+## HybSuite workflow
       
 ![](https://github.com/Yuxuanliu-HZAU/HybSuite/blob/master/images/HybSuite-workflow.png)
 
 ---
 
-## Key Advantages of HybSuite
+## Key advantages of HybSuite
 
 HybSuite provides significant improvements over existing Hyb-Seq analysis tools through these core features:
 
