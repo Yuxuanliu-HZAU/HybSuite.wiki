@@ -2,19 +2,19 @@ Welcome to the HybSuite wiki! These documents offer detailed installation guides
 
 ## Links to all HybSuite wiki pages:
 
-[Installation](Installation)
+[1. Installation](Installation)
 
-[Tutorial](Tutorial)
+[2. Tutorial](Tutorial)
 
-[Full pipeline parameters](Full-pipeline-parameters)
+[3. Full pipeline parameters](Full-pipeline-parameters)
 
-[Results and output files](Results-and-output-files)
+[4. Results and output files](Results-and-output-files)
 
-[Extension tools](Extension-tools)
+[5. Extension tools](Extension-tools)
 
-[Tips for running HybSuite](Tips for running HybSuite)
+[6. Tips for running HybSuite](Tips-for-running-HybSuite)
 
-[Example dataset](Example dataset)
+[7. Example dataset](Example-dataset)
 
 ---
 
