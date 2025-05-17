@@ -1,15 +1,3 @@
-<style>
-  .wiki-sidebar {
-    font-size: 16px !important;
-    font-weight: 500 !important;
-    color: #222 !important;
-  }
-  .wiki-sidebar {
-    font-size: 15px !important;
-    color: #555 !important;
-  }
-</style>
-
 ### HybSuite all wiki pages
 
 - [Home](Home)
@@ -20,7 +8,6 @@
 - [5. Extension tools](Extension-tools)
 - [6. Tips for running HybSuite](Tips-for-running-HybSuite)
 - [7. Example dataset](Example-dataset)
-- [Troubleshooting](Troubleshooting)
 
 ### Additional Resources
 - [HybSuite conda page](https://anaconda.org/yuxuanliu/hybsuite)
