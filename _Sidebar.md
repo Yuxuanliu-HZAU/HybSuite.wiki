@@ -1,3 +1,11 @@
+<style>
+  .wiki-rightbar .markdown-body {
+    font-size: 18px !important;
+  }
+</style>
+
+### HybSuite all wiki pages
+
 - [Home](Home)
 - [1. Installation](Installation)
 - [2. Tutorial](Tutorial)
