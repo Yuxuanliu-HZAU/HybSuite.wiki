@@ -1,10 +1,10 @@
 <style>
-  .wiki-sidebar .wiki-pages-box .wiki-page-link {
+  .wiki-sidebar {
     font-size: 16px !important;
     font-weight: 500 !important;
     color: #222 !important;
   }
-  .wiki-sidebar .wiki-pages-box .wiki-more-pages-link {
+  .wiki-sidebar {
     font-size: 15px !important;
     color: #555 !important;
   }
