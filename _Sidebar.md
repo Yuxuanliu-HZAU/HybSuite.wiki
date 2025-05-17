@@ -1,8 +1,8 @@
-<style>
-  .wiki-rightbar .markdown-body {
-    font-size: 18px !important;
-  }
-</style>
+.wiki-rightbar .markdown-body {
+  font-size: 18px !important;
+  font-family: Arial, sans-serif !important;
+  color: #333 !important;
+}
 
 ### HybSuite all wiki pages
 
