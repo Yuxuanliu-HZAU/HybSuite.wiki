@@ -9,5 +9,5 @@
 - [Troubleshooting](Troubleshooting)
 
 ### Additional Resources
-- [GitHub Repo](https://github.com/Yuxuanliu-HZAU/HybSuite)
+- [HybSuite conda page](https://anaconda.org/yuxuanliu/hybsuite)
 - [Changelog](Changelog)
