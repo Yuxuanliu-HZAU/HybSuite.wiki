@@ -1,4 +1,4 @@
-### HybSuite all wiki pages
+### HybSuite wiki pages
 
 - [Home](Home)
 - [1. Installation](Installation)
@@ -9,6 +9,6 @@
 - [6. Tips for running HybSuite](Tips-for-running-HybSuite)
 - [7. Example dataset](Example-dataset)
 
-### Additional Resources
+### Additional resources
 - [HybSuite conda page](https://anaconda.org/yuxuanliu/hybsuite)
 - [Changelog](Changelog)
