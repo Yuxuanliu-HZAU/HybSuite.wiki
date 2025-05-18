@@ -1,4 +1,5 @@
 # Welcome to HybSuite Tutorial!
+This page will tell you how to run HybSuite pipeline!
 * [1. HybSuite pipeline input](https://github.com/Yuxuanliu-HZAU/HybSuite/wiki/Tutorial#1-hybsuite-pipeline-input)
   * [(1) The sample list file](https://github.com/Yuxuanliu-HZAU/HybSuite/wiki/Tutorial#1-the-sample-list-file-specified-by--input_list)
   * [(2) The directory containing sequence files](https://github.com/Yuxuanliu-HZAU/HybSuite/wiki/Tutorial#2-the-directory-containing-sequence-files)
