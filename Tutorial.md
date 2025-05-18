@@ -19,53 +19,74 @@
     * [(6) Orthology inference methods control](https://github.com/Yuxuanliu-HZAU/HybSuite/wiki/Tutorial#6-orthology-inference-methods-control)
     * [(7) Phylogenetic trees inference control](https://github.com/Yuxuanliu-HZAU/HybSuite/wiki/Tutorial#7-phylogenetic-trees-inference-control)
     * [(8) Other Recommended Options](https://github.com/Yuxuanliu-HZAU/HybSuite/wiki/Tutorial#8-other-recommended-options)
-
-## 1. HybSuite Pipeline Input
-### **a. The sample list** (specified by **`-input_list`**)
-This folder should contain the necessary input `.txt` files.     
-The following text files should be provided optionally or necessarily provided in the input folder. The absolute path to the input folder (`<input_directory>`) must be specified using the `-input_list` option, and the structure of the input folder should be as follows:    
-```
-<input_directory>/
-├── SRR_Spname.txt (optional)
-├── My_Spname.txt (optional)
-└── Outgroup.txt (necessary)
-```  
-
-#### **(1) Species name lists for two sources of raw reads**       
-
-You can optionally provide at least one of the **two following types of species name lists** for the two sources of raw reads in the `<input directory>` specified by the `-input_list` option:     
-    
-  - **Type1: `SRR_Spname.txt`** (optional)     
-  A list of SRA accession numbers (typically starting with SRR or ERR) and their corresponding species names.    
-  > **Note:** If the user want to use raw data from NCBI, this txtfile should be provided, named `SRR_Spname.txt`, and placed in the `<input directory>`.
-  > Do not change the name of this txtfile in the `<input directory>` when running HybSuite!     
-  > **Format:** The first column contains the **SRA accession number**, and the second column contains **the corresponding species name** (**tab-separated**).    
-```
-SRA_taxon1_id	taxon1
-SRA_taxon2_id	taxon2
-SRA_taxon3_id	taxon3
-```
-  - **Type2: `My_Spname.txt`** (optional)     
-  A list of species names with existing raw data in your local directory.
-  > **Note:** If the user want to use existing raw data, this txtfile should be provided, named `My_Spname.txt`, and placed in the `<input directory>`.
-  > Do not change the filename of `My_Spname.txt` in the `<input directory>` when running HybSuite!    
-  > **Format:** One species name per line, matching a raw data file (in **fastq** or **fastq.gz** format) located in the directory specified by the `-my_raw_data` option. **Both paired-end and single-end data are allowed**. 
-```
-taxon1
-taxon2
-taxon3
-```  
-
-#### **(2) Outgroup names list** (necessary)   
-The outgroup species names in this analysis.  
-  - **File**: **`Outgroup.txt`** (the number of outgroups is not limited).     
-  > **Note:** Outgroup names in `Outgroup.txt` should exist in the `SRR_Spname.txt` or `My_Spname.txt`.    
-  > **Format:** One species name per line.     
-```
-taxon1
-```
 ---
-### b. Existing Raw Reads (Optional)
+## 1. HybSuite pipeline input
+> [!TIP]
+> The HybSuite pipeline requires **three main inputs**, including:    
+> - (1) a sample list file   
+> - (2) a directory containing sequence files   
+> - (3) a target sequence file   
+### **(1) The sample list file** (specified by **`-input_list`**)
+This file should document sample names along with their corresponding sequence types (seperated by `\t`), as the pipeline supports three input sequence types:
+    
+#### **Type1: public raw reads from NCBI SRA**     
+
+If you have some samples needed to download the NGS raw reads from NCBI and tend to use the downloaded data for downstream phylogenetic analysis, then record the sample names in the first row and the corresponding accession numbers with `SRR/ERR` prefixes in the sample list file:  
+```
+Taxon1	SRR...
+Taxon2	SRR...
+...
+```
+#### **Type2: user-provided raw reads**
+
+If you already have some existing samples' NGS raw reads in your server, then record the sample names in the first row and the character `A` in the second row (seperated by a tab key `\t`) of the sample list file:
+```
+Taxon3	A
+Taxon4	A
+...
+```
+Meanwhile, you also need to provide the corresponding raw data files (both paired-end and single-end formats in `FASTQ` or `FASTQ.GZ` format are allowed) in the directory containing seuqence files (specified by `-input_list`, see [here]() to check how to correctly name these files)
+
+#### **Type3: pre-assembled sequences**
+
+If you have some samples' pre-assembled sequences (what is "pre-assembled sequences"? Click [here]() to see), then record the sample names in the first row and the character `B` in the second row (seperated by a tab key `\t`) of the sample list file:
+```
+Taxon5	B
+Taxon6	B
+...
+```
+Meanwhile, you also need to provide the corresponding pre-assembled sequence files in the directory containing seuqence files (specified by `-input_list`, see [here]() to check how to correctly name these files).
+
+Finally, combine the above information together and put them into the final sample list file:
+```
+Taxon1	SRR...
+Taxon2	SRR...
+Taxon3	A
+Taxon4	A
+Taxon5	B
+Taxon6	B
+```
+
+when executing the orthology inference (stage 4) and phylogenetic tree inference (stage 5), you must designate at least one outgroup taxon in the third row of the corresponding sample (also sepereated with the tab key `\t`).     
+In this case, the outgroup is `Taxon5`, so the character `Outgroup` should be recorded in the third row of the fifth line:
+```
+Taxon1	SRR...
+Taxon2	SRR...
+Taxon3	A
+Taxon4	A
+Taxon5	B	Outgroup
+Taxon6	B
+```
+
+> [!NOTE]
+> - The order of recording the information of these three sequence types doesn't matter.    
+> - The sample list file can be named with different suffix, such as `.txt`, `.tsv` ...    
+
+> [!WARNING] 
+> - At least one sequence type should be recorded in the sample list file.      
+> - Any mistake in the second row's characters is not allowed.
+---
+### (2) The directory containing sequence files
 If `My_Spname.txt` is provided in the <input directory>, users should specify the local directory of raw data in fastq/fastq.gz format using the `-my_raw_data` option.     
 > **Note:**       
 > The filename of each raw data file (without suffix) must match the species name in `My_Spname.txt`.    
@@ -76,7 +97,7 @@ If `My_Spname.txt` is provided in the <input directory>, users should specify th
 > **Single-end data:** `Rosa_chinensis.fq.gz`    
 > **Supported suffixes:** `.fq.gz`, `.fq`, `.fastq.gz`, or `.fastq`.    
 ---
-### c. Target Sequences (Necessary)
+### (3) The target sequence file
 - The required format for the target sequences file is nearly identical to that used in [HybPiper](https://github.com/mossmatters/HybPiper).
 - The only difference is that in HybSuite, the gene name for a target sequence must be placed immediately after the final hyphen (`-`) in the header line (see example showed below).
 - For example, see the `Reference.fasta` file in [the test dataset](https://github.com/Yuxuanliu-HZAU/HybSuite/wiki/Test-dataset#1-files-in-input).
