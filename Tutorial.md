@@ -1,16 +1,14 @@
 # Welcome to HybSuite Tutorial!
 * [1. HybSuite pipeline input](https://github.com/Yuxuanliu-HZAU/HybSuite/wiki/Tutorial#1-hybsuite-pipeline-input)
-  * [a. Input Folder (Necessary)](https://github.com/Yuxuanliu-HZAU/HybSuite/wiki/Tutorial#a-The-input-folder-necessary)
-    * [(1) Species name lists for two sources of raw reads](https://github.com/Yuxuanliu-HZAU/HybSuite/wiki/Tutorial#1-species-name-lists-for-two-sources-of-raw-reads)
-    * [(2) Outgroup names list (necessary)](https://github.com/Yuxuanliu-HZAU/HybSuite/wiki/Tutorial#2-outgroup-names-list-necessary)
-  * [b. Existing Raw Reads (Optional)](https://github.com/Yuxuanliu-HZAU/HybSuite/wiki/Tutorial#b-existing-raw-reads-optional)
-  * [c. Target sequences (Necessary)](https://github.com/Yuxuanliu-HZAU/HybSuite/wiki/Tutorial#c-target-sequences-necessary)
-* [2. HybSuite Command Usages](https://github.com/Yuxuanliu-HZAU/HybSuite/wiki/Tutorial#2-hybsuite-command-usages)
-  * [a. Full Pipeline Execution](https://github.com/Yuxuanliu-HZAU/HybSuite/wiki/Tutorial#a-full-pipeline-execution)
-  * [b. Partial Pipeline Execution](https://github.com/Yuxuanliu-HZAU/HybSuite/wiki/Tutorial#b-partial-pipeline-execution)
+  * [(1) The sample list file](https://github.com/Yuxuanliu-HZAU/HybSuite/wiki/Tutorial#1-the-sample-list-file-specified-by--input_list)
+  * [(2) The directory containing sequence files](https://github.com/Yuxuanliu-HZAU/HybSuite/wiki/Tutorial#2-the-directory-containing-sequence-files)
+  * [(3) The target sequence file](https://github.com/Yuxuanliu-HZAU/HybSuite/wiki/Tutorial#3-the-target-sequence-file)
+* [2. HybSuite command usages](https://github.com/Yuxuanliu-HZAU/HybSuite/wiki/Tutorial#2-hybsuite-command-usages)
+  * [(1) Command mode](https://github.com/Yuxuanliu-HZAU/HybSuite/wiki/Tutorial#1-command-mode)
+  * [(2) Subcommand usage](https://github.com/Yuxuanliu-HZAU/HybSuite/wiki/Tutorial#2-subcommand-usage)
 * [3. Configuring HybSuite Parameters](https://github.com/Yuxuanliu-HZAU/HybSuite/wiki/Tutorial#3-configuring-hybsuite-parameters)
-  * [a. Required Parameters](https://github.com/Yuxuanliu-HZAU/HybSuite/wiki/Tutorial#a-required-parameters)
-  * [b. Key Parameteres](https://github.com/Yuxuanliu-HZAU/HybSuite/wiki/Tutorial#b-key-parameteres)
+  * [(1) Necessary parameters](https://github.com/Yuxuanliu-HZAU/HybSuite/wiki/Tutorial#1-necessary-parameters)
+  * [(2) Key parameteres](https://github.com/Yuxuanliu-HZAU/HybSuite/wiki/Tutorial#2-key-parameteres)
     * [(1) Input Data Parameters](https://github.com/Yuxuanliu-HZAU/HybSuite/wiki/Tutorial#1-input-data-parameters)
     * [(2) Stages and processes control](https://github.com/Yuxuanliu-HZAU/HybSuite/wiki/Tutorial#2-stages-and-processes-control)
     * [(3) Threads control](https://github.com/Yuxuanliu-HZAU/HybSuite/wiki/Tutorial#3-threads-control)
@@ -31,7 +29,7 @@ This file should document sample names along with their corresponding sequence t
     
 #### **Type1: public raw reads from NCBI SRA**     
 
-If you have some samples needed to download the NGS raw reads from NCBI and tend to use the downloaded data for downstream phylogenetic analysis, then record the sample names in the first row and the corresponding accession numbers with `SRR/ERR` prefixes in the sample list file:  
+If you have some samples needed to download the NGS raw reads from NCBI and tend to use the downloaded data for downstream phylogenetic analysis, then record the sample names in the first row and the corresponding accession numbers with `SRR/ERR` prefixes in the second row of the sample list file:  
 ```
 Taxon1	SRR...
 Taxon2	SRR...
