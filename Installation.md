@@ -1,3 +1,5 @@
+# Welcome to HybSuite Extension Tools!
+This page will tell you how to install HybSuite step by step!
 * [1. Installation via conda](https://github.com/Yuxuanliu-HZAU/HybSuite/wiki/Installation#1.0-how-to-install-hybsuite)
 * [2. Manual installation]()
 * [3. Dependencies](https://github.com/Yuxuanliu-HZAU/HybSuite/wiki/Installation#3.0-dependencies)
