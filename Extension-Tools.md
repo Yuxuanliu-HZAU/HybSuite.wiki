@@ -1,5 +1,5 @@
 # Welcome to HybSuite Extension Tools!
-Apart from the main program `HybSuite.sh`, we also offer some extention tools for results visualization and statistic analysis. This page will tell you how to use them.
+Apart from the main program, we also offer some extention tools for results visualization and statistic analysis. This page will tell you how to use them!
 * [1. plot_paralog_heatmap.py](https://github.com/Yuxuanliu-HZAU/HybSuite/wiki/Extension-Tools#1-plot_paralog_heatmappy)
 * [2. plot_recovery_heatmap.py](https://github.com/Yuxuanliu-HZAU/HybSuite/wiki/Extension-Tools#2-plot_recovery_heatmappy)
 * [3. RLWP.py](https://github.com/Yuxuanliu-HZAU/HybSuite/wiki/Extension-Tools#3-rlwppy)
