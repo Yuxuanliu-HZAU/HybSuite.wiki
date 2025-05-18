@@ -1,18 +1,18 @@
 Welcome to the HybSuite wiki!
 _Documentation current for HybSuite version 1.1.0_
-# Welcome to Test dataset!
+# Welcome to Example dataset!
 
-## 1. Downloading the test dataset    
-Since the test dataset contains the NGS raw data for one species, the size of the dataset might be large if you directly download the dataset by [clicking the link](). We sincerely advise you to download the dataset by using "wget".    
+## 1. Downloading the example dataset    
+Since the example dataset contains the NGS raw data for one species, the size of the dataset might be large if you directly download the dataset by [clicking the link](). We sincerely advise you to download the dataset by using "wget".    
 ```
 wget 
 ```
-After downloading the test dataset in your working directory, you can extract the file by running the command via a terminal:   
+After downloading the example dataset in your working directory, you can extract the file by running the command via a terminal:   
 ```
 tar -zxvf HybSuite_test_dataset.tar.gz
 ```
 
-## 2. Folders and files in the test dataset
+## 2. Folders and files in the example dataset
 The extracted directory test_dataset contains the following folder and files:     
 ```
 Input/
@@ -76,19 +76,19 @@ Every raw data's filename (without suffix) should correspond with the `<species_
   - **paired-end data:** `<species_name>_1.<suffix>` and `<species_name>_2.<suffix>`
   - **single-end data:** `<species_name>.<suffix>`
   - The suffix can be **`fq.gz`** or **`.fq`** or **`.fastq.gz`** or **`.fastq`**              
-For example, as for this test dataset, the raw data of the species _"Shepherdia canadensis"_ is paired-end. So the filenames of the data are:      
+For example, as for this example dataset, the raw data of the species _"Shepherdia canadensis"_ is paired-end. So the filenames of the data are:      
   `Shepherdia_canadensis_1.fq.gz` and `Shepherdia_canadensis_2.fq.gz`: 
 
 - **`Other_seqs`**: A folder which contains single copy orthology FASTA sequences of other additional species, such as the sequences downloaded from [PAFTOL project](https://treeoflife.kew.org/tree-of-life/).     
 There is no need for the user to offer the species name list of these additional sequences. Hybsuite will identify them. But the user needs to make sure the names of these files should have right format, which is required to be: `<species_name>_1.fasta`    
-For example, as for this test dataset, the sequence of the species _"Barbeya_oleoides"_ and _"Shepherdia_argentea"_ was named as:    
+For example, as for this example dataset, the sequence of the species _"Barbeya_oleoides"_ and _"Shepherdia_argentea"_ was named as:    
   `Barbeya_oleoides.fasta` and `Shepherdia_argentea.fasta`
 
 ### **2. `./Output`**    
 All results produced via HybSuite will be outputted here.
 
-## 3. Running the test dataset    
-First of all, change your working directory to the downloaded test dataset file:
+## 3. Running the example dataset    
+First of all, change your working directory to the downloaded example dataset file:
 ```
 cd <the path to the directory of "HybSuite_test_dataset">
 ``` 
