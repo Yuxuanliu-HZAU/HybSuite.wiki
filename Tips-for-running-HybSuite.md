@@ -1,3 +1,5 @@
+* [1. Integrating pre-assembled sequences](https://github.com/Yuxuanliu-HZAU/HybSuite/wiki/Tips-for-running-HybSuite#1-integrating-pre-assembled-sequences)
+---
 ## 1. Integrating pre-assembled sequences
 ### (1) Introduction
 HybSuite offers a unique functionality of integrating pre-assembled sequences into your working dataset. These sequences are integrated into the working dataset for orthology inference and phylogenetic analyses. Hence, it helps to significantly enhance sample inclusion capacity.
