@@ -1,5 +1,5 @@
 # Welcome to HybSuite Tutorial!
-* [1. HybSuite Pipeline Input](https://github.com/Yuxuanliu-HZAU/HybSuite/wiki/Tutorial#1-hybsuite-pipeline-input)
+* [1. HybSuite pipeline input](https://github.com/Yuxuanliu-HZAU/HybSuite/wiki/Tutorial#1-hybsuite-pipeline-input)
   * [a. Input Folder (Necessary)](https://github.com/Yuxuanliu-HZAU/HybSuite/wiki/Tutorial#a-The-input-folder-necessary)
     * [(1) Species name lists for two sources of raw reads](https://github.com/Yuxuanliu-HZAU/HybSuite/wiki/Tutorial#1-species-name-lists-for-two-sources-of-raw-reads)
     * [(2) Outgroup names list (necessary)](https://github.com/Yuxuanliu-HZAU/HybSuite/wiki/Tutorial#2-outgroup-names-list-necessary)
@@ -67,8 +67,8 @@ Taxon5	B
 Taxon6	B
 ```
 
-when executing the orthology inference (stage 4) and phylogenetic tree inference (stage 5), you must designate at least one outgroup taxon in the third row of the corresponding sample (also sepereated with the tab key `\t`).     
-In this case, the outgroup is `Taxon5`, so the character `Outgroup` should be recorded in the third row of the fifth line:
+When executing the orthology inference (stage 4) and phylogenetic tree inference (stage 5), you must designate at least one outgroup taxon in the third row of the corresponding sample (also sepereated with the tab key `\t`).     
+In this case, the outgroup is `Taxon5`, so the character `Outgroup` should be recorded in the third row of the third line:
 ```
 Taxon1	SRR...
 Taxon2	SRR...
@@ -84,23 +84,26 @@ Taxon6	B
 
 > [!WARNING] 
 > - At least one sequence type should be recorded in the sample list file.      
+> - You must make sure all the sample names in the first row are not dupilicated.     
 > - Any mistake in the second row's characters is not allowed.
 ---
-### (2) The directory containing sequence files
-If `My_Spname.txt` is provided in the <input directory>, users should specify the local directory of raw data in fastq/fastq.gz format using the `-my_raw_data` option.     
-> **Note:**       
-> The filename of each raw data file (without suffix) must match the species name in `My_Spname.txt`.    
-> **Both paired-end and single-end data are supported.**   
-         
-> **For example,** if `Rosa_chinensis` is listed in My_Spname.txt, its raw data files should be named as follows:    
-> **Paired-end data:** `Rosa_chinensis_1.fq.gz` and `Rosa_chinensis_2.fq.gz`    
-> **Single-end data:** `Rosa_chinensis.fq.gz`    
-> **Supported suffixes:** `.fq.gz`, `.fq`, `.fastq.gz`, or `.fastq`.    
+### (2) The directory containing sequence files (specified by **`-input_data`**)
+If samples with user-provided raw reads and/or pre-assembled sequences are included in the sample list file, then this directory containing sequence files should be provided and specified using the option `-input_data`.      
+if `<Taxon>` is listed in the sample list file, its raw data file should be named as follows:    
+- **Paired-end data:** `<Taxon>_1.<suffix>` and `<Taxon>_2.<suffix>`    
+- **Single-end data:** `<Taxon>.<suffix>`
+> [!TIP] 
+> - **Both paired-end and single-end data are supported.**     
+> - **Supported `<suffix>`:** `.fq.gz`, `.fq`, `.fastq.gz`, or `.fastq`.    
+
+> [!NOTE]      
+> - The filename of each raw data file must match the sample name following the above rules in the sample list file. Or else, some errors will happen.                
+    
 ---
 ### (3) The target sequence file
 - The required format for the target sequences file is nearly identical to that used in [HybPiper](https://github.com/mossmatters/HybPiper).
 - The only difference is that in HybSuite, the gene name for a target sequence must be placed immediately after the final hyphen (`-`) in the header line (see example showed below).
-- For example, see the `Reference.fasta` file in [the test dataset](https://github.com/Yuxuanliu-HZAU/HybSuite/wiki/Test-dataset#1-files-in-input).
+- For example, see the `Reference.fasta` file in [the example dataset](https://github.com/Yuxuanliu-HZAU/HybSuite/wiki/Test-dataset#1-files-in-input).
 - For more details, refer to [HybPiper's documentation](https://github.com/mossmatters/HybPiper#target-sequences) to edit your target file.
       
 ```
@@ -119,58 +122,81 @@ ACGATAGGTCAAGCAAATGGTGTGTACGACAAGCCAATCGATCTCCGATTCTGTGATTAC
 ```
 ---
 
-## 2. HybSuite Command Usages
+## 2. HybSuite command usages
+### (1) Command mode
+
+**For conda version:**
+```
+hybsuite <subcommand> [options] ...
+```
+
+**For local version:**
+```
+bash <path to the HybSuite.sh> <subcommand> [options] ...
+```
+
+### (2) Subcommand usage
 The HybSuite pipeline consists of five sequential stages. To execute the pipeline up to a specific stage, use the corresponding subcommand as follows:   
 
-### a. Full Pipeline Execution
-To run the entire pipeline:
+#### a. Run the entire pipeline:
 ```  
-bash HybSuite.sh full_pipeline [options]...
+hybsuite full_pipeline [options]...
 ```
 
-### b. Partial Pipeline Execution
-To run the pipeline up to a specific stage, use the following subcommands:   
-#### (1) Run until finishing stage 1
+#### b. Run the pipeline up to a specific stage, use the following subcommands:   
+- Run until finishing stage 1:
 ```  
-bash HybSuite.sh run_to_stage1 [options]...
+hybsuite run_to_stage1 [options]...
 ```
 
-#### (2) Run until finishing stage 1-2
+- Run until finishing stage 1-2
 ```
-bash HybSuite.sh run_to_stage2 [options]...
-```
-
-#### (3) Run until finishing stage 1-3
-```
-bash HybSuite.sh run_to_stage3 [options]...
+hybsuite run_to_stage2 [options]...
 ```
 
-#### (4) Run until finishing stage 1-4
+- Run until finishing stage 1-3
 ```
-bash HybSuite.sh run_to_stage4 [options]...
+hybsuite run_to_stage3 [options]...
+```
+
+- Run until finishing stage 1-4
+```
+hybsuite run_to_stage4 [options]...
 ```
 ---
-## 3. Configuring HybSuite Parameters
+## 3. Configuring HybSuite parameters
 To achieve high-quality phylogenomic results, HybSuite provides approximately 100 customizable parameters to tailor your bioinformatic workflow. Before running HybSuite, ensure that you have selected the appropriate options and specified the correct arguments for your analysis.     
 
-### a. Required Parameters    
+### (1) Necessary parameters    
 The following parameters must be specified when running HybSuite (failure to do so will cause HybSuite to exit during execution): 
 ```
 -input_list <FILE>                   Path to the file listing                                                                                                                              
--o <DIR>                             Absolute path to <output_directory> (Default: <input_dir>/HybSuite_results)                                                                                                              
--t <FILE>                            Absolute path to the target file for data assembly
+-input_data <DIR>                    Path to the input sequence directory
+-output_dir <DIR>                    Path to the <output_directory>                                                                                                             
+-t <FILE>                            Path to the target file for data assembly
 ```
- - `-i`: The absolute path to the input directory must be provided. For more information on the input directory, see the [Tutorial](https://github.com/Yuxuanliu-HZAU/HybSuite/wiki/Tutorial#the-input-folder-necessary))
- - `-o`: The absolute path to the output directory must be provided. All results and output files will be saved in this directory. For more details on the output structure, refer to [Results and Output Files](https://github.com/Yuxuanliu-HZAU/HybSuite/wiki/Results-and-output-files).
- - `-t`: Required if running at least stage 2 (all subcommands except `run_to_stage1`). Specify the absolute path to the target file.  
+ - `-input_list`: Necessary in all cases. 
+ - `-input_data`: Necessary if users specify existing raw reads and/or pre-assembled sequences as input sequences, and unnessary if not.
+ - `-output_dir`: Necessary in all cases. For more details on the output structure, refer to [Results and Output Files](https://github.com/Yuxuanliu-HZAU/HybSuite/wiki/Results-and-output-files)
+ - `-t`: Necessary if running at least stage 2 (all subcommands except `run_to_stage1`).
 
- - Example command:
-```
-bash HybSuite.sh full_pipeline \
--i <input_directory> \
--o <output_directory> \
--t <target_file> \
-```
+> [!TIP]
+> **Example command:**
+> **All three types of sequences are specified as input:**
+> ```
+> hybsuite full_pipeline \
+> -input_list <sample_list_file> \
+> -input_data <sequence_directory> \
+> -output_dir <output_directory> \
+> -t <target_file>
+> ```
+> **Only public raw reads are specified as input:**
+> ```
+> hybsuite full_pipeline \
+> -input_list <sample_list_file> \
+> -output_dir <output_directory> \
+> -t <target_file>
+> ```
 
 ### b. Key Parameteres   
 The following parameters are optional but highly recommended for the pipeline. Specifying these parameters ensures robust phylogenetic results tailored to your specific dataset.    
@@ -185,44 +211,6 @@ The following parameters are optional but highly recommended for the pipeline. S
   - **Paired-end data:** `<taxon>_1.fastq(.gz)` + `<taxon>_2.fastq(.gz)`
   - **Single-end data:** `<taxon>.fastq(.gz)`
 - **Note:** Taxon names must match entries in `My_Spname.txt` within the input directory.
-
-```
--other_seqs <DIR>                    Additional sequences directory (e.g. PAFTOL data)
-```
-- **To include additional sequences in your dataset,** use the `-other_seqs` option to specify the absolute path to the directory containing prepared sequence files in FASTA format.
-- **Sources of additional sequences:**
-  - Public platforms like [PAFTOL](https://www.kew.org/science/our-science/projects/plant-and-fungal-trees-of-life) or [NCBI](https://www.ncbi.nlm.nih.gov/).
-  - Assembled sequences from tools like [aTRAM](https://github.com/juliema/aTRAM) or [HybPhyloMaker](https://github.com/tomas-fer/HybPhyloMaker).  
-- **File naming:** Sequence files should be named as `<taxon>.fasta`. 
-- **Supported FASTA formats (one of the two in the following):**
-- **Format 1 (PAFTOL-style):** The annotation line for each sequence should follow the format `><locus_name> ...`where: 
-  - `<locus_name>` is the locus name of the sequence.
-  - `...` represents arbitrary characters. 
-  - `<locus_name>` must appear at the beginning of the line, immediately after `>`, followed by a space, and separated from the remaining content.
-> **Example:** The sequence file below, downloaded from [PAFTOL](https://www.kew.org/science/our-science/projects/plant-and-fungal-trees-of-life), includes 353 loci from one species in our dataset. In this file, the locus names(e.g., `4848`, `6119`, `5333`) appear immediately after `>`.
-```
->4848 Gene_Name:ARC6_2 Species:Elaeagnus_pungens Repository:oneKP Sequence_ID:RBYC
-GTTCCCCCTGAGCGCCACGTGTCCATGCCCCTGGATTTTTACCAAATTCTCGGCGCTGAGACACACTATCTTGG...
->6119 Gene_Name:wdhd1_0 Species:Elaeagnus_pungens Repository:oneKP Sequence_ID:RBYC
-TCCAGTTGCCTTGCTTCTGGATCTGTTGACCACTCCGTCAAGCTCTACAAGTTTCCCAGTGGGGAGTTTGAGAC...
->5333 Gene_Name:ELP1 Species:Elaeagnus_pungens Repository:oneKP Sequence_ID:RBYC
-...
-```
-- **Format 2 (NCBI-style):** The annotation line for each sequence should follow the format `>... [gene=<locus_name>] ...`, where:
-  - `<locus_name>` is the locus name. 
-  - `...` represents arbitrary characters.
-  - `<locus_name>` must be enclosed within `[gene=` and `]`.
-> **Example:** The sequence file below, downloaded from [NCBI](https://www.ncbi.nlm.nih.gov/), includes all loci in the chloroplast CDS region of one species from our test dataset. In this file, the locus names (e.g., `rps12`, `psbA`, `matK`) are enclosed within `[gene=` and `]`.
-```
->lcl|NC_035548.1_cds_YP_009412500.1_1 [gene=rps12] [locus_tag=CKM06_pgp043] [db_xref=GeneID:33873710] [protein=ribosomal protein S12] [exception=trans-splicing] [protein_id=YP_009412500.1] [location=complement(join(98050..98075,98612..98843,69461..69574))] [gbkey=CDS]
-ATGCCAACGATTAAACAACTTATTAGAAACACAAGACAGCCTATCAAAAATGTCACAAAATCCCCCGCTCTTGGGGGATGTCCTCAGAGGAGAGGAAC...
->lcl|NC_035548.1_cds_YP_009412501.1_2 [gene=psbA] [locus_tag=CKM06_pgp001] [db_xref=GeneID:33873712] [protein=photosystem II protein D1] [protein_id=YP_009412501.1] [location=complement(88..1149)] [gbkey=CDS]
-ATGACTGCAATTTTAGAGAGACGCGAAAGCGAAAGCCTATGGGGTCGCTTCTGTAATTGGATAACCAGCACTGAAAACCGTCTTTACATTGGATGGTT...
->lcl|NC_035548.1_cds_YP_009412502.1_3 [gene=matK] [locus_tag=CKM06_pgp086] [db_xref=GeneID:33873721] [protein=maturase K] [protein_id=YP_009412502.1] [location=complement(1723..3240)] [gbkey=CDS]
-...
-```
-> **Notes:** HybSuite v1.1.0 only supports users to integrate single copy sequences (one sequences per locus per sample) into phylogenomic dataset.    
-> **Chloroplast CDS preprocessing:** Users need to pre-process the original sequences downloaded from NCBI to remove any duplicated sequences for specific genes within each sample file.
 
 #### (2) Stages and processes control
 ```
