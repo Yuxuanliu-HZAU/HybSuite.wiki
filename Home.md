@@ -1,8 +1,11 @@
+# Welcome to HybSuite wiki! 
+
+These wiki pages offer detailed introduction of HybSuite. Thus, feel free to explore all pages here!    
 * [Links to other HybSuite wiki pages](https://github.com/Yuxuanliu-HZAU/HybSuite/wiki#links-to-other-hybsuite-wiki-pages)
 * [HybSuite workflow](https://github.com/Yuxuanliu-HZAU/HybSuite/wiki#hybsuite-workflow)
 * [Key advantages of HybSuite](https://github.com/Yuxuanliu-HZAU/HybSuite/wiki#key-advantages-of-hybsuite)
 ---
-Welcome to the HybSuite wiki! These documents offer detailed installation guides and usage tutorials for HybSuite.
+
 
 ## Links to other HybSuite wiki pages:
 
