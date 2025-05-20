@@ -9,15 +9,15 @@ This page will tell you how to prepare input files, set parameters and run the H
   * [(2) Subcommand usage](https://github.com/Yuxuanliu-HZAU/HybSuite/wiki/Tutorial#2-subcommand-usage)
 * [3. Configuring HybSuite parameters](https://github.com/Yuxuanliu-HZAU/HybSuite/wiki/Tutorial#3-configuring-hybsuite-parameters)
   * [(1) Necessary parameters](https://github.com/Yuxuanliu-HZAU/HybSuite/wiki/Tutorial#1-necessary-parameters)
-  * [(2) Key parameteres](https://github.com/Yuxuanliu-HZAU/HybSuite/wiki/Tutorial#2-key-parameteres)
-    * [(1) Input Data Parameters](https://github.com/Yuxuanliu-HZAU/HybSuite/wiki/Tutorial#1-input-data-parameters)
-    * [(2) Stages and processes control](https://github.com/Yuxuanliu-HZAU/HybSuite/wiki/Tutorial#2-stages-and-processes-control)
-    * [(3) Threads control](https://github.com/Yuxuanliu-HZAU/HybSuite/wiki/Tutorial#3-threads-control)
-    * [(4) Parallel Sample Processing](https://github.com/Yuxuanliu-HZAU/HybSuite/wiki/Tutorial#4-parallel-sample-processing)
-    * [(5) Filtering strategies control](https://github.com/Yuxuanliu-HZAU/HybSuite/wiki/Tutorial#5-filtering-strategies-control)
-    * [(6) Orthology inference methods control](https://github.com/Yuxuanliu-HZAU/HybSuite/wiki/Tutorial#6-orthology-inference-methods-control)
-    * [(7) Phylogenetic trees inference control](https://github.com/Yuxuanliu-HZAU/HybSuite/wiki/Tutorial#7-phylogenetic-trees-inference-control)
-    * [(8) Other Recommended Options](https://github.com/Yuxuanliu-HZAU/HybSuite/wiki/Tutorial#8-other-recommended-options)
+  * [(2) Optional parameteres](https://github.com/Yuxuanliu-HZAU/HybSuite/wiki/Tutorial#2-optional-parameters)
+    * [a. Input bridge data parameters](https://github.com/Yuxuanliu-HZAU/HybSuite/wiki/Tutorial#a-input-bridge-data-parameters)
+    * [b. Stages and processes control](https://github.com/Yuxuanliu-HZAU/HybSuite/wiki/Tutorial#b-stages-and-processes-control)
+    * [c. Threads control](https://github.com/Yuxuanliu-HZAU/HybSuite/wiki/Tutorial#c-threads-control)
+    * [d. Parallel Sample Processing](https://github.com/Yuxuanliu-HZAU/HybSuite/wiki/Tutorial#d-parallel-sample-processing)
+    * [e. Filtering strategies control](https://github.com/Yuxuanliu-HZAU/HybSuite/wiki/Tutorial#e-filtering-strategies-control)
+    * [f. Orthology inference methods control](https://github.com/Yuxuanliu-HZAU/HybSuite/wiki/Tutorial#f-orthology-inference-methods-control)
+    * [g. Phylogenetic trees inference control](https://github.com/Yuxuanliu-HZAU/HybSuite/wiki/Tutorial#g-phylogenetic-trees-inference-control)
+    * [h. Other Recommended Options](https://github.com/Yuxuanliu-HZAU/HybSuite/wiki/Tutorial#h-other-recommended-options)
 ---
 ## 1. HybSuite pipeline input
 > [!TIP]
@@ -354,6 +354,13 @@ The following parameters must be specified when running HybSuite (failure to do 
     - `a`: Use [PhyloPyPruner](https://pypi.org/project/phylopypruner/) for orthology inference.
     - `b`: Use [ParaGone](https://github.com/chrisjackson-pellicle/ParaGone) for orthology inference.
  - **Example:** `-OI 134a` applies HRS, LS, MI, and PhyloPyPruner.   
+> [!TIP]
+> **Example command:**
+> ```
+> # run all orthology inference methods (among them, 3-7 are executed via PhyloPyPruner)
+> hybsuite full_pipeline [necessary_parameters] -OI 1234567 ...
+> # run all orthology inference methods (among them, 3-7 are executed via ParaGone)
+> hybsuite full_pipeline [necessary_parameters] -OI 1234567b ...
 
 ### g. Phylogenetic trees inference control
 #### `-tree <1-5|all>`
@@ -390,10 +397,6 @@ The following parameters must be specified when running HybSuite (failure to do 
 > [!TIP]
 > **Example command:**
 > ```
-> # run all orthology inference methods (among them, 3-7 are executed via PhyloPyPruner)
-> hybsuite full_pipeline [necessary_parameters] -OI 1234567 ...
-> # run all orthology inference methods (among them, 3-7 are executed via ParaGone)
-> hybsuite full_pipeline [necessary_parameters] -OI 1234567b ...
 > # run tree inference via IQ-TREE and ASTRAL
 > hybsuite full_pipeline [necessary_parameters] -tree 14 ...                     
 > ```
