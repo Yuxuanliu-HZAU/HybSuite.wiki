@@ -316,7 +316,6 @@ The following parameters must be specified when running HybSuite (failure to do 
 > ```
 > hybsuite full_pipeline [necessary_parameters] -process 5 ...                    
 > ```
-```
 
 ### e. Filtering strategies control
 ```
