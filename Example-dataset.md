@@ -74,9 +74,11 @@ Elaeagnus_oldhamii_2.fastq
 - **type2:** `pre-assembled sequences`      
 In this example dataset, two taxa with pre-assembled sequences are provided: `Elaeagnus_pungens`, and `Hippophae_rhamnoides` (corresponding to the taxon name along with theidentifier `B` provided in the sample list file `Sample_list.tsv`. Their FASTA files are named as `Elaeagnus_pungens.fasta` and `Hippophae_rhamnoides.fasta` respectively. (`<taxon>.fasta`)
 
-> [!TIP] These two files can be downloaded from [PAFTOL project](https://treeoflife.kew.org/tree-of-life/):
-> [**Downloading pre-assembled sequences of `Elaeagnus_pungens`**](https://sftp.kew.org/pub/paftol/current_release/fasta/by_recovery/oneKP.RBYC.Elaeagnus_pungens.a353.fasta)
-> [**Downloading pre-assembled sequences of `Hippophae_rhamnoides`**](https://sftp.kew.org/pub/paftol/current_release/fasta/by_recovery/INSDC.ERR1294015.Hippophae_rhamnoides.a353.fasta)    
+> [!TIP] These two files can be downloaded from [PAFTOL project](https://treeoflife.kew.org/tree-of-life/):      
+> [**Downloading pre-assembled sequences of `Elaeagnus_pungens`**](https://sftp.kew.org/pub/paftol/current_release/fasta/by_recovery/oneKP.RBYC.Elaeagnus_pungens.a353.fasta)     
+> [**Downloading pre-assembled sequences of `Hippophae_rhamnoides`**](https://sftp.kew.org/pub/paftol/current_release/fasta/by_recovery/INSDC.ERR1294015.Hippophae_rhamnoides.a353.fasta)         
+
+---
 
 ## 3. Running the example dataset    
 First of all, change your working directory to the downloaded example dataset file:
