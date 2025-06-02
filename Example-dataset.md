@@ -1,6 +1,11 @@
 Welcome to the HybSuite wiki!
 _Documentation current for HybSuite version 1.1.0_
 # Welcome to Example dataset!
+- [1. Downloading the example dataset](https://github.com/Yuxuanliu-HZAU/HybSuite/wiki/Example-dataset#1-downloading-the-example-dataset)
+- [2. Inputs in the example dataset](https://github.com/Yuxuanliu-HZAU/HybSuite/wiki/Example-dataset#2-inputs-in-the-example-dataset)
+- [3. Running the example dataset](https://github.com/Yuxuanliu-HZAU/HybSuite/wiki/Example-dataset#3-running-the-example-dataset)
+
+---
 
 ## 1. Downloading the example dataset    
 If you have downloaded the source HybSuit package, there is a directory named `example_dataset` in it. So you don't have to download it again.   
@@ -44,7 +49,8 @@ Hippophae_rhamnoides	B
 - Identifier `B`: **User-provided pre-assembled sequences** of the corresponding samples (the first row) ready to be inputted to HybSuite pipeline.
 - Identifier `Outgroup` : Specifing the outgroup taxon.
 
-#### **`Target_file_Angiosperms353.fasta`**: The target sequence file for Angiosperms353.     
+#### **`Target_file_Angiosperms353.fasta`**
+This file is the target sequence file for Angiosperms353.     
 The gene name for a sequence should be placed immediately after the final hyphen (`-`) in the line:
 ```
 >Elaeagnus-pungens-4471
@@ -74,9 +80,41 @@ Elaeagnus_oldhamii_2.fastq
 - **type2:** `pre-assembled sequences`      
 In this example dataset, two taxa with pre-assembled sequences are provided: `Elaeagnus_pungens`, and `Hippophae_rhamnoides` (corresponding to the taxon name along with theidentifier `B` provided in the sample list file `Sample_list.tsv`. Their FASTA files are named as `Elaeagnus_pungens.fasta` and `Hippophae_rhamnoides.fasta` respectively. (`<taxon>.fasta`)
 
-> [!TIP] These two files can be downloaded from [PAFTOL project](https://treeoflife.kew.org/tree-of-life/):      
-> [**Downloading pre-assembled sequences of `Elaeagnus_pungens`**](https://sftp.kew.org/pub/paftol/current_release/fasta/by_recovery/oneKP.RBYC.Elaeagnus_pungens.a353.fasta)     
-> [**Downloading pre-assembled sequences of `Hippophae_rhamnoides`**](https://sftp.kew.org/pub/paftol/current_release/fasta/by_recovery/INSDC.ERR1294015.Hippophae_rhamnoides.a353.fasta)         
+> [!TIP]
+> These two files can be downloaded from [PAFTOL project](https://treeoflife.kew.org/tree-of-life/):      
+> - [**Downloading pre-assembled sequences of `Elaeagnus_pungens`**](https://sftp.kew.org/pub/paftol/current_release/fasta/by_recovery/oneKP.RBYC.Elaeagnus_pungens.a353.fasta)     
+> - [**Downloading pre-assembled sequences of `Hippophae_rhamnoides`**](https://sftp.kew.org/pub/paftol/current_release/fasta/by_recovery/INSDC.ERR1294015.Hippophae_rhamnoides.a353.fasta)         
+
+### `Example dataset 2: Arabidopsis100`
+```
+Arabidopsis100/
+├── Sample_list.tsv
+└── Target_file_Arabidopsis100.fasta
+```
+#### **`Sample_list.tsv`**
+This file documents taxon names and their corresponding sequence sources (marked in the second row,seperated by `tab` key):
+```
+Elaeagnus angustifolia	SRR26705271
+Elaeagnus bambusetorum	SRR26757993
+Elaeagnus henryi	SRR26705270
+Elaeagnus macrophylla	SRR26753865
+Elaeagnus mollis	SRR26758012
+Elaeagnus oldhamii	SRR26705501
+Elaeagnus pungens	SRR26705285
+Hippophae neurocarpa	SRR26705287
+Hippophae rhamnoides	SRR26756417
+Hippophae salicifolia	SRR26705274
+Hippophae tibetana	SRR26704952
+Shepherdia argentea	SRR26756705
+Barbeya_oleoides	SRR26756183
+```
+
+#### **`Target_file_Arabidopsis100.fasta`**
+This file is the target sequence file for Arabidopsis100.     
+The gene name for a sequence should be placed immediately after the final hyphen (`-`) in the line:
+```
+
+```
 
 ---
 
