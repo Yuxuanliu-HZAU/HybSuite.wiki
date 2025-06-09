@@ -692,9 +692,9 @@ If using this tool, please cite:
 - Handles potential naming conflicts safely
 - Supports both single directory and batch renaming operations
 
-## Basic Usage
+### Basic Usage
 
-### Single Directory Renaming
+#### Single directory renaming
 
 To rename a single directory and all its contents:
 
@@ -711,7 +711,7 @@ Example:
 python rename_assembled_data.py -i ./sample_001 -n sample_002
 ```
 
-### Batch Renaming
+#### Batch renaming
 
 For batch renaming multiple directories, create a tab-delimited file containing old and new name pairs:
 
