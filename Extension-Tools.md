@@ -683,4 +683,63 @@ If using this tool, please cite:
 
 ## 8. [`rename_assembled_data.py`](https://github.com/Yuxuanliu-HZAU/HybSuite/blob/master/bin/rename_assembled_data.py)
 
+### Overview
+
+`rename_assembled_data.py` is a python script in the HybSuite package designed to handle batch renaming operations for assembled data directories produced in the `HybSuite stage 2` and their contents. It provides a comprehensive solution for renaming directories, files, and file contents while maintaining data integrity and consistency.
+
+**Key features:**
+- Recursively renames directory structures, file names, and file contents
+- Handles potential naming conflicts safely
+- Supports both single directory and batch renaming operations
+
+## Basic Usage
+
+### Single Directory Renaming
+
+To rename a single directory and all its contents:
+
+```bash
+python rename_assembled_data.py -i /path/to/directory -n new_name
+```
+
+Parameters:
+- `-i, --input`: Path to the directory you want to rename
+- `-n, --new_name`: The new name to replace the old name
+
+Example:
+```bash
+python rename_assembled_data.py -i ./sample_001 -n sample_002
+```
+
+### Batch Renaming
+
+For batch renaming multiple directories, create a tab-delimited file containing old and new name pairs:
+
+```bash
+python rename_assembled_data.py --rename_list path/to/rename_list.txt -p /path/to/parent_directory
+```
+
+Parameters:
+- `--rename_list`: Path to a tab-delimited file containing old_name and new_name pairs
+- `-p, --parent_dir`: Path to the parent directory containing all the folders to be processed
+
+The rename list file should be formatted as follows (tab-delimited):
+```
+old_name1   new_name1
+old_name2   new_name2
+old_name3   new_name3
+```
+
+Example:
+```bash
+python rename_assembled_data.py --rename_list rename_pairs.txt -p ./assembled_data
+```
+
+The script will:
+1. Process each directory listed in the rename file
+2. Rename all matching files and directories within each target directory
+3. Replace matching content within files
+4. Provide a summary of successful and failed operations
+
+Note: The script includes safety checks and will skip operations that might cause conflicts or data loss. 
 
