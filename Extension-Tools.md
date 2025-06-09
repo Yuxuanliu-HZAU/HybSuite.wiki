@@ -7,7 +7,7 @@ Apart from the main program, we also offer some extention tools for results visu
 * [5. filter_seqs_by_sample_and_locus_coverage.py](https://github.com/Yuxuanliu-HZAU/HybSuite/wiki/Extension-Tools#5-filter_seqs_by_sample_and_locus_coveragepy)
 * [6. modified_phypartspiecharts.py](https://github.com/Yuxuanliu-HZAU/HybSuite/wiki/Extension-Tools#6-modified_phypartspiechartspy)
 * [7. Fasta_formatter.py](https://github.com/Yuxuanliu-HZAU/HybSuite/wiki/Extension-Tools#7-fasta_formatterpy)
-* [8. rename_assembled_data.py](https://github.com/Yuxuanliu-HZAU/HybSuite/wiki/Extension-Tools#8-rename_assembled_datash)
+* [8. rename_assembled_data.py](https://github.com/Yuxuanliu-HZAU/HybSuite/wiki/Extension-tools#8-rename_assembled_datapy)
 ---
 ## 1. [`plot_paralog_heatmap.py`](https://github.com/Yuxuanliu-HZAU/HybSuite/blob/master/bin/plot_paralog_heatmap.py)
 ### Overview  
