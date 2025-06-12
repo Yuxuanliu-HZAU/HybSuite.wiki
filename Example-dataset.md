@@ -153,6 +153,7 @@ bash <the absolute path to HybSuite-master/bin/HybSuite.sh> full_pipeline \
 -input_data ./Angiosperms353/Input_sequences \
 -output_dir ./Angiosperms353/Output \
 -nt 5 \
+-process 5 \
 -t ./Angiosperms353/Target_file_Angiosperms353.fasta \
 -min_length 100 \
 -min_sample_coverage 0.1 \
@@ -166,6 +167,7 @@ bash <the absolute path to HybSuite-master/bin/HybSuite.sh> full_pipeline \
 -input_list ./Arabidopsis100/Sample_list.tsv \
 -output_dir ./Arabidopsis100/Output \
 -nt 5 \
+-process 5 \
 -t ./Arabidopsis100/Target_file_Arabidopsis100.fasta \
 -min_length 100 \
 -min_sample_coverage 0.1 \
