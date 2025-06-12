@@ -11,7 +11,8 @@ _Documentation current for HybSuite version 1.1.0_
 If you have downloaded the source HybSuit package, there is a directory named `example_dataset` in it. So you don't have to download it again.   
 Or you can run the command below in your server to download it:  
 ```
-wget https://github.com/Yuxuanliu-HZAU/HybSuite/tree/master/example_dataset
+git clone https://github.com/Yuxuanliu-HZAU/HybSuite
+cd HybSuite/example_dataset
 ```
 
 ## 2. Inputs in the example dataset
