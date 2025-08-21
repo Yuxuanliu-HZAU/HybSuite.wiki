@@ -120,4 +120,3 @@ bash HybSuite.sh -h
     * [ete3](http://etetoolkit.org/)
     * [PyQt5](https://pypi.org/project/PyQt5/)
     * [PhyloPyPruner](https://pypi.org/project/phylopypruner/)
-    * [PhyKit](https://github.com/JLSteenwyk/PhyKIT)
