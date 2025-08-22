@@ -82,6 +82,7 @@ mamba install bioconda::trimal -y
 mamba install bioconda::iqtree -y
 mamba install bioconda::raxml -y
 mamba install bioconda::raxml-ng -y
+mamba install bioconda::aster -y
 mamba install r
 pip install ete3
 pip install PyQt5
@@ -113,6 +114,7 @@ bash HybSuite.sh -h
 * [IQ-TREE](http://trimal.cgenomics.org/)
 * [RAxML](https://github.com/stamatak/standard-RAxML)  
 * [RAxML-NG](https://github.com/amkozlov/raxml-ng)
+* [ASTER](https://github.com/chaoszhang/ASTER)
 * [R](https://www.r-project.org/about.html)≥3.2.0
     * [ape](https://cran.r-project.org/web/packages/ape/index.html)
     * [phytools](https://cran.r-project.org/web/packages/phytools/index.html)
