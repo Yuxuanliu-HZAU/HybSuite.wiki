@@ -95,7 +95,7 @@ bash <the path to HybSuite.sh> -h/--help
 - #### Orthology inference methods control in stage 3
 | option | Description | Default |
 |--------|-------------|---------|
-| `-OI <1-7/a/b/all>` | Ortholog inference methods: (one or more of them can be chosen)<br>1=HRS,<br>2=RAPP,<br>3=LS,<br>4=MI,<br>5=MO,<br>6=RT,<br> 7=1to1<br>a=PhyloPyPruner, b=ParaGone | 1 |
+| `-OI <1-7/a/b/all>` | Ortholog inference methods: (one or more of them can be chosen)<br>1=HRS,<br>2=RLWP,<br>3=LS,<br>4=MI,<br>5=MO,<br>6=RT,<br> 7=1to1<br>a=PhyloPyPruner, b=ParaGone | 1 |
 
 - #### Trees inference methods control in stage 5
 | option | Description | Default |
