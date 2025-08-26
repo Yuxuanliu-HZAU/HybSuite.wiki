@@ -36,22 +36,15 @@ bash <the path to HybSuite.sh> -h/--help
 - #### Data input/output control
 | option | Description | Default |
 |--------|-------------|---------|
-| `-i <DIR>` | Set input directory (must include one of two lists)(Absolute Path) | - |
-| `-o <DIR>` | Set output directory | `<input directory>/HybSuite_results` |
-| `-d <DIR>` | Set database directory | `<output directory>/NGS_dataset` |
+| `-input_list/-i <str>` | Specify the path to your input list file | - |
+| `-output_dir/-o <DIR>` | Set output directory for hybsuite pipeline | `<input directory>/HybSuite_results` |
+| `-NGS_dir <DIR>` | Set database directory | `<output directory>/NGS_dataset` |
 | `-t <DIR>` | Set absolute path of HybPiper target file | - |
 | `-prefix <STRING>` | Prefix for output files | HybSuite |
-| `-my_raw_data <DIR>` | Directory containing user-provided raw data | - |
-| `-other_seqs <DIR>` | Additional sequences directory (e.g. PAFTOL data) | - |
+| `-input_data <DIR>` | Directory containing user-provided raw data or pre-assembled sequences | - |
 | `-heatmap_color <str>` | Heatmap (paralog_heatmap, recovery_heatmap for HRS and RLWP sequences) color scheme | black |
 | `-eas_dir <DIR>` | Pre-assembled data (by HybPiper) directory | `<output_dir>/01-Assembled_data` |
 | `-log_mode <str>` | Logging verbosity [simple|cmd|full] | cmd |
-
-- #### Conda environments control 
-| option | Description | Default |
-|--------|-------------|---------|
-| `-conda1 <STRING>` | Conda environment for HybPiper, MAFFT, TrimAl, IQ-TREE, r, python, etc. | base |
-| `-conda2 <STRING>` | Conda environment for ParaGone | base |
 
 - #### Stages and steps control
 | option | Description | Default |
@@ -107,7 +100,7 @@ bash <the path to HybSuite.sh> -h/--help
 - #### Trees inference methods control in stage 5
 | option | Description | Default |
 |--------|-------------|---------|
-| `-tree <1-5/all>` | Tree inference methods:<br>1=IQ-TREE, 2=RAxML, 3=RAxML-NG, 4=ASTRAL-III, 5=wASTRAL | 1 |
+| `-tree <1-6/all>` | Tree inference methods:<br>1=IQ-TREE, 2=RAxML, 3=RAxML-NG, 4=ASTRAL-III, 5=ASTRAL-IV, 6=wASTRAL | 1 |
 
 ---
 
@@ -138,6 +131,11 @@ bash <the path to HybSuite.sh> -h/--help
 <br>
 
 ### 2.3 Stage 3 options
+
+- #### Options for RLWP method
+| option | Description | Default |
+|--------|-------------|---------|
+| `-RLWP_samples_threshold <str>` | Remove loci where paralog-containing samples exceed the specified threshold | 2 |
 
 - #### PhyloPyPruner options
 | option | Description | Default |
