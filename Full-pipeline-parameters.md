@@ -1,6 +1,5 @@
 - [1.0 Core options](https://github.com/Yuxuanliu-HZAU/HybSuite/wiki/Full-pipeline-parameters#1-core-options) 
   - [Data input/output control](https://github.com/Yuxuanliu-HZAU/HybSuite/wiki/Full-pipeline-parameters#data-inputoutput-control)
-  - [Conda environments control](https://github.com/Yuxuanliu-HZAU/HybSuite/wiki/Full-pipeline-parameters#conda-environments-control)
   - [Stages and steps control](https://github.com/Yuxuanliu-HZAU/HybSuite/wiki/Full-pipeline-parameters#stages-and-steps-control)
   - [Threads control](https://github.com/Yuxuanliu-HZAU/HybSuite/wiki/Full-pipeline-parameters#threads-control) 
   - [Parallel running control](https://github.com/Yuxuanliu-HZAU/HybSuite/wiki/Full-pipeline-parameters#parallel-running-control)
