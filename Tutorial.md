@@ -4,10 +4,10 @@ This page will tell you how to prepare input files, set parameters and run the H
   * [(1) The sample list file](https://github.com/Yuxuanliu-HZAU/HybSuite/wiki/Tutorial#1-the-sample-list-file-specified-by--input_list)
   * [(2) The directory containing sequence files](https://github.com/Yuxuanliu-HZAU/HybSuite/wiki/Tutorial#2-the-directory-containing-sequence-files-specified-by--input_data)
   * [(3) The target sequence file](https://github.com/Yuxuanliu-HZAU/HybSuite/wiki/Tutorial#3-the-target-sequence-file)
-* [2. HybSuite command usages](https://github.com/Yuxuanliu-HZAU/HybSuite/wiki/Tutorial#2-hybsuite-command-usages)
+* [2. Construct your command](https://github.com/Yuxuanliu-HZAU/HybSuite/wiki/Tutorial#2-construct-your-command)
   * [(1) Command mode](https://github.com/Yuxuanliu-HZAU/HybSuite/wiki/Tutorial#1-command-mode)
   * [(2) Subcommand usage](https://github.com/Yuxuanliu-HZAU/HybSuite/wiki/Tutorial#2-subcommand-usage)
-* [3. Configuring HybSuite parameters](https://github.com/Yuxuanliu-HZAU/HybSuite/wiki/Tutorial#3-configuring-hybsuite-parameters)
+* [3. Configure your parameters](https://github.com/Yuxuanliu-HZAU/HybSuite/wiki/Tutorial#3-configure-your-parameters)
   * [(1) Necessary parameters](https://github.com/Yuxuanliu-HZAU/HybSuite/wiki/Tutorial#1-necessary-parameters)
   * [(2) Optional parameteres](https://github.com/Yuxuanliu-HZAU/HybSuite/wiki/Tutorial#2-optional-parameters)
     * [a. Input bridge data parameters](https://github.com/Yuxuanliu-HZAU/HybSuite/wiki/Tutorial#a-input-bridge-data-parameters)
@@ -165,7 +165,7 @@ ACGATAGGTCAAGCAAATGGTGTGTACGACAAGCCAATCGATCTCCGATTCTGTGATTAC
 ```
 ---
 
-## 2. HybSuite command usages
+## 2. Construct your command
 ### (1) Command mode
 
 **For conda version:**
@@ -219,7 +219,7 @@ hybsuite run_to_stage4 [options]...
 >   -o            Specify the output directory, all retrieved files will be saved in this directory.
 > ```
 ---
-## 3. Configuring HybSuite parameters
+## 3. Configure your parameters
 To achieve high-quality phylogenomic results, HybSuite provides approximately 100 customizable parameters to tailor your bioinformatic workflow. Before running HybSuite, ensure that you have selected the appropriate options and specified the correct arguments for your analysis.     
 
 ### (1) Necessary parameters    
