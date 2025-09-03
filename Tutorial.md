@@ -1,5 +1,5 @@
 # Welcome to HybSuite Tutorial!
-This page will tell you how to prepare input files, set parameters and run the HybSuite pipeline!
+This page will tell you how to prepare input files, set parameters and run the HybSuite pipeline.
 * [1. HybSuite pipeline input](https://github.com/Yuxuanliu-HZAU/HybSuite/wiki/Tutorial#1-hybsuite-pipeline-input)
   * [(1) The sample list file](https://github.com/Yuxuanliu-HZAU/HybSuite/wiki/Tutorial#1-the-sample-list-file-specified-by--input_list)
   * [(2) The directory containing sequence files](https://github.com/Yuxuanliu-HZAU/HybSuite/wiki/Tutorial#2-the-directory-containing-sequence-files-specified-by--input_data)
@@ -23,14 +23,14 @@ This page will tell you how to prepare input files, set parameters and run the H
 > [!TIP]
 > The HybSuite pipeline requires **three main inputs**, including:    
 > - (1) a sample list file   
-> - (2) a directory containing sequence files   
+> - (2) a directory containing sequence files (raw NGS data and pre-assembled sequences)  
 > - (3) a target sequence file   
-### **(1) The sample list file** (specified by **`-input_list`**)
-This file should document sample names along with their corresponding sequence types (seperated by `\t`), as the pipeline supports three input sequence types:
+### **(1) The sample list file** (specified by **`-input_list` or `-i`**)
+This file should document sample names along with their corresponding sequence types identifiers (seperated by `\t`). HybSuite pipeline supports three input sequence types:
     
 #### **Type1: public raw reads from NCBI SRA**     
 
-If you have some samples needed to download the NGS raw reads from NCBI and tend to use the downloaded data for downstream phylogenetic analysis, then record the sample names in the first row and the corresponding accession numbers with `SRR/ERR` prefixes in the second row of the sample list file:  
+To download NGS raw reads from NCBI for phylogenetic analysis, list sample names in row 1 and their SRR/ERR accession numbers in row 2:  
 ```
 Taxon1	SRR...
 Taxon2	SRR...
@@ -38,13 +38,13 @@ Taxon2	SRR...
 ```
 #### **Type2: user-provided raw reads**
 
-If you already have some existing samples' NGS raw reads in your server, then record the sample names in the first row and the character `A` in the second row (seperated by a tab key `\t`) of the sample list file:
+If you already have existing samples' NGS raw reads in your server, then list sample names in row 1, 'A' in row 2 (tab-separated):
 ```
 Taxon3	A
 Taxon4	A
 ...
 ```
-Meanwhile, you also need to provide the corresponding raw data files (both paired-end and single-end formats in `FASTQ` or `FASTQ.GZ` format are allowed) in the directory containing seuqence files (specified by `-input_list`, see [here]() to check how to correctly name these files)
+Once these sequences are included, you need to provide the corresponding raw data files (paired-end/single-end, `FASTQ` or `FASTQ.GZ` format) in the directory containing seuqence files (specified by `-input_data`, see [here]() to check how to correctly name these files)
 
 #### **Type3: pre-assembled sequences**
 
