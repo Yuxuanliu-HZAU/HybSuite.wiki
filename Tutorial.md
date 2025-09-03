@@ -139,7 +139,7 @@ If `<Taxon>` is listed in the sample list file, its raw data file should be name
 > Filenames must exactly match the sample names in your list. Mismatches will cause errors.                
 
 #### 2. Naming rules for pre-assembled sequences in `-input_data` directory:
-If `<Taxon>` is listed in the sample list file, its raw data file should be named as follows:
+If `<Taxon>` is listed in the sample list file, its pre-assembled sequence file should be named as follows:
 - `<Taxon>.fasta`
 
 ---
