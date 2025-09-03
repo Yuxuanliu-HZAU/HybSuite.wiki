@@ -1,6 +1,6 @@
 # Welcome to HybSuite Tutorial!
 This page will tell you how to prepare input files, set parameters and run the HybSuite pipeline.
-* [1. HybSuite pipeline input](https://github.com/Yuxuanliu-HZAU/HybSuite/wiki/Tutorial#1-hybsuite-pipeline-input)
+* [1. Prepare your input files](https://github.com/Yuxuanliu-HZAU/HybSuite/wiki/Tutorial#1-prepare-your-input-files)
   * [(1) The sample list file](https://github.com/Yuxuanliu-HZAU/HybSuite/wiki/Tutorial#1-the-sample-list-file-specified-by--input_list)
   * [(2) The directory containing sequence files](https://github.com/Yuxuanliu-HZAU/HybSuite/wiki/Tutorial#2-the-directory-containing-sequence-files-specified-by--input_data)
   * [(3) The target sequence file](https://github.com/Yuxuanliu-HZAU/HybSuite/wiki/Tutorial#3-the-target-sequence-file)
@@ -19,7 +19,7 @@ This page will tell you how to prepare input files, set parameters and run the H
     * [g. Phylogenetic trees inference control](https://github.com/Yuxuanliu-HZAU/HybSuite/wiki/Tutorial#g-phylogenetic-trees-inference-control)
     * [h. Other Recommended Options](https://github.com/Yuxuanliu-HZAU/HybSuite/wiki/Tutorial#h-other-recommended-options)
 ---
-## 1. HybSuite pipeline input
+## 1. Prepare your input files
 > [!TIP]
 > The HybSuite pipeline requires **three main inputs**, including:    
 > - (1) a sample list file   
@@ -30,33 +30,65 @@ This file should document sample names along with their corresponding sequence t
     
 #### **Type1: public raw reads from NCBI SRA**     
 
-To download NGS raw reads from NCBI for phylogenetic analysis, list sample names in row 1 and their SRR/ERR accession numbers in row 2:  
+To download NGS raw reads from NCBI for phylogenetic analysis, you should:
+
+Format the sample list file as:
+
+- Row 1: Sample names
+- Row 2: Corresponding accession numbers
+
+(Tab-delimited, one sample per column)
+
 ```
 Taxon1	SRR...
 Taxon2	SRR...
 ...
 ```
+<br>
+
 #### **Type2: user-provided raw reads**
 
-If you already have existing samples' NGS raw reads in your server, then list sample names in row 1, 'A' in row 2 (tab-separated):
+To prepare existing samples' NGS raw reads as input, you should:
+
+**1. Format the sample list file as:**
+
+- Row 1: Sample names
+- Row 2: Character `A`
+
+(Tab-delimited, one sample per column)
+
 ```
 Taxon3	A
 Taxon4	A
 ...
 ```
-Once these sequences are included, you need to provide the corresponding raw data files (paired-end/single-end, `FASTQ` or `FASTQ.GZ` format) in the directory containing seuqence files (specified by `-input_data`, see [here]() to check how to correctly name these files)
+
+**2. Place the raw data files (paired-end/single-end, `FASTQ` or `FASTQ.GZ` format) with corresponding names in the `-input_data` directory** (see naming rules [here](https://github.com/Yuxuanliu-HZAU/HybSuite/wiki/Tutorial#2-the-directory-containing-sequence-files-specified-by--input_data) ).
+
+<br>
 
 #### **Type3: pre-assembled sequences**
 
-If you have some samples' pre-assembled sequences (what is "pre-assembled sequences"? Click [here]() to see), then record the sample names in the first row and the character `B` in the second row (seperated by a tab key `\t`) of the sample list file:
+To prepare pre-assembled sequences as input, you should:
+
+**1. Format the sample list file as:**
+
+- Row 1: Sample names
+- Row 2: Character `B`
+
+(Tab-delimited, one sample per column)
 ```
 Taxon5	B
 Taxon6	B
 ...
 ```
-Meanwhile, you also need to provide the corresponding pre-assembled sequence files in the directory containing seuqence files (specified by `-input_list`, see [here]() to check how to correctly name these files).
+**2. Place the corresponding pre-assembled sequence files in the `-input_data` directory** (see naming rules [here](https://github.com/Yuxuanliu-HZAU/HybSuite/wiki/Tutorial#2-the-directory-containing-sequence-files-specified-by--input_data).
 
-Finally, combine the above information together and put them into the final sample list file:
+---
+
+### Combine sequence types together
+
+To include multiple sequence types showed above as pipeline inputs, just combine all entries into the sample list file:
 ```
 Taxon1	SRR...
 Taxon2	SRR...
@@ -66,8 +98,11 @@ Taxon5	B
 Taxon6	B
 ```
 
-When executing the orthology inference (stage 4) and phylogenetic tree inference (stage 5), you must designate at least one outgroup taxon in the third row of the corresponding sample (also sepereated with the tab key `\t`).     
-In this case, the outgroup is `Taxon5`, so the character `Outgroup` should be recorded in the third row of the third line:
+### Outgroup Specification
+Required for stages 4–5 (orthology inference & trees inference):
+
+Add row 3 to your sample list: Mark outgroups with chracters `Outgroup` (tab-separated).
+Example (Outgroup = Taxon5):
 ```
 Taxon1	SRR...
 Taxon2	SRR...
@@ -87,17 +122,26 @@ Taxon6	B
 > - Any mistake in the second row's characters is not allowed.
 ---
 ### (2) The directory containing sequence files (specified by **`-input_data`**)
-If samples with user-provided raw reads and/or pre-assembled sequences are included in the sample list file, then this directory containing sequence files should be provided and specified using the option `-input_data`.      
-if `<Taxon>` is listed in the sample list file, its raw data file should be named as follows:    
-- **Paired-end data:** `<Taxon>_1.<suffix>` and `<Taxon>_2.<suffix>`    
+Required if:
+
+Your sample list includes existing raw reads or pre-assembled sequences.     
+
+#### 1. Naming rules for existing raw reads files in `-input_data` directory:
+
+If `<Taxon>` is listed in the sample list file, its raw data file should be named as follows:    
+- **Paired-end data:** `<Taxon>_1.<suffix>` + `<Taxon>_2.<suffix>`   
 - **Single-end data:** `<Taxon>.<suffix>`
 > [!TIP] 
 > - **Both paired-end and single-end data are supported.**     
 > - **Supported `<suffix>`:** `.fq.gz`, `.fq`, `.fastq.gz`, or `.fastq`.    
 
 > [!NOTE]      
-> - The filename of each raw data file must match the sample name following the above rules in the sample list file. Or else, some errors will happen.                
-    
+> Filenames must exactly match the sample names in your list. Mismatches will cause errors.                
+
+#### 2. Naming rules for pre-assembled sequences in `-input_data` directory:
+If `<Taxon>` is listed in the sample list file, its raw data file should be named as follows:
+- `<Taxon>.fasta`
+
 ---
 ### (3) The target sequence file
 - The required format for the target sequences file is nearly identical to that used in [HybPiper](https://github.com/mossmatters/HybPiper).
