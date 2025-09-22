@@ -41,7 +41,7 @@ General arguments:
   -nt_trimmomatic <INT> Trimmomatic threads. (Default: 1)
 
   === Parallel control ===
-  -process <INT|all>    Number of alignments to run concurrently. (Default: 1)
+  -process <INT|all>    Number of public data downloading and raw reads trimming to run concurrently. (Default: 1)
                         "all" means running all samples concurrently. (be cautious to set this option)
    
   === Public raw reads doenloading control ===
@@ -120,7 +120,7 @@ General arguments:
   -nt_hybpiper <INT>    HybPiper threads (Default: 1)
 
   === Parallel control ===
-  -process <INT|all>    Number of alignments to run concurrently (Default: 1)
+  -process <INT|all>    Number of data assembly ('hybpiper assemble') to run concurrently (Default: 1)
                         "all" means running all samples concurrently (be cautious to set this option)
   
   === Logfile control ===
@@ -195,7 +195,7 @@ General arguments:
   -nt_fasttree <INT>    FastTree threads. (Default: 1)
 
   === Parallel control ===
-  -process <INT|all>    Number of alignments to run concurrently. (Default: 1)
+  -process <INT|all>    Number of multiple sequences aligning, alignments trimming, and gene trees inference to run concurrently. (Default: 1)
                         "all" means running all samples concurrently. (be cautious to set this option)
 
   === Heatmap control ===
@@ -311,7 +311,7 @@ General arguments:
   -nt_wastral <INT>     wASTRAL threads (Default: 1)
 
   === Parallel control ===
-  -process <INT|all>    Number of alignments to run concurrently. (Default: 1)
+  -process <INT|all>    Number of gene trees inference to run concurrently. (Default: 1)
                         "all" means running all samples concurrently. (be cautious to set this option)
 
 Arguments for integrated tools :
@@ -483,8 +483,13 @@ General arguments:
   -nt_wastral <INT>     wASTRAL threads (Default: 1)
 
   === Parallel Control ===
-  -process <INT|all>    Number of alignments to run concurrently. (Default: 1)
-                        "all" means running all samples concurrently. (be cautious to set this option)
+  -process <INT|all>    Number of subprocess to run concurrently. (Default: 1)
+                        "all" means running all subprocesses concurrently. (be cautious to set this option)
+                        The related steps are: 
+                        Stage 1: public data downloading and raw reads trimming;
+                        Stage 2: data assembly ('hybpiper assemble');
+                        Stage 3: multiple sequences aligning, alignments trimming, and gene trees inference;
+                        Stage 4: gene trees inference in coalescent analysis.
 
   === Logfile Control ===
   -log_mode <simple|cmd|full>
