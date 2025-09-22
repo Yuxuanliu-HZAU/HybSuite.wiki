@@ -133,10 +133,10 @@ Arguments for integrated tools:
 
 Command example:
   === Without putative paralogs filtering ===
-  hybsuite -NGS_dir ./NGS_dir -t ./Angiosperms353.fasta -output_dir ./ -nt 5 -process 5
+  hybsuite stage2 -NGS_dir ./NGS_dir -t ./Angiosperms353.fasta -output_dir ./ -nt 5 -process 5
   
   === With putative paralogs filtering ===
-  hybsuite -NGS_dir ./NGS_dir -t ./Angiosperms353.fasta -output_dir ./ -nt 5 -process 5 -seqs_min_length 100 -seqs_locus_filter 0.1
+  hybsuite stage2 -NGS_dir ./NGS_dir -t ./Angiosperms353.fasta -output_dir ./ -nt 5 -process 5 -seqs_min_length 100 -seqs_locus_filter 0.1
 ```
 
 ## Parameters for running `hybsuite stage3`
