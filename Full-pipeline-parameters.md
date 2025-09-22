@@ -1,14 +1,20 @@
-- [Parameters for running `hybsuite stage1`]() 
-- [Parameters for running `hybsuite stage2`]()
-- [Parameters for running `hybsuite stage3`]()
-- [Parameters for running `hybsuite stage4`]()
-- [Parameters for running `hybsuite full_pipeline`]()
+- [Parameters for running `hybsuite stage1`](https://github.com/Yuxuanliu-HZAU/HybSuite/wiki/Full-pipeline-parameters#parameters-for-running-hybsuite-stage1) 
+- [Parameters for running `hybsuite stage2`](https://github.com/Yuxuanliu-HZAU/HybSuite/wiki/Full-pipeline-parameters#parameters-for-running-hybsuite-stage2)
+- [Parameters for running `hybsuite stage3`](https://github.com/Yuxuanliu-HZAU/HybSuite/wiki/Full-pipeline-parameters#parameters-for-running-hybsuite-stage3)
+- [Parameters for running `hybsuite stage4`](https://github.com/Yuxuanliu-HZAU/HybSuite/wiki/Full-pipeline-parameters#parameters-for-running-hybsuite-stage4)
+- [Parameters for running `hybsuite full_pipeline`](https://github.com/Yuxuanliu-HZAU/HybSuite/wiki/Full-pipeline-parameters#parameters-for-running-hybsuite-full_pipeline)
 ---
 
 This page provides the full options and parameters for each subcommand, along with additional explanations and links where necessary. The available subcommands can be viewed using the command:    
 ```
+hybsuite -h/--help
+```
+or:
+```
 bash <the path to HybSuite.sh> -h/--help
 ```
+---
+
 ## Parameters for running `hybsuite stage1`
 ```
 Stage 1 Manual
