@@ -1,217 +1,639 @@
-- [1.0 Core options](https://github.com/Yuxuanliu-HZAU/HybSuite/wiki/Full-pipeline-parameters#1-core-options) 
-  - [Data input/output control](https://github.com/Yuxuanliu-HZAU/HybSuite/wiki/Full-pipeline-parameters#data-inputoutput-control)
-  - [Stages and steps control](https://github.com/Yuxuanliu-HZAU/HybSuite/wiki/Full-pipeline-parameters#stages-and-steps-control)
-  - [Threads control](https://github.com/Yuxuanliu-HZAU/HybSuite/wiki/Full-pipeline-parameters#threads-control) 
-  - [Parallel running control](https://github.com/Yuxuanliu-HZAU/HybSuite/wiki/Full-pipeline-parameters#parallel-running-control)
-  - [Raw data downloading control in stage 1](https://github.com/Yuxuanliu-HZAU/HybSuite/wiki/Full-pipeline-parameters#raw-data-downloading-control-in-stage-1)
-  - [Sequences filtering in stage 2](https://github.com/Yuxuanliu-HZAU/HybSuite/wiki/Full-pipeline-parameters#sequences-filtering-in-stage-2)
-  - [Orthology inference methods control in stage 3](https://github.com/Yuxuanliu-HZAU/HybSuite/wiki/Full-pipeline-parameters#orthology-inference-methods-control-in-stage-3)
-  - [Trees inference methods control in stage 5](https://github.com/Yuxuanliu-HZAU/HybSuite/wiki/Full-pipeline-parameters#Trees-inference-methods-control-in-stage-5)
-- [2.0 options for running stage 1 to 5](https://github.com/Yuxuanliu-HZAU/HybSuite/wiki/Full-pipeline-parameters#2-options-for-running-stage-1-to-5)
-  - [2.1 Stage 1 options](https://github.com/Yuxuanliu-HZAU/HybSuite/wiki/Full-pipeline-parameters#21-stage-1-options)
-    - [Trimmomatic options](https://github.com/Yuxuanliu-HZAU/HybSuite/wiki/Full-pipeline-parameters#trimmomatic-options)
-  - [2.2 Stage 2 options](https://github.com/Yuxuanliu-HZAU/HybSuite/wiki/Full-pipeline-parameters#22-stage-2-options)
-    - [HybPiper options](https://github.com/Yuxuanliu-HZAU/HybSuite/wiki/Full-pipeline-parameters#hybpiper-options)
-  - [2.3 Stage 3 options ](https://github.com/Yuxuanliu-HZAU/HybSuite/wiki/Full-pipeline-parameters#23-stage-3-options)
-    - [PhyloPyPruner options](https://github.com/Yuxuanliu-HZAU/HybSuite/wiki/Full-pipeline-parameters#phylopypruner-options)
-    - [ParaGone options](https://github.com/Yuxuanliu-HZAU/HybSuite/wiki/Full-pipeline-parameters#paragone-options)
-    - [MAFFT options](https://github.com/Yuxuanliu-HZAU/HybSuite/wiki/Full-pipeline-parameters#mafft-options)
-    - [TrimAl options](https://github.com/Yuxuanliu-HZAU/HybSuite/wiki/Full-pipeline-parameters#trimal-options)
-  - [2.4 Stage 5 options](https://github.com/Yuxuanliu-HZAU/HybSuite/wiki/Full-pipeline-parameters#24-stage-5-options)
-    - [IQ-TREE options](https://github.com/Yuxuanliu-HZAU/HybSuite/wiki/Full-pipeline-parameters#iq-tree-options)
-    - [RAxML options](https://github.com/Yuxuanliu-HZAU/HybSuite/wiki/Full-pipeline-parameters#raxml-options)
-    - [RAxML-NG options](https://github.com/Yuxuanliu-HZAU/HybSuite/wiki/Full-pipeline-parameters#raxml-ng-options)
-    - [wASTRAL options](https://github.com/Yuxuanliu-HZAU/HybSuite/wiki/Full-pipeline-parameters#wastral-options)
-    - [**`modified_phypartspiecharts.py`** options](https://github.com/Yuxuanliu-HZAU/HybSuite/wiki/Full-pipeline-parameters#modified_phypartspiechartspy-options)
-
+- [Parameters for running `hybsuite stage1`]() 
+- [Parameters for running `hybsuite stage2`]()
+- [Parameters for running `hybsuite stage3`]()
+- [Parameters for running `hybsuite stage4`]()
+- [Parameters for running `hybsuite full_pipeline`]()
 ---
 
 This page provides the full options and parameters for each subcommand, along with additional explanations and links where necessary. The available subcommands can be viewed using the command:    
 ```
 bash <the path to HybSuite.sh> -h/--help
 ```
+## Parameters for running `hybsuite stage1`
+```
+Stage 1 Manual
+--------------------------------------------------------------------------------
+Usage: hybsuite stage1 ...
 
-## 1.0 Core options
-- #### Data input/output control
-| option | Description | Default |
-|--------|-------------|---------|
-| `-input_list/-i <str>` | Specify the path to your input list file | - |
-| `-output_dir/-o <DIR>` | Set output directory for hybsuite pipeline | `<input directory>/HybSuite_results` |
-| `-NGS_dir <DIR>` | Set database directory | `<output directory>/NGS_dataset` |
-| `-t <DIR>` | Set absolute path of HybPiper target file | - |
-| `-prefix <STRING>` | Prefix for output files | HybSuite |
-| `-input_data <DIR>` | Directory containing user-provided raw data or pre-assembled sequences | - |
-| `-heatmap_color <str>` | Heatmap (paralog_heatmap, recovery_heatmap for HRS and RLWP sequences) color scheme | black |
-| `-eas_dir <DIR>` | Pre-assembled data (by HybPiper) directory | `<output_dir>/01-Assembled_data` |
-| `-log_mode <str>` | Logging verbosity [simple|cmd|full] | cmd |
+Mandatory arguments: -input_list -input_data (required when including user-provided data) -NGS_dir -output_dir
 
-- #### Stages and steps control
-| option | Description | Default |
-|--------|-------------|---------|
-| `-skip_stage <STR>` | Skip specific stages (Format: "0123" or "012"):<br>0="HybSuite checking";<br>1="Stage 1";<br>2="Stage 2";<br>3="Stage 3";<br>4="Stage 4" | - |
-| `-skip_genetree_for_coalescent <STR>` | Whether to skip constructing single-gene trees for ASTRAL/wASTRAL when running stage 5;<br>TRUE="Skip", FALSE="NO skipping" | base |
-| `-run_phyparts` | Whether to run Phyparts and [`modified_phypartspiecharts`](https://github.com/Yuxuanliu-HZAU/HybSuite/wiki/Extension-Tools#6-modified_phypartspiechartspy) for ASTRAL/wASTRAL trees;<br>TRUE="Run", FALSE="Skip" | FALSE |
-| `-h, --help` | Display help information | - |
-| `-v, --version` | Display version number | - |
+Arguments for inputs:
+  -input_list <FILE>    The file listing input sample names and corresponding data types. (Default: None)
+  -input_data <DIR>     The directory containing all input data (required when the inputs include your own data / pre-assembled data). (Default: None).
 
-- #### Threads control     
-| option | Description | Default |
-|--------|-------------|---------|
-| `-nt <NUM/AUTO>` | Thread configuration modes for running the HybSuite Pipeline.<br>**`AUTO`**: HybSuite will automatically determine the optimal number of threads for running each software and stage to ensure efficient and secure execution of the entire process.<br>**`<Num>`**: Once the user specify this option as a number, HybSuite will run all specified softwares and stages with the same specified number of threads. | 1 |
-| `-nt_fasterq_dump <NUM>` | Threads for fasterq-dump | 1 |
-| `-nt_pigz <NUM>` | Threads for pigz | 1 |
-| `-nt_trimmomatic <NUM>` | Threads for Trimmomatic-0.39 | 1 |
-| `-nt_hybpiper <NUM>` | Threads for HybPiper | 1 |
-| `-nt_paragone <NUM>` | Threads for ParaGone | 1 |
-| `-nt_mafft <NUM>` | Threads for MAFFT | 1 |
-| `-nt_modeltest_ng <NUM>` | Threads for ModelTest-NG | 1 |
-| `-nt_raxml <NUM>` | Threads for RAxML | 1 |
-| `-nt_iqtree <NUM>` | Threads for IQ-TREE | 1 |
-| `-nt_raxmlng <NUM>` | Threads for RAxML-NG | 1 |
-| `-nt_astral <NUM>` | Threads for ASTRAL-Ⅲ | 1 |
-| `-nt_wastral <NUM>` | Threads for wASTRAL | 1 |
+Arguments for outputs:
+  -output_dir <DIR>     The output directory for all pipeline results (better to be consistent across all stages). (Default: None)
+  -NGS_dir <DIR>        The output directory containing raw and cleaned reads files (see GitHub documentation).
+                        Notes: Pre-existing cleaned reads will skip reads trimming steps.
 
-- #### Parallel running control
-| option | Description | Default |
-|--------|-------------|---------|
-| `-process <INT/all>` | Number of alignments to run concurrently<br>**`all`** means running all samples concurrently (be cautious to set this option) | 1 |
+General arguments:
+  === Threads control ===
+  -nt <INT|AUTO>        Global thread setting. (Default: 1)
+  -nt_fasterq_dump <INT>               
+                        fasterq-dump threads. (Default: 1)
+  -nt_pigz <INT>        pigz compression threads. (Default: 1)
+  -nt_trimmomatic <INT> Trimmomatic threads. (Default: 1)
 
-- #### Raw data downloading control in stage 1
-| option | Description | Default |
-|--------|-------------|---------|
-| `-rm_sra <TRUE/FALSE>` | Whether to remove SRA files after conversion | TRUE |
-| `-download_format <str>` | Downloaded data format `[fastq/fastq_gz]` | `fastq_gz` |
+  === Parallel control ===
+  -process <INT|all>    Number of alignments to run concurrently. (Default: 1)
+                        "all" means running all samples concurrently. (be cautious to set this option)
+   
+  === Public raw reads doenloading control ===
+  -rm_sra <TRUE/FALSE>  Whether to remove SRA files after conversion. (Default: TRUE)
+  -download_format <fastq|fastq_gz>
+                        Downloaded data format. (Default: fastq_gz)
 
-- #### Sequences filtering in stage 2
-| option | Description | Default |
-|--------|-------------|---------|
-| `-min_length <INT>` | Minimum sequence length for filtered paralogs and final alignments<br>Sequences (all putative paralogs) shorter than this value will be filtered | 50 |
-| `-mean_length_ratio <0-1>`| Minimum length ratio relative to the mean sequence per locus<br>Sequences (all putative paralogs) shorter than this percentage of the maximum length will be filtered | 0 |
-| `-max_length_ratio <0-1>` | Minimum length ratio relative to the longest sequence per locus<br>Sequences (all putative paralogs) shorter than this percentage of the maximum length will be filtered | 0 |
-| `-min_sample_coverage <0-1>` | Minimum sample coverage<br>For all putative paralogs in stage 2, HRS and RLWP sequences in stage 3<br>Loci lower than this sample coverage will be filtered | 0 |
-| `-min_locus_coverage <0-1>` | Minimum locus coverage for filtered paralogs, and HRS and RLWP sequences<br>For all putative paralogs in stage 2, and orthogroups in stage 3<br>Taxa (samples) with lower than this locus coverage will be filtered | 0 |
+  === Logfile Control ===
+  -log_mode <simple|cmd|full>
+                        The output mode of hybsuite logfile. (Default: cmd)
 
-- #### Orthology inference methods control in stage 3
-| option | Description | Default |
-|--------|-------------|---------|
-| `-OI <1-7/a/b/all>` | Ortholog inference methods: (one or more of them can be chosen)<br>1=HRS,<br>2=RLWP,<br>3=LS,<br>4=MI,<br>5=MO,<br>6=RT,<br> 7=1to1<br>a=PhyloPyPruner, b=ParaGone | 1 |
+Arguments for integrated tools:
+  === SRAToolkit ===
+  -sra_maxsize <NUM>    The maximum size of sra files to download. (Default: 20GB)
 
-- #### Trees inference methods control in stage 5
-| option | Description | Default |
-|--------|-------------|---------|
-| `-tree <1-6/all>` | Tree inference methods:<br>1=IQ-TREE, 2=RAxML, 3=RAxML-NG, 4=ASTRAL-III, 5=ASTRAL-IV, 6=wASTRAL | 1 |
+  === Trimmomatic ===
+  -trimmomatic_leading_quality <3-40> 
+                        Leading base quality cutoff. (Default: 3)
+  -trimmomatic_trailing_quality <3-40> 
+                        Trailing base quality cutoff. (Default: 3)
+  -trimmomatic_min_length <36-100>     
+                        Minimum read length. (Default: 36)
+  -trimmomatic_sliding_window_s <4-10> 
+                        Sliding window size. (Default: 4)
+  -trimmomatic_sliding_window_q <15-30>
+                        Window average quality. (Default: 15)
 
----
+Command example:
+  === Use 1 thread and 1 parallel processing ===
+  hybsuite stage1 -input_list ./input_list.txt -input_data ./Input_data -NGS_dir ./NGS_dir -output_dir ./
+  
+  === Use 5 threads and 5 parallel processing ===
+  hybsuite stage1 -input_list ./input_list.txt -input_data ./Input_data -NGS_dir ./NGS_dir -output_dir ./ -nt 5 -process 5
+```
 
-## 2.0 options for running stage 1 to 5
+## Parameters for running `hybsuite stage2`
+```
+Stage 2 Manual
+--------------------------------------------------------------------------------
+Usage: hybsuite stage2 ...
 
-### 2.1 Stage 1 options
+Mandatory arguments: -NGS_dir -t -output_dir
 
-- #### Trimmomatic options
+Arguments for inputs:
+  -NGS_dir <DIR>        The directory containing NGS raw and cleaned reads files (generated in stage 1). (Default: ./NGS_dir)
+  -t <FILE>             Target file for data assembly. (follows the format required in HybPiper)
 
-| option | Description | Default |
-|--------|-------------|---------|
-| `-trimmomatic_leading_quality <NUM>` | Starting base quality threshold | 3 |
-| `-trimmomatic_trailing_quality <NUM>` | End base quality threshold | 3 |
-| `-trimmomatic_min_length <NUM>` | Minimum read length threshold | 36 |
-| `-trimmomatic_sliding_window_s <NUM>` | Sliding window size | 4 |
-| `-trimmomatic_sliding_window_q <NUM>` | Sliding window average quality requirement | 20 |
+Arguments for outputs:
+  -output_dir <DIR>     The Output directory for all pipeline results (better to be consistent across all stages). (Default: None)
+  -eas_dir <DIR>        The output directory containing HybPiper assembly sequences. (Default: <output_dir>/01-Assembled_data)
+                        Note: Pre-existing data in this directory will skip redundant assembly steps.
 
-<br>
+General arguments:
+  === Putative paralogs filtering control ===
+  -seqs_min_length <INT>         
+                        Minimum sequence length for filtered paralogs. (Default: 0)
+                        Putative paralogs shorter than this value will be filtered.             
+  -seqs_mean_length_ratio <0-1>    
+                        Minimum sequence length ratio relative to the mean value per locus for putative paralogs. (Default: 0)
+                        Putative paralogs shorter than this percentage of the maximum length will be filtered.
+  -seqs_max_length_ratio <0-1>              
+                        Minimum length ratio relative to the longest value per locus for putative paralogs. (Default: 0)
+                        Putative paralogs shorter than this percentage of the maximum length will be filtered.
+  -seqs_locus_filter <0-1>           
+                        Minimum sample coverage for putative paralogs. (Default: 0)
+                        For all putative paralogs in stage 2, HRS and RLWP sequences in stage 3, loci lower than this sample coverage will be filtered.
+  -seqs_sample_filter <0-1>            
+                        Minimum locus coverage for putative paralogs. (Default: 0)
+                        For all putative paralogs in stage 2, taxa (samples) with lower than this locus coverage will be filtered.
+  
+  -heatmap_color {black,blue,red,green,purple,orange,yellow,brown,pink}
+                        Color scheme for heatmap gradient (Default: black)
+  
+  === Threads control ===
+  -nt <INT|AUTO>        Global thread setting (Default: 1)
+  -nt_hybpiper <INT>    HybPiper threads (Default: 1)
 
-### 2.2 Stage 2 options
+  === Parallel control ===
+  -process <INT|all>    Number of alignments to run concurrently (Default: 1)
+                        "all" means running all samples concurrently (be cautious to set this option)
+  
+  === Logfile control ===
+  -log_mode <simple|cmd|full>
+                        The output mode of hybsuite logfile. (Default: cmd)
 
-- #### HybPiper options
+Arguments for integrated tools:
+  === HybPiper ===
+  -hybpiper_m <str>     Sequence retrieval method [blast|diamond] (Default: blast)
 
-| option | Description | Default |
-|--------|-------------|---------|
-| `-hybpiper_m <blast/diamonds>` | Reads mapping methods (for protein reference sequences) | blast |
+Command example:
+  === Without putative paralogs filtering ===
+  hybsuite -NGS_dir ./NGS_dir -t ./Angiosperms353.fasta -output_dir ./ -nt 5 -process 5
+  
+  === With putative paralogs filtering ===
+  hybsuite -NGS_dir ./NGS_dir -t ./Angiosperms353.fasta -output_dir ./ -nt 5 -process 5 -seqs_min_length 100 -seqs_locus_filter 0.1
+```
 
-<br>
+## Parameters for running `hybsuite stage3`
+```
+Stage 3 Manual
+--------------------------------------------------------------------------------
+Usage: hybsuite stage3 ...
 
-### 2.3 Stage 3 options
+Mandatory arguments: -eas_dir -t -OI -output_dir
 
-- #### Options for RLWP method
-| option | Description | Default |
-|--------|-------------|---------|
-| `-RLWP_samples_threshold <str>` | Remove loci where paralog-containing samples exceed the specified threshold | 2 |
+Arguments for inputs:
+  -eas_dir <DIR>        The output directory containing HybPiper assembly sequences (generated in stage 3). (Default: <output_dir>/01-Assembled_data)
+  -paralogs_dir <DIR>   The directory containing all putative paralog sequences generated in stage 2 or by users themselves. (Default: <output_dir>/02-All_paralogs/03-Filtered_paralogs)
+  -t <FILE>             Target file for data assembly. (follows the format required in HybPiper)
 
-- #### PhyloPyPruner options
-| option | Description | Default |
-|--------|-------------|---------|
-| `-pp_prune <str>` | Number of parallel alignments | LS |
-| `-pp_min_taxa <NUM>` | The minimum number of taxa to keep the output alignments | 4 |
-| `-pp_min_support <percentage>` | Collapse nodes with less support than `<percentage>` into polytomies | 0 |
-| `-pp_trim_lb` <percentage> | Remove branches longer than `<factor>` standard deviations of all branches | 0 |
+Arguments for outputs:
+  -output_dir <DIR>     Output directory for all pipeline results (better to be consistent across all stages). (Default: None)
+  -prefix <STRING>      Prefix for output files. (Default: HybSuite)
 
-- #### ParaGone options
+General arguments:
+  === Orthology inference control ===
+  -OI <1-7|a|b|all>     Ortholog inference methods to execute: (one or more of them can be chosen)
+                        1: HRS, 2: RLWP, 3: LS, 4: MI, 5: MO, 6: RT, 7: 1to1
+                        a: PhyloPyPruner, b: ParaGone (Default: 1a)
+  
+  === Sequences and alignments filtering control ===
+  -seqs_min_length <INT>
+                        Minimum sequence bp length for filtering HRS and RLWP sequences. (Default: 0)
+                        Putative paralogs shorter than this value will be removed.
+  -aln_min_length <INT> 
+                        Minimum sequence bp length for filtering HRS and RLWP final alignments. (Default: 4)
+  -aln_locus_filter <0-1>
+                        Minimum sample coverage for final alignments. (Default: 0)
+                        Final alignments (aligned and trimmed) with sample coverage below this threshold will be removed.
+  -aln_sample_filter <0-1>
+                        Minimum locus coverage for final alignments. (Default: 0)
+                        HRS and RLWP sequences in stage 3 with sample coverage below this threshold will be removed.
 
-| option | Description | Default |
-|--------|-------------|---------|
-| `-paragone_pool <NUM>` | Number of parallel alignments | 1 |
-| `-paragone_tree <iqtree/fasttree>` | Gene tree construction method | fasttree |
-| `-paragone_treeshrink_q_value <NUM>` | TreeShrink q value | 0.05 |
-| `-paragone_cutoff_value <NUM>` | Internal branch length threshold | 0.3 |
+  === Gene tree builder control ===
+  -gene_tree <1/2>      Choose the software to construct paralogs gene trees. (1: IQ-TREE; 2: FastTree) (Default: 1) 
+  -gene_tree_bb <INT>   Choose the bootstrap value for paralogs gene trees inference. (Default: 1000)
 
-- #### MAFFT options
+  === Alignments trimming tool control ===
+  -trim_tool <1/2>      Choose the software to trim/clean alignments. (1: trimAl; 2: HMMCleaner) (Default: 1) 
 
-| option | Description | Default |
-|--------|-------------|---------|
-| `-mafft_algorithm <str>` | MAFFT algorithm `[auto/linsi]` | auto |
-| `-mafft_adjustdirection <TRUE/FALSE>` | Whether to adjust sequence directions | TRUE |
+  === Threads control ===
+  -nt <INT|AUTO>        Global thread setting. (Default: 1)
+  -nt_paragone <INT>    ParaGone threads. (Default: 1)
+  -nt_phylopypruner <INT>              
+                        PhyloPyPruner threads. (Default: 1)
+  -nt_mafft <INT>       MAFFT threads. (Default: 1)
+  -nt_amas <INT>        AMAS.py threads. (Default: 1)
+  -nt_modeltest_ng <INT>               
+                        ModelTest-NG threads. (Default: 1)
+  -nt_iqtree <INT>      IQ-TREE threads. (Default: 1)
+  -nt_fasttree <INT>    FastTree threads. (Default: 1)
 
-- #### TrimAl options
+  === Parallel control ===
+  -process <INT|all>    Number of alignments to run concurrently. (Default: 1)
+                        "all" means running all samples concurrently. (be cautious to set this option)
 
-| option | Description | Default |
-|--------|-------------|---------|
-| `-trimal_mode <str>` | trimAl mode `[automated1/strict]` | automated1 |
-| `-trimal_gapthreshold <0-1>` | Gap threshold | auto |
-| `-trimal_simthreshold <0-1>` | Similarity threshold | auto |
-| `-trimal_cons <0-100>` | Consensus threshold | auto |
+  === Heatmap control ===
+  -heatmap_color {black,blue,red,green,purple,orange,yellow,brown,pink}
+                        Color scheme for heatmap gradient. (Default: black)
 
-<br>
+Arguments for integrated tools :
+  === PhyloPyPruner ===
+  -pp_min_taxa <INT>    Minimum taxa per cluster. (Default: 4)
+  -pp_min_support <0-1> Minimum support value. (Default: 0=auto)
+  -pp_trim_lb <INT>     Trim long branches. (Default: 5)
 
-### 2.4 Stage 5 options
+  === ParaGone ===  
+  -paragone_pool <INT>  Parallel alignment tasks. (Default: 1)
+  -paragone_treeshrink_q <0-1>        
+                        TreeShrink quantile threshold (Default: 0.05)
+  -paragone_cutoff_value <FLOAT>       
+                        Branch length cutoff (Default: 0.03)
+  -paragone_minimum_taxa <INT>         
+                        Minimum taxa per alignment (Default: 4)
+  -paragone_min_tips <INT>             
+                        Minimum tips per tree (Default: 4)
+  
+  === MAFFT ===  
+  -mafft_algorithm <str>               
+                        MAFFT algorithm [auto|linsi] (Default: auto)
+  -mafft_adjustdirection <TRUE/FALSE>  
+                        Whether to adjust sequence directions (Default: TRUE)
+  -mafft_maxiterate <INT>              
+                        Maximum number of iterations for MAFFT (Default: auto)
+                        Specifies the maximum number of iterations MAFFT will perform during multiple sequence alignment. Higher iteration counts may improve alignment accuracy but will increase computation time.
+  -mafft_pair <str>                    
+                        Pairing strategy for MAFFT (Default: auto)
+                        Specifies the pairing strategy used by MAFFT during multiple sequence alignment. Options include auto, localpair, globalpair, etc. Choosing the appropriate strategy can affect the alignment results and efficiency.
+  
+  === trimAl ===
+  -trimal_mode <str>                   
+                        trimAl mode [automated1|strict|strictplus|gappyout|nogaps|noallgaps] (Default: automated1)
+  -trimal_gapthreshold <0-1>           
+                        Gap threshold (Default: 0.12)
+  -trimal_simthreshold <0-1>           
+                        Similarity threshold (Default: auto)
+  -trimal_cons <0-100>                 
+                        Consensus threshold (Default: auto)
+  -trimal_block <INT>                  
+                        Minimum block size (Default: auto)
+  -trimal_w <INT>                      
+                        Window size (Default: auto)
+  -trimal_gw <INT>                     
+                        Gap window size (Default: auto)
+  -trimal_sw <INT>                     
+                        Similarity window size (Default: auto)
+  -trimal_resoverlap <0-1>             
+                        Minimum overlap of a positions with other positions in the column. (Default: auto) 
+  -trimal_seqoverlap <0-100>           
+                        Minimum percentage of sequences without gaps in a column. (Default: auto)
+  
+  === HMMCleaner ===
+  -hmmcleaner_cost <NUM1_NUM2_NUM3_NUM4>
+                        Cost parameters that defines the low similarity segments detected by HmmCleaner. (Default: -0.15_-0.08_0.15_0.45) 
+                        Users can change each value but they have to be in increasing order. (NUM1 < NUM2 < 0 < NUM3 < NUM4)
 
-- #### IQ-TREE options
+Command example :
+  === Without alignments filtering ===
+  hybsuite stage3 -eas_dir ./01-Assembled_data -t ./Angiosperms353 -OI 1234567a -output_dir ./ -nt -process 5
+  
+  === With alignments filtering ===
+  hybsuite stage3 -eas_dir ./01-Assembled_data -t ./Angiosperms353 -OI 124567b -output_dir ./ -nt -process 5 -aln_min_length 100 -aln_locus_filter 0.1
+```
 
-| option | Description | Default |
-|--------|-------------|---------|
-| `-iqtree_bb <NUM>` | Bootstrap replicates | 1000 |
-| `-iqtree_alrt <INT>` | SH-aLRT replicates | 1000 |
-| `-iqtree_run_option <standard/undo>` | IQ-TREE run mode [standard/undo] | undo |
-| `iqtree_partition <TRUE/FALSE>` | Whether to specify the partition file for running IQ-TREE | TRUE |
-| `-iqtree_constraint_tree <tree_file>` | The pathway to the constraint tree for running IQ-TREE | - | 
+## Parameters for running `hybsuite stage4`
+```
+Stage 4 Manual
+--------------------------------------------------------------------------------
+Usage: hybsuite stage4 ...
 
-- #### RAxML options
-| option | Description | Default |
-|--------|-------------|---------|
-| `-raxml_bb <NUM>` | Bootstrap replicates | 1000 |
-| `-raxml_m` | Specify the evolution model to run RAxML | GTRGAMMA |
-| `-raxml_constraint_tree <DIR>` | The pathway to constraint tree file | - |
+Mandatory arguments: -aln_dir -OI -output_dir
 
-- #### RAxML-NG options
+Arguments for inputs:
+  -aln_dir              The directory containing different orthogroups alignments generated in stage 3. (Default: <output_dir>/06-Final_alignments)
+  -OI <1-7|a|b|all>     Alignments used by Ortholog inference methods: (one or more of them can be chosen)
+                        1: HRS, 2: RLWP, 3: LS, 4: MI, 5: MO, 6: RT, 7: 1to1
+                        a: PhyloPyPruner, b: ParaGone (Default: 1a)
 
-| option | Description | Default |
-|--------|-------------|---------|
-| `-rng_bs_trees <NUM>` | Bootstrap replicates | 1000 |
-| `-rng_force <TRUE/FALSE>` | Ignore thread warnings | FALSE |
-| `-rng_constraint_tree <DIR>` | The pathway to constraint tree file | - |
+Arguments for outputs:
+  -output_dir <DIR>     Output directory for all pipeline results (better to be consistent across all stages). (Default: None)
+  -prefix <STRING>      Prefix for output files. (Default: HybSuite)
 
-- #### wASTRAL options   
+General arguments:
+  === Orthology inference control ===
+  -OI <1-7|a|b|all>     Choose alignments generated via ortholog inference methods as input: (one or more of them can be chosen)
+                        1: HRS, 2: RLWP, 3: LS, 4: MI, 5: MO, 6: RT, 7: 1to1
+                        a: PhyloPyPruner, b: ParaGone (Default: 1a)
 
-| option | Description | Default |
-|--------|-------------|---------|
-| `-wastral_dir <DIR>` | The pathway to the `ASTER-master/bin/wastral`.<br> `ASTER-master`is the directory of the installed software wASTRAL.<br> (Install wASTRAL following this [page](https://github.com/chaoszhang/ASTER/blob/master/tutorial/wastral.md)) | 4 |
-| `-wastral_mode <1/2/3/4>` | Running mode of wASTRAL<br>`1`: hybrid weighting<br>`2`: support only<br>`3`: length only<br>`4`: unweighted | 1 |
-| `-wastral_R <NUM>` | Number of initial rounds of placements | 4 |
-| `-wastral_S <NUM>` | Number of rounds of subsampling per exploration step | 4 |
+  === Species tree builder control ===
+  -sp_tree <1-5|all>    Species tree inference method:
+                        1: IQ-TREE, 2: RAxML, 3: RAxML-NG, 4: ASTRAL-IV, 5: wASTRAL
+  
+  === Gene tree builder control ===
+  -gene_tree <1/2>      Choose the software to construct paralogs gene trees. (1: IQ-TREE; 2: FastTree) (Default: 1) 
+  -gene_tree_bb <INT>   Choose the bootstrap value for paralogs gene trees inference. (Default: 1000)
+  
+  === Threads control ===
+  -nt <INT|AUTO>        Global thread setting. (Default: 1)
+  -nt_amas <INT>        AMAS.py threads (Default: 1)
+  -nt_modeltest_ng <INT>               
+                        ModelTest-NG threads (Default: 1)
+  -nt_iqtree <INT>      IQ-TREE threads (Default: 1)
+  -nt_fasttree <INT>    FastTree threads (Default: 1)
+  -nt_raxml_ng <INT>    RAxML-NG threads (Default: 1)
+  -nt_raxml <INT>       RAxML threads (Default: 1)
+  -nt_astral4 <INT>     ASTRAL-IV threads (Default: 1)
+  -nt_wastral <INT>     wASTRAL threads (Default: 1)
 
-- #### `modified_phypartspiecharts.py` options
+  === Parallel control ===
+  -process <INT|all>    Number of alignments to run concurrently. (Default: 1)
+                        "all" means running all samples concurrently. (be cautious to set this option)
 
-| option | Description | Default |
-|--------|-------------|---------|
-| `phypartspiecharts_tree_type <cladogram/circle>` | The tree type of displaying when running `modified_phypartspiecharts.py` | cladogram |
-| `phypartspiecharts_num_mode <num>` | Control what numbers to show on branches (specify 0-2 digits)<br>0: Hide all numbers<br>1: Number of genes supporting species tree (blue)<br>2: Number of genes conflicting with species tree (red+green)<br>3: Number of genes with no signal (gray)<br>4: Proportion of supporting genes (blue/total)<br>5: Proportion of conflicting genes ((red+green)/total)<br>6: Proportion of no signal genes (gray/total)<br>7: Ratio of supporting to all signal genes (blue/(blue+red+green))<br>8: Ratio of conflicting to all signal genes ((red+green)/(blue+red+green))<br>9: Original node support values from the input tree | 12 |
+Arguments for integrated tools :
+  === IQ-TREE (cancatenated analysis)===
+  -iqtree_bb <INT>      IQ-TREE bootstrap replicates (Default: 1000)
+  -iqtree_alrt <INT>    SH-aLRT replicates (Default: 1000)
+  -iqtree_run_option <str>      
+                        IQ-TREE run mode [standard|undo] (Default: undo)
+  -iqtree_partition <TRUE/FALSE>       
+                        Whether to use partition models in IQ-TREE (Default: TRUE)
+  -iqtree_constraint_tree <Treefile>           
+                        The pathway to the constraint tree for running IQ-TREE (Default: none)
+
+  === ModelTest-NG ===
+  -run_modeltest_ng <TRUE/FALSE>       
+                        Whether to run ModelTest-NG (Default: TRUE)
+
+  === RAxML ===
+  -raxml_m <str>        RAxML model [GTRGAMMA|PROTGAMMA] (Default: GTRGAMMA)
+  -raxml_bb <INT>       RAxML bootstrap replicates (Default: 1000)
+  -raxml_constraint_tree <Treefile>              
+                        The pathway to the constraint tree for running RAxML (Default: no constraint tree)
+
+  === RAxML-NG ===
+  -rng_bs_trees <INT>   RAxML-NG bootstrap replicates (Default: 1000)
+  -rng_force <TRUE/FALSE>              
+                        Ignore thread warnings (Default: FALSE)
+  -rng_constraint_tree <Treefile>                
+                        The pathway to the constraint tree for running RAxML-NG (Default: no constraint tree)
+
+  === ASTRAL-IV ===
+  -astral_r <INT>       ASTRAL-IV rounds of search. (Default: 4)
+  -astral_s <INT>       ASTRAL-IV rounds of subsampling. (Default: 4)
+
+  === wASTRAL ===
+  -wastral_mode <1-4>   wASTRAL mode [1|2|3|4] (Default: 1)
+                        1: hybrid weighting, 2: support only, 3: length only, 4: unweighted
+  -wastral_r <INT>      wASTRAL rounds of search. (Default: 4)
+  -wastral_s <INT>      wASTRAL rounds of subsampling. (Default: 4)
+
+  === PhyPartsPieCharts & modified_phypartspiecharts ===
+  -run_phyparts <TRUE|FALSE>
+                        Enable/disable PhyParts concordance analysis and modified pie chart visualization. (Default: TRUE)
+                        Note: Requires successful completion of previous coalescent analysis.
+  -phypartspiecharts_tree_type <cladogram/circle>
+                        The tree type of displaying when running modified_phypartspiecharts.py (Default: cladogram)
+  -phypartspiecharts_num_mode <num>
+                        Control what numbers to show on branches (specify 0-2 digits) (Default: 12)
+                        0: Hide all numbers
+                        1: Number of genes supporting species tree (blue)
+                        2: Number of genes conflicting with species tree (red+green)
+                        3: Number of genes with no signal (gray)
+                        4: Proportion of supporting genes (blue/total)
+                        5: Proportion of conflicting genes ((red+green)/total)
+                        6: Proportion of no signal genes (gray/total)
+                        7: Ratio of supporting to all signal genes (blue/(blue+red+green))
+                        8: Ratio of conflicting to all signal genes ((red+green)/(blue+red+green))
+                        9: Original node support values from the input tree
+
+Command example :
+  === Run IQ-TREE ===
+  hybsuite stage4 -aln_dir ./06-Final_alignments -t ./Angiosperms353 -OI 1234567a -output_dir ./ -nt -process 5 -sp_tree 1
+  
+  === Run ASTRAL-IV ===
+  hybsuite stage4 -aln_dir ./06-Final_alignments -t ./Angiosperms353 -OI 1234567a -output_dir ./ -nt -process 5 -sp_tree 4
+
+  === Run ASTRAL-IV and PhyParts ===
+  hybsuite stage4 -aln_dir ./06-Final_alignments -t ./Angiosperms353 -OI 1234567a -output_dir ./ -nt -process 5 -sp_tree 4 -run_phyparts TRUE
+```
+
+## Parameters for running `hybsuite full_pipeline`
+```
+Usage: hybsuite full_pipeline ...
+
+Mandatory arguments: -input_list -input_data (required when including user-provided data) -t -output_dir
+
+Arguments for inputs:
+  -input_list <FILE>    The file listing input sample names and corresponding data types. (Default: None)
+  -input_data <DIR>     The directory containing all input data (required when the inputs include your own data / pre-assembled data). (Default: None).
+
+Arguments for outputs:
+  -output_dir <DIR>     The output directory for all pipeline results. (Default: None)
+  -NGS_dir <DIR>        The output directory containing raw and cleaned reads files (see GitHub documentation).
+                        Notes: Pre-existing cleaned reads will skip reads trimming steps.
+  -eas_dir <DIR>        The output directory containing HybPiper assembly sequences. (Default: <output_dir>/01-Assembled_data)
+                        Note: Pre-existing data in this directory will skip redundant assembly steps.
+  -prefix <STRING>      Prefix for output files. (Default: HybSuite)
+
+General arguments:
+  === Public raw reads downloading control (Stage 1) ===
+  -rm_sra <TRUE/FALSE>  Whether to remove SRA files after conversion. (Default: TRUE)
+  -download_format <fastq|fastq_gz>
+                        Downloaded data format. (Default: fastq_gz)
+
+  === Putative paralogs filtering control (Stage 2) ===
+  -seqs_min_length <INT>         
+                        Minimum sequence length for filtered paralogs. (Default: 0)
+                        Putative paralogs shorter than this value will be filtered.             
+  -seqs_mean_length_ratio <0-1>    
+                        Minimum sequence length ratio relative to the mean value per locus for putative paralogs. (Default: 0)
+                        Putative paralogs shorter than this percentage of the maximum length will be filtered.
+  -seqs_max_length_ratio <0-1>              
+                        Minimum length ratio relative to the longest value per locus for putative paralogs. (Default: 0)
+                        Putative paralogs shorter than this percentage of the maximum length will be filtered.
+  -seqs_locus_filter <0-1>           
+                        Minimum sample coverage for putative paralogs. (Default: 0)
+                        For all putative paralogs in stage 2, HRS and RLWP sequences in stage 3, loci lower than this sample coverage will be filtered.
+  -seqs_sample_filter <0-1>            
+                        Minimum locus coverage for putative paralogs. (Default: 0)
+                        For all putative paralogs in stage 2, taxa (samples) with lower than this locus coverage will be filtered.
+  
+  -heatmap_color {black,blue,red,green,purple,orange,yellow,brown,pink}
+                        Color scheme for heatmap gradient (Default: black)
+
+  === Heatmap control (Stage 2&3) ===
+  -heatmap_color {black,blue,red,green,purple,orange,yellow,brown,pink}
+                        Color scheme for heatmap gradient. (Default: black)
+
+  === Orthology inference control (Stage 3) ===
+  -OI <1-7|a|b|all>     Ortholog inference methods to execute: (one or more of them can be chosen)
+                        1: HRS, 2: RLWP, 3: LS, 4: MI, 5: MO, 6: RT, 7: 1to1
+                        a: PhyloPyPruner, b: ParaGone (Default: 1a)
+  
+  === Sequences and alignments filtering control (Stage 3) ===
+  -seqs_min_length <INT>
+                        Minimum sequence bp length for filtering HRS and RLWP sequences. (Default: 0)
+                        Putative paralogs shorter than this value will be removed.
+  -aln_min_length <INT> 
+                        Minimum sequence bp length for filtering HRS and RLWP final alignments. (Default: 4)
+  -aln_locus_filter <0-1>
+                        Minimum sample coverage for final alignments. (Default: 0)
+                        Final alignments (aligned and trimmed) with sample coverage below this threshold will be removed.
+  -aln_sample_filter <0-1>
+                        Minimum locus coverage for final alignments. (Default: 0)
+                        HRS and RLWP sequences in stage 3 with sample coverage below this threshold will be removed.
+
+  === Alignments trimming tool control (Stage 3) ===
+  -trim_tool <1/2>      Choose the software to trim/clean alignments. (1: trimAl; 2: HMMCleaner) (Default: 1)
+  
+  === Gene trees builder control (Stage 3&4) ===
+  -gene_tree <1/2>      Choose the software to construct paralogs gene trees. (1: IQ-TREE; 2: FastTree) (Default: 1) 
+  -gene_tree_bb <INT>   Choose the bootstrap value for paralogs gene trees inference. (Default: 1000)
+
+  === Species tree builder control (Stage 4) ===
+  -sp_tree <1-5|all>    Species tree inference method:
+                        1: IQ-TREE, 2: RAxML, 3: RAxML-NG, 4: ASTRAL-IV, 5: wASTRAL
+  
+  === Threads Control ===
+  -nt <INT|AUTO>        Global thread setting. (Default: 1)
+  -nt_fasterq_dump <INT>               
+                        fasterq-dump threads. (Default: 1)
+  -nt_pigz <INT>        pigz compression threads. (Default: 1)
+  -nt_trimmomatic <INT> Trimmomatic threads. (Default: 1)
+  -nt_hybpiper <INT>    HybPiper threads (Default: 1)
+  -nt_paragone <INT>    ParaGone threads. (Default: 1)
+  -nt_phylopypruner <INT>              
+                        PhyloPyPruner threads. (Default: 1)
+  -nt_mafft <INT>       MAFFT threads. (Default: 1)
+  -nt_amas <INT>        AMAS.py threads. (Default: 1)
+  -nt_modeltest_ng <INT>               
+                        ModelTest-NG threads. (Default: 1)
+  -nt_iqtree <INT>      IQ-TREE threads. (Default: 1)
+  -nt_fasttree <INT>    FastTree threads. (Default: 1)
+  -nt_modeltest_ng <INT>               
+                        ModelTest-NG threads (Default: 1)
+  -nt_raxml_ng <INT>    RAxML-NG threads (Default: 1)
+  -nt_raxml <INT>       RAxML threads (Default: 1)
+  -nt_astral4 <INT>     ASTRAL-IV threads (Default: 1)
+  -nt_wastral <INT>     wASTRAL threads (Default: 1)
+
+  === Parallel Control ===
+  -process <INT|all>    Number of alignments to run concurrently. (Default: 1)
+                        "all" means running all samples concurrently. (be cautious to set this option)
+
+  === Logfile Control ===
+  -log_mode <simple|cmd|full>
+                        The output mode of hybsuite logfile. (Default: cmd)
+
+Arguments for integrated tools :
+  === SRAToolkit (Stage 1) ===
+  -sra_maxsize <NUM>    The maximum size of sra files to download. (Default: 20GB)
+
+  === Trimmomatic (Stage 1) ===
+  -trimmomatic_leading_quality <3-40>
+                        Leading base quality cutoff. (Default: 3)
+  -trimmomatic_trailing_quality <3-40> 
+                        Trailing base quality cutoff. (Default: 3)
+  -trimmomatic_min_length <36-100>
+                        Minimum read length. (Default: 36)
+  -trimmomatic_sliding_window_s <4-10> 
+                        Sliding window size. (Default: 4)
+  -trimmomatic_sliding_window_q <15-30>
+                        Window average quality. (Default: 15)
+
+  === HybPiper (Stage 2) ===
+  -hybpiper_m <str>     Sequence retrieval method [blast|diamond] (Default: blast)
+
+  === PhyloPyPruner (Stage 3) ===
+  -pp_min_taxa <INT>    Minimum taxa per cluster. (Default: 4)
+  -pp_min_support <0-1> Minimum support value. (Default: 0=auto)
+  -pp_trim_lb <INT>     Trim long branches. (Default: 5)
+
+  === ParaGone (Stage 3) ===  
+  -paragone_pool <INT>  Parallel alignment tasks. (Default: 1)
+  -paragone_treeshrink_q <0-1>        
+                        TreeShrink quantile threshold (Default: 0.05)
+  -paragone_cutoff_value <FLOAT>       
+                        Branch length cutoff (Default: 0.03)
+  -paragone_minimum_taxa <INT>         
+                        Minimum taxa per alignment (Default: 4)
+  -paragone_min_tips <INT>             
+                        Minimum tips per tree (Default: 4)
+  
+  === MAFFT (Stage 3) ===  
+  -mafft_algorithm <str>               
+                        MAFFT algorithm [auto|linsi] (Default: auto)
+  -mafft_adjustdirection <TRUE/FALSE>  
+                        Whether to adjust sequence directions (Default: TRUE)
+  -mafft_maxiterate <INT>              
+                        Maximum number of iterations for MAFFT (Default: auto)
+                        Specifies the maximum number of iterations MAFFT will perform during multiple sequence alignment. Higher iteration counts may improve alignment accuracy but will increase computation time.
+  -mafft_pair <str>                    
+                        Pairing strategy for MAFFT (Default: auto)
+                        Specifies the pairing strategy used by MAFFT during multiple sequence alignment. Options include auto, localpair, globalpair, etc. Choosing the appropriate strategy can affect the alignment results and efficiency.
+  
+  === trimAl (Stage 3) ===
+  -trimal_mode <str>                   
+                        trimAl mode [automated1|strict|strictplus|gappyout|nogaps|noallgaps] (Default: automated1)
+  -trimal_gapthreshold <0-1>           
+                        Gap threshold (Default: 0.12)
+  -trimal_simthreshold <0-1>           
+                        Similarity threshold (Default: auto)
+  -trimal_cons <0-100>                 
+                        Consensus threshold (Default: auto)
+  -trimal_block <INT>                  
+                        Minimum block size (Default: auto)
+  -trimal_w <INT>                      
+                        Window size (Default: auto)
+  -trimal_gw <INT>                     
+                        Gap window size (Default: auto)
+  -trimal_sw <INT>                     
+                        Similarity window size (Default: auto)
+  -trimal_resoverlap <0-1>             
+                        Minimum overlap of a positions with other positions in the column. (Default: auto) 
+  -trimal_seqoverlap <0-100>           
+                        Minimum percentage of sequences without gaps in a column. (Default: auto)
+  
+  === HMMCleaner (Stage 3) ===
+  -hmmcleaner_cost <NUM1_NUM2_NUM3_NUM4>
+                        Cost parameters that defines the low similarity segments detected by HmmCleaner. (Default: -0.15_-0.08_0.15_0.45) 
+                        Users can change each value but they have to be in increasing order. (NUM1 < NUM2 < 0 < NUM3 < NUM4)
+  
+  === IQ-TREE (Stage 4) ===
+  -iqtree_bb <INT>      IQ-TREE bootstrap replicates (Default: 1000)
+  -iqtree_alrt <INT>    SH-aLRT replicates (Default: 1000)
+  -iqtree_run_option <str>      
+                        IQ-TREE run mode [standard|undo] (Default: undo)
+  -iqtree_partition <TRUE/FALSE>       
+                        Whether to use partition models in IQ-TREE (Default: TRUE)
+  -iqtree_constraint_tree <Treefile>           
+                        The pathway to the constraint tree for running IQ-TREE (Default: none)
+
+  === ModelTest-NG (Stage 4) ===
+  -run_modeltest_ng <TRUE/FALSE>       
+                        Whether to run ModelTest-NG (Default: TRUE)
+
+  === RAxML (Stage 4) ===
+  -raxml_m <str>        RAxML model [GTRGAMMA|PROTGAMMA] (Default: GTRGAMMA)
+  -raxml_bb <INT>       RAxML bootstrap replicates (Default: 1000)
+  -raxml_constraint_tree <Treefile>              
+                        The pathway to the constraint tree for running RAxML (Default: no constraint tree)
+
+  === RAxML-NG (Stage 4) ===
+  -rng_bs_trees <INT>   RAxML-NG bootstrap replicates (Default: 1000)
+  -rng_force <TRUE/FALSE>              
+                        Ignore thread warnings (Default: FALSE)
+  -rng_constraint_tree <Treefile>                
+                        The pathway to the constraint tree for running RAxML-NG (Default: no constraint tree)
+
+  === ASTRAL-IV (Stage 4) ===
+  -astral_r <INT>       ASTRAL-IV rounds of search. (Default: 4)
+  -astral_s <INT>       ASTRAL-IV rounds of subsampling. (Default: 4)
+
+  === wASTRAL (Stage 4) ===
+  -wastral_mode <1-4>   wASTRAL mode [1|2|3|4] (Default: 1)
+                        1: hybrid weighting, 2: support only, 3: length only, 4: unweighted
+  -wastral_r <INT>      wASTRAL rounds of search. (Default: 4)
+  -wastral_s <INT>      wASTRAL rounds of subsampling. (Default: 4)
+
+  === PhyPartsPieCharts & modified_phypartspiecharts (Stage 4) ===
+  -run_phyparts <TRUE|FALSE>
+                        Enable/disable PhyParts concordance analysis and modified pie chart visualization. (Default: TRUE)
+                        Note: Requires successful completion of previous coalescent analysis.
+  -phypartspiecharts_tree_type <cladogram/circle>
+                        The tree type of displaying when running modified_phypartspiecharts.py (Default: cladogram)
+  -phypartspiecharts_num_mode <num>
+                        Control what numbers to show on branches (specify 0-2 digits) (Default: 12)
+                        0: Hide all numbers
+                        1: Number of genes supporting species tree (blue)
+                        2: Number of genes conflicting with species tree (red+green)
+                        3: Number of genes with no signal (gray)
+                        4: Proportion of supporting genes (blue/total)
+                        5: Proportion of conflicting genes ((red+green)/total)
+                        6: Proportion of no signal genes (gray/total)
+                        7: Ratio of supporting to all signal genes (blue/(blue+red+green))
+                        8: Ratio of conflicting to all signal genes ((red+green)/(blue+red+green))
+                        9: Original node support values from the input tree
+
+Command example :
+  === Run the full pipeline with all paralog-handling methods and all species trees inference approaches ===
+  hybsuite full_pipeline \
+  -input_list ./Input_list.txt \
+  -input_data ./Input_data \
+  -t Angiosperms353.fasta \
+  -OI 1234567 \
+  -sp_tree 12345 \
+  -output_dir ./ \
+  -nt 5 -process 5
+  
+  === Run the full pipeline with only tree-based orthology inference methods (MO/MI/RT/1to1) in ParaGone and ASTRAL-IV ===
+  hybsuite full_pipeline \
+  -input_list ./Input_list.txt \
+  -input_data ./Input_data \
+  -t Angiosperms353.fasta \
+  -OI 4567b \
+  -sp_tree 4 \
+  -output_dir ./ \
+  -nt 5 -process 5
+```
 
 
