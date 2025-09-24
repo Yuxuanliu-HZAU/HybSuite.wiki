@@ -21,7 +21,9 @@ Stage 1 Manual
 --------------------------------------------------------------------------------
 Usage: hybsuite stage1 ...
 
-Mandatory arguments: -input_list -input_data (required when including user-provided data) -NGS_dir -output_dir
+Mandatory arguments: -input_list -input_data (required when including user-provided data) -output_dir
+
+Essential arguments: -sra_maxsize -NGS_dir -nt -process
 
 Arguments for inputs:
   -input_list <FILE>    The file listing input sample names and corresponding data types. (Default: None)
@@ -29,7 +31,7 @@ Arguments for inputs:
 
 Arguments for outputs:
   -output_dir <DIR>     The output directory for all pipeline results (better to be consistent across all stages). (Default: None)
-  -NGS_dir <DIR>        The output directory containing raw and cleaned reads files (see GitHub documentation).
+  -NGS_dir <DIR>        The output directory containing raw and cleaned reads files (Default: <output_dir>/NGS_dataset).
                         Notes: Pre-existing cleaned reads will skip reads trimming steps.
 
 General arguments:
@@ -83,9 +85,12 @@ Stage 2 Manual
 --------------------------------------------------------------------------------
 Usage: hybsuite stage2 ...
 
-Mandatory arguments: -NGS_dir -t -output_dir
+Mandatory arguments: -input_list -NGS_dir -t -output_dir
+
+Essential arguments: -eas_dir -seqs_min_length -seqs_locus_filter -nt -process
 
 Arguments for inputs:
+  -input_list <FILE>    The file listing input sample names and corresponding data types used in stage 1. (Default: None)
   -NGS_dir <DIR>        The directory containing NGS raw and cleaned reads files (generated in stage 1). (Default: ./NGS_dir)
   -t <FILE>             Target file for data assembly. (follows the format required in HybPiper)
 
@@ -145,11 +150,15 @@ Stage 3 Manual
 --------------------------------------------------------------------------------
 Usage: hybsuite stage3 ...
 
-Mandatory arguments: -eas_dir -t -OI -output_dir
+Mandatory arguments: -input_list -eas_dir -paralogs_dir -t -output_dir
+
+Essential arguments: -PH -prefix -run_phyparts -aln_locus_filter -nt -process
 
 Arguments for inputs:
+  -input_list <FILE>    The file listing input sample names and corresponding data types used in stage 1&2. (Default: None)
   -eas_dir <DIR>        The output directory containing HybPiper assembly sequences (generated in stage 3). (Default: <output_dir>/01-Assembled_data)
-  -paralogs_dir <DIR>   The directory containing all putative paralog sequences generated in stage 2 or by users themselves. (Default: <output_dir>/02-All_paralogs/03-Filtered_paralogs)
+  -paralogs_dir <DIR>   The directory containing all putative paralog sequences generated in stage 2 or by users themselves. (Default: None)
+                        It's advisable to set this parameter as '<output_dir>/02-All_paralogs/03-Filtered_paralogs'.
   -t <FILE>             Target file for data assembly. (follows the format required in HybPiper)
 
 Arguments for outputs:
@@ -157,15 +166,15 @@ Arguments for outputs:
   -prefix <STRING>      Prefix for output files. (Default: HybSuite)
 
 General arguments:
-  === Orthology inference control ===
-  -OI <1-7|a|b|all>     Ortholog inference methods to execute: (one or more of them can be chosen)
+  === Paralogs handling control ===
+  -PH <1-7|a|b|all>     Paralogs handling methods to execute: (one or more of them can be chosen)
                         1: HRS, 2: RLWP, 3: LS, 4: MI, 5: MO, 6: RT, 7: 1to1
                         a: PhyloPyPruner, b: ParaGone (Default: 1a)
   
   === Sequences and alignments filtering control ===
   -seqs_min_length <INT>
                         Minimum sequence bp length for filtering HRS and RLWP sequences. (Default: 0)
-                        Putative paralogs shorter than this value will be removed.
+                        HRS and RLWP sequences shorter than this value will be removed.
   -aln_min_length <INT> 
                         Minimum sequence bp length for filtering HRS and RLWP final alignments. (Default: 4)
   -aln_locus_filter <0-1>
@@ -173,7 +182,7 @@ General arguments:
                         Final alignments (aligned and trimmed) with sample coverage below this threshold will be removed.
   -aln_sample_filter <0-1>
                         Minimum locus coverage for final alignments. (Default: 0)
-                        HRS and RLWP sequences in stage 3 with sample coverage below this threshold will be removed.
+                        Final alignments (aligned and trimmed) with sample coverage below this threshold will be removed.
 
   === Gene tree builder control ===
   -gene_tree <1/2>      Choose the software to construct paralogs gene trees. (1: IQ-TREE; 2: FastTree) (Default: 1) 
@@ -260,10 +269,10 @@ Arguments for integrated tools :
 
 Command example :
   === Without alignments filtering ===
-  hybsuite stage3 -eas_dir ./01-Assembled_data -t ./Angiosperms353 -OI 1234567a -output_dir ./ -nt -process 5
+  hybsuite stage3 -eas_dir ./01-Assembled_data -paralogs_dir ./02-All_paralogs/03-Filtered_paralogs -t ./Angiosperms353 -OI 1234567a -output_dir ./ -nt -process 5
   
   === With alignments filtering ===
-  hybsuite stage3 -eas_dir ./01-Assembled_data -t ./Angiosperms353 -OI 124567b -output_dir ./ -nt -process 5 -aln_min_length 100 -aln_locus_filter 0.1
+  hybsuite stage3 -eas_dir ./01-Assembled_data -paralogs_dir ./02-All_paralogs/03-Filtered_paralogs -t ./Angiosperms353 -OI 124567b -output_dir ./ -nt -process 5 -aln_min_length 100 -aln_locus_filter 0.1
 ```
 
 ## Parameters for running `hybsuite stage4`
@@ -272,11 +281,15 @@ Stage 4 Manual
 --------------------------------------------------------------------------------
 Usage: hybsuite stage4 ...
 
-Mandatory arguments: -aln_dir -OI -output_dir
+Mandatory arguments: -input_list -aln_dir -output_dir
+
+Essential arguments: -PH -sp_tree -prefix -run_phyparts -nt -process
 
 Arguments for inputs:
+  -input_list <FILE>    The file listing input sample names and corresponding data types used in stage 1&2. (Default: None)
   -aln_dir              The directory containing different orthogroups alignments generated in stage 3. (Default: <output_dir>/06-Final_alignments)
-  -OI <1-7|a|b|all>     Alignments used by Ortholog inference methods: (one or more of them can be chosen)
+                        It's advisable to set this parameter as '<output_dir>/06-Final_alignments'.
+  -PH <1-7|a|b|all>     Alignments used by Paralogs handling methods: (one or more of them can be chosen)
                         1: HRS, 2: RLWP, 3: LS, 4: MI, 5: MO, 6: RT, 7: 1to1
                         a: PhyloPyPruner, b: ParaGone (Default: 1a)
 
@@ -286,8 +299,8 @@ Arguments for outputs:
 
 General arguments:
   === Orthology inference control ===
-  -OI <1-7|a|b|all>     Choose alignments generated via ortholog inference methods as input: (one or more of them can be chosen)
-                        1: HRS, 2: RLWP, 3: LS, 4: MI, 5: MO, 6: RT, 7: 1to1
+  -PH <1-7|a|b|all>     Choose alignments generated via paralogs handling methods as input:
+                        1: HRS, 2: RLWP, 3: LS, 4: MI, 5: MO, 6: RT, 7: 1to1 (one or more of them can be chosen)
                         a: PhyloPyPruner, b: ParaGone (Default: 1a)
 
   === Species tree builder control ===
@@ -298,6 +311,11 @@ General arguments:
   -gene_tree <1/2>      Choose the software to construct paralogs gene trees. (1: IQ-TREE; 2: FastTree) (Default: 1) 
   -gene_tree_bb <INT>   Choose the bootstrap value for paralogs gene trees inference. (Default: 1000)
   
+  === Gene trees collapse threshold ===
+  -collapse_threshold <VALUE>
+                        Specify the minimum support value threshold for internal nodes in gene trees. (Default: 0)
+                        Nodes with support values ≤ this threshold will be collapsed into polytomies.
+
   === Threads control ===
   -nt <INT|AUTO>        Global thread setting. (Default: 1)
   -nt_amas <INT>        AMAS.py threads (Default: 1)
@@ -309,9 +327,10 @@ General arguments:
   -nt_raxml <INT>       RAxML threads (Default: 1)
   -nt_astral4 <INT>     ASTRAL-IV threads (Default: 1)
   -nt_wastral <INT>     wASTRAL threads (Default: 1)
+  -nt_astral_pro <INT>  ASTRAL-Pro3 threads (Default: 1)
 
   === Parallel control ===
-  -process <INT|all>    Number of gene trees inference to run concurrently. (Default: 1)
+  -process <INT|all>    Number of gene trees inference in coalescent analysis to run concurrently. (Default: 1)
                         "all" means running all samples concurrently. (be cautious to set this option)
 
 Arguments for integrated tools :
@@ -352,6 +371,10 @@ Arguments for integrated tools :
   -wastral_r <INT>      wASTRAL rounds of search. (Default: 4)
   -wastral_s <INT>      wASTRAL rounds of subsampling. (Default: 4)
 
+  === ASTRAL-Pro ===
+  -astral_pro_r <INT>   ASTRAL-Pro rounds of search. (Default: 4)
+  -astral_pro_s <INT>   ASTRAL-Pro rounds of subsampling. (Default: 4)
+
   === PhyPartsPieCharts & modified_phypartspiecharts ===
   -run_phyparts <TRUE|FALSE>
                         Enable/disable PhyParts concordance analysis and modified pie chart visualization. (Default: TRUE)
@@ -378,19 +401,24 @@ Command example :
   === Run ASTRAL-IV ===
   hybsuite stage4 -aln_dir ./06-Final_alignments -t ./Angiosperms353 -OI 1234567a -output_dir ./ -nt -process 5 -sp_tree 4
 
-  === Run ASTRAL-IV and PhyParts ===
+  === Run ASTRAL-IV, ASTRAL-Pro (only for included paralogs) and PhyParts ===
   hybsuite stage4 -aln_dir ./06-Final_alignments -t ./Angiosperms353 -OI 1234567a -output_dir ./ -nt -process 5 -sp_tree 4 -run_phyparts TRUE
 ```
 
 ## Parameters for running `hybsuite full_pipeline`
 ```
+HybSuite full pipeline Manual
+--------------------------------------------------------------------------------
 Usage: hybsuite full_pipeline ...
 
 Mandatory arguments: -input_list -input_data (required when including user-provided data) -t -output_dir
 
+Essential arguments: -PH -sp_tree -seqs_min_length -aln_locus_filter -prefix -prefix -nt -process
+
 Arguments for inputs:
   -input_list <FILE>    The file listing input sample names and corresponding data types. (Default: None)
   -input_data <DIR>     The directory containing all input data (required when the inputs include your own data / pre-assembled data). (Default: None).
+  -t <FILE>             Target file for data assembly. (follows the format required in HybPiper)
 
 Arguments for outputs:
   -output_dir <DIR>     The output directory for all pipeline results. (Default: None)
@@ -422,23 +450,20 @@ General arguments:
   -seqs_sample_filter <0-1>            
                         Minimum locus coverage for putative paralogs. (Default: 0)
                         For all putative paralogs in stage 2, taxa (samples) with lower than this locus coverage will be filtered.
-  
-  -heatmap_color {black,blue,red,green,purple,orange,yellow,brown,pink}
-                        Color scheme for heatmap gradient (Default: black)
 
   === Heatmap control (Stage 2&3) ===
   -heatmap_color {black,blue,red,green,purple,orange,yellow,brown,pink}
                         Color scheme for heatmap gradient. (Default: black)
 
-  === Orthology inference control (Stage 3) ===
-  -OI <1-7|a|b|all>     Ortholog inference methods to execute: (one or more of them can be chosen)
+  === Paralogs handling control (Stage 3) ===
+  -PH <1-7|a|b|all>     Paralogs handling methods to execute: (one or more of them can be chosen)
                         1: HRS, 2: RLWP, 3: LS, 4: MI, 5: MO, 6: RT, 7: 1to1
                         a: PhyloPyPruner, b: ParaGone (Default: 1a)
   
   === Sequences and alignments filtering control (Stage 3) ===
   -seqs_min_length <INT>
                         Minimum sequence bp length for filtering HRS and RLWP sequences. (Default: 0)
-                        Putative paralogs shorter than this value will be removed.
+                        HRS and RLWP sequences shorter than this value will be removed.
   -aln_min_length <INT> 
                         Minimum sequence bp length for filtering HRS and RLWP final alignments. (Default: 4)
   -aln_locus_filter <0-1>
@@ -446,7 +471,7 @@ General arguments:
                         Final alignments (aligned and trimmed) with sample coverage below this threshold will be removed.
   -aln_sample_filter <0-1>
                         Minimum locus coverage for final alignments. (Default: 0)
-                        HRS and RLWP sequences in stage 3 with sample coverage below this threshold will be removed.
+                        Final alignments (aligned and trimmed) with sample coverage below this threshold will be removed.
 
   === Alignments trimming tool control (Stage 3) ===
   -trim_tool <1/2>      Choose the software to trim/clean alignments. (1: trimAl; 2: HMMCleaner) (Default: 1)
@@ -456,8 +481,13 @@ General arguments:
   -gene_tree_bb <INT>   Choose the bootstrap value for paralogs gene trees inference. (Default: 1000)
 
   === Species tree builder control (Stage 4) ===
-  -sp_tree <1-5|all>    Species tree inference method:
-                        1: IQ-TREE, 2: RAxML, 3: RAxML-NG, 4: ASTRAL-IV, 5: wASTRAL
+  -sp_tree <1-5|all>    Species tree inference method: (Default: 1)
+                        1: IQ-TREE, 2: RAxML, 3: RAxML-NG, 4: ASTRAL-IV, 5: wASTRAL, 6: ASTRAL-Pro
+  
+  === Gene trees collapse threshold ===
+  -collapse_threshold <VALUE>
+                        Specify the minimum support value threshold for internal nodes in gene trees. (Default: 0)
+                        Nodes with support values ≤ this threshold will be collapsed into polytomies.
   
   === Threads Control ===
   -nt <INT|AUTO>        Global thread setting. (Default: 1)
@@ -481,6 +511,7 @@ General arguments:
   -nt_raxml <INT>       RAxML threads (Default: 1)
   -nt_astral4 <INT>     ASTRAL-IV threads (Default: 1)
   -nt_wastral <INT>     wASTRAL threads (Default: 1)
+  -nt_astral_pro <INT>  ASTRAL-Pro3 threads (Default: 1)
 
   === Parallel Control ===
   -process <INT|all>    Number of subprocess to run concurrently. (Default: 1)
@@ -605,6 +636,10 @@ Arguments for integrated tools :
                         1: hybrid weighting, 2: support only, 3: length only, 4: unweighted
   -wastral_r <INT>      wASTRAL rounds of search. (Default: 4)
   -wastral_s <INT>      wASTRAL rounds of subsampling. (Default: 4)
+
+  === ASTRAL-Pro ===
+  -astral_pro_r <INT>   ASTRAL-Pro rounds of search. (Default: 4)
+  -astral_pro_s <INT>   ASTRAL-Pro rounds of subsampling. (Default: 4)
 
   === PhyPartsPieCharts & modified_phypartspiecharts (Stage 4) ===
   -run_phyparts <TRUE|FALSE>
