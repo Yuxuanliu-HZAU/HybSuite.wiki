@@ -108,10 +108,10 @@ bash HybSuite.sh -h
 * [HybPiper](https://github.com/mossmatters/HybPiper)>=2.2.0
 * [ParaGone](https://github.com/chrisjackson-pellicle/ParaGone)=1.1.1
 * [Newick_Utilities](https://github.com/tjunier/newick_utils)
-* [MAFFT](https://github.com/GSLBiotech/mafft)  
-* [TrimAl](https://github.com/inab/trimal)
+* [MAFFT](https://github.com/GSLBiotech/mafft)>=7.5  
+* [trimAl](https://github.com/inab/trimal)
 * [ModelTest-NG](https://github.com/ddarriba/modeltest)
-* [IQ-TREE](http://trimal.cgenomics.org/)
+* [IQ-TREE](http://trimal.cgenomics.org/)>=3.0.1
 * [RAxML](https://github.com/stamatak/standard-RAxML)  
 * [RAxML-NG](https://github.com/amkozlov/raxml-ng)
 * [ASTER](https://github.com/chaoszhang/ASTER)
