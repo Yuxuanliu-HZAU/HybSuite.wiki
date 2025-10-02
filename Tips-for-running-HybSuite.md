@@ -15,7 +15,7 @@ To include additional sequences in your dataset, record the sample names in the 
 **a. Sources of pre-assembled sequences:**    
 > [!TIP]
 > Two ways can be applied to obtain pre-assembled sequences:     
-> (1) running third-party software like [aTRAM](https://github.com/juliema/aTRAM), [HybPhyloMaker](https://github.com/tomas-fer/HybPhyloMaker) and [PHYLUCE](https://github.com/faircloth-lab/phyluce)    
+> (1) running third-party software like [CAPTUS](https://github.com/edgardomortiz/Captus), [HybPhyloMaker](https://github.com/tomas-fer/HybPhyloMaker) and [PHYLUCE](https://github.com/faircloth-lab/phyluce)    
 > (2) downloading data from external databases such as like [PAFTOL](https://www.kew.org/science/our-science/projects/plant-and-fungal-trees-of-life) or [NCBI](https://www.ncbi.nlm.nih.gov/)    
   
 **b. File naming:**     
