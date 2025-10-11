@@ -87,7 +87,7 @@ Usage: hybsuite stage2 ...
 
 Mandatory arguments: -input_list -NGS_dir -t -output_dir
 
-Essential arguments: -eas_dir -seqs_min_length -seqs_locus_filter -nt -process
+Essential arguments: -eas_dir -seqs_min_length -seqs_min_sample_coverage -nt -process
 
 Arguments for inputs:
   -input_list <FILE>    The file listing input sample names and corresponding data types used in stage 1. (Default: None)
@@ -111,10 +111,10 @@ General arguments:
   -seqs_max_length_ratio <0-1>              
                         Minimum length ratio relative to the longest value per locus for putative paralogs. (Default: 0)
                         Putative paralogs shorter than this percentage of the maximum length will be filtered.
-  -seqs_locus_filter <0-1>           
+  -seqs_min_sample_coverage <0-1>           
                         Minimum sample coverage for putative paralogs. (Default: 0)
                         For all putative paralogs in stage 2, HRS and RLWP sequences in stage 3, loci lower than this sample coverage will be filtered.
-  -seqs_sample_filter <0-1>            
+  -seqs_min_locus_coverage <0-1>            
                         Minimum locus coverage for putative paralogs. (Default: 0)
                         For all putative paralogs in stage 2, taxa (samples) with lower than this locus coverage will be filtered.
   
@@ -146,7 +146,7 @@ Command example:
   hybsuite stage2 -NGS_dir ./NGS_dir -t ./Angiosperms353.fasta -output_dir ./ -nt 5 -process 5
   
   === With putative filtering paralogs ===
-  hybsuite stage2 -NGS_dir ./NGS_dir -t ./Angiosperms353.fasta -output_dir ./ -nt 5 -process 5 -seqs_min_length 100 -seqs_locus_filter 0.1
+  hybsuite stage2 -NGS_dir ./NGS_dir -t ./Angiosperms353.fasta -output_dir ./ -nt 5 -process 5 -seqs_min_length 100 -seqs_min_sample_coverage 0.1
 ```
 
 ## Parameters for running `hybsuite stage3`
@@ -505,10 +505,10 @@ General arguments:
   -seqs_max_length_ratio <0-1>              
                         Minimum length ratio relative to the longest value per locus for putative paralogs. (Default: 0)
                         Putative paralogs shorter than this percentage of the maximum length will be filtered.
-  -seqs_locus_filter <0-1>           
+  -seqs_min_sample_coverage <0-1>           
                         Minimum sample coverage for putative paralogs. (Default: 0)
                         For all putative paralogs in stage 2, HRS and RLWP sequences in stage 3, loci lower than this sample coverage will be filtered.
-  -seqs_sample_filter <0-1>            
+  -seqs_min_locus_coverage <0-1>            
                         Minimum locus coverage for putative paralogs. (Default: 0)
                         For all putative paralogs in stage 2, taxa (samples) with lower than this locus coverage will be filtered.
 
