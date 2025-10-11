@@ -221,7 +221,7 @@ The following parameters must be specified when running `hybsuite stage1` (failu
 
 - **`-input_list`**: Specify the sample list file (as described in the section [(1) The sample list file](#1-the-sample-list-file-specified-by--input_list-or--i))
 - **`-output_dir`**: Specify the directory for storing HybSuite comprehensive output files. It is better to set this option as the same directory for convenience when you execute other stages later (still OK if you set the different ones when running other stages).
-> `-input_data` is required only when including user-provided raw reads or pre-assembled sequences.
+- **`-input_data`**: Specify the directory including all user-provided rae reads and pre-assembled sequences (no need to specify this option if the sample names of user-provided raw reads and pre-assembled sequences are not included in the sample list file).
 
 **Essential parameters:**
 
