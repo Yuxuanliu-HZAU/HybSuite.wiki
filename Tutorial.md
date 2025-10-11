@@ -97,7 +97,7 @@ Taxon6	B
 ```
 
 ### Outgroup Specification
-Required for stages 4–5 (orthology inference & trees inference):
+Required for stages 3-4 (orthology inference & trees inference):
 
 Add row 3 to your sample list: Mark outgroups with chracters `Outgroup` (tab-separated).
 Example (Outgroup = Taxon5):
@@ -198,58 +198,57 @@ After completing the pipeline, retrieve key output files:
 ```bash
 hybsuite retrieve_results -i <output_dir> -o <results_dir>
 ```
-This subcommand collects all final trees, alignments, and summary statistics for convenient downstream analysis.
+This subcommand collects all final trees and summary statistics from the HybSuite comprehensive output directory.
 
 > [!TIP]
-> Use `hybsuite <subcommand> --help` to view detailed parameters for each subcommand.
+> Use `hybsuite <subcommand> --help` or refer to the [Full pipeline parameters](https://github.com/Yuxuanliu-HZAU/HybSuite/wiki/Full-pipeline-parameters) to view detailed parameters for each subcommand.
 ---
 ## 3. Configure your parameters
 
 This section guides you through running each stage sequentially and how to configure related parameters.
 
-> [!NOTE]
-> For comprehensive parameter lists, use `hybsuite <subcommand> --help` or refer to the [detailed parameters documentation](link-to-parameters-page).
+Suppose you have prepared all the required input files including [**the sample list file**](#1-the-sample-list-file-specified-by--input_list-or--i), [**the directory containing user-provided sequence files**](#2-the-directory-containing-sequence-files-specified-by--input_data), and [**the target sequence file**](#3-the-target-sequence-file) in the correct formats described above, then you can keep forward and run each stage sequentially or the full pipeline in one go.
 
 ---
 
-### run `hybsuite stage1`
+### Run `hybsuite stage1`
 
-**Purpose:** Running HybSuite Stage 1: "NGS dataset construction": download public raw reads, integrate user-provided data, and perform adapter trimming.
+**Purpose:** running HybSuite Stage 1: "NGS dataset construction": download public raw reads, integrate user-provided data, and perform adapter trimming.
 
 **Mandatory parameters:**
-```bash
--input_list <FILE>      # Sample list file
--output_dir <DIR>       # Output directory
-```
+
+The following parameters must be specified when running `hybsuite stage1` (failure to do so will cause HybSuite to exit during execution):
+
+- **`-input_list`**: Specify the sample list file (as described in the section [(1) The sample list file](#1-the-sample-list-file-specified-by--input_list-or--i))
+- **`-output_dir`**: Specify the directory for storing HybSuite comprehensive output files. It is better to set this option as the same directory for convenience when you execute other stages later (still OK if you set the different ones when running other stages).
 > `-input_data` is required only when including user-provided raw reads or pre-assembled sequences.
 
 **Essential parameters:**
-```bash
--nt <INT|AUTO>          # Thread setting (Default: 1, AUTO recommended)
--process <INT|all>      # Parallel sample processing (Default: 1)
--sra_maxsize <NUM>      # Maximum SRA file size (Default: 20GB)
-```
 
-**Optional parameters:**
-- `-NGS_dir <DIR>`: Specify existing NGS dataset to skip redundant downloads/trimming
-- `-rm_sra <TRUE/FALSE>`: Remove SRA files after conversion (Default: TRUE)
-- `-download_format <fastq|fastq_gz>`: Downloaded format (Default: fastq_gz)
-- Trimmomatic quality control parameters
+The following parameters are essential for running this stage, you'd better check whether to configure depending on your dataset.
+
+- **`-nt`**: Specify the number of threads used in running Stage 1 (Default: `1`, `AUTO` can be specified to automatically determine the currently recommended threads number for your system).
+- **`process`**: Specify the number of parallel sample processing (Default: `1`). This involves the steps **"raw read downloading" and "adapter trimming"** in Stage 1.
+- **`-sra_maxsize`**: Specify the maximum SRA file size to download (Default: `20GB`). If the size of targeted raw read files to download from NCBI is larger than this value, downloading process will be stopped and skipped. 
+- **`-NGS_dir`**: Specify the output directory containing raw and cleaned reads files (Default: `<output_dir>/NGS_dataset` (`<output_dir>` is specified by `-output_dir`))
+
+**Other parameters:** See the [Parameters for `running hybsuite stage1`](https://github.com/Yuxuanliu-HZAU/HybSuite/wiki/Full-pipeline-parameters#parameters-for-running-hybsuite-stage1) for more customizable settings.
 
 **Example command:**
 ```bash
-hybsuite stage1 \
-  -input_list sample_list.txt \
-  -input_data Input_data \
-  -output_dir ./ \
-  -nt 8 -process 5
+# one common running mode:
+hybsuite stage1 -input_list <FILE> -input_data <DIR> -output_dir <DIR> -nt <NUM>or<AUTO> -process <NUM>
+
+# command for our example datset (Angiosperms353) (8 threads; 5 in parallel)
+cd <Path_to_"HybSuite-master/example_datasets/Angiosperms353/">
+hybsuite stage1 -input_list sample_list.txt ./-input_data ./Input_data -output_dir ./Output -nt 8 -process 5
 ```
 
 ---
 
-### run `hybsuite stage2`
+### Run `hybsuite stage2`
 
-**Purpose:** Running HybSuite Stage 2: "Data assembly and paralog retrieval": assemble reads using HybPiper, retrieve paralog sequences, and filter paralog sequences by length, sample and locus coverage.
+**Purpose:** running HybSuite Stage 2: "Data assembly and paralog retrieval": assemble reads using HybPiper, retrieve paralog sequences, and filter paralog sequences by length, sample and locus coverage.
 
 **Mandatory parameters:**
 ```bash
@@ -293,9 +292,9 @@ hybsuite stage2 \
 
 ---
 
-### run `hybsuite stage3`
+### Run `hybsuite stage3`
 
-**Purpose:** Running HybSuite Stage 3: "Paralog handling": optionally apply seven paralog-handling methods to infer orthology groups and generate final alignments for species tree inference.
+**Purpose:** running HybSuite Stage 3: "Paralog handling": optionally apply seven paralog-handling methods to infer orthology groups and generate final alignments for species tree inference.
 
 **Mandatory parameters:**
 ```bash
@@ -349,9 +348,9 @@ hybsuite stage3 \
 
 ---
 
-### run `hybsuite stage4`
+### Run `hybsuite stage4`
 
-**Purpose:** Running HybSuite Stage4: "Species tree inference": infer species trees using concatenation-based and/or coalescent-based approaches.
+**Purpose:** running HybSuite Stage4: "Species tree inference": infer species trees using concatenation-based and/or coalescent-based approaches.
 
 **Mandatory parameters:**
 ```bash
@@ -418,7 +417,11 @@ hybsuite stage4 \
 
 ### `hybsuite full_pipeline`
 
-**Purpose:** Run stages 1-4 sequentially in a single command.
+**Purpose:** running stages 1-4 sequentially in a single command.
+
+> [!NOTE]
+> Running the full pipeline with a single command is convenient, but it can also be risky if intermediate outputs aren’t carefully checked.
+> Therefore, We recommend running each stage separately first to review the results and understand the workflow before using this "one-to-end" execution.
 
 **Mandatory parameters:**
 ```bash
