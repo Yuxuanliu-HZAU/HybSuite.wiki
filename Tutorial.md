@@ -241,7 +241,7 @@ hybsuite stage1 -input_list <FILE> -input_data <DIR> -output_dir <DIR> -nt <NUM>
 
 # command for our example datset (Angiosperms353) (8 threads; 5 in parallel)
 cd <Path_to_"HybSuite-master/example_datasets/Angiosperms353/">
-hybsuite stage1 -input_list sample_list.txt ./-input_data ./Input_data -output_dir ./Output -nt 8 -process 5
+hybsuite stage1 -input_list Input_list.txt ./-input_data ./Input_data -output_dir ./Output -nt 8 -process 5
 ```
 
 ---
@@ -253,15 +253,15 @@ hybsuite stage1 -input_list sample_list.txt ./-input_data ./Input_data -output_d
 **Mandatory parameters:**
 ```bash
 -input_list <FILE>      # Sample list file (same as stage 1)
--NGS_dir <DIR>          # NGS dataset from stage 1 (Default: ./NGS_dataset)
--t <FILE>               # Target file for HybPiper
--output_dir <DIR>       # Output directory (consistent with stage 1)
+-NGS_dir <DIR>          # NGS dataset outputted in stage 1 (Default: ./NGS_dataset)
+-t <FILE>               # Target sequence file in HybPiper format
+-output_dir <DIR>       # The comprehensive output directory (consistent with stage 1)
 ```
 
 **Essential parameters:**
 ```bash
 -nt <INT|AUTO>          # Thread setting
--process <INT|all>      # Parallel assembly jobs
+-process <INT|all>      # Parallel jobs
 ```
 
 **Filtering parameters:**
@@ -280,11 +280,22 @@ hybsuite stage1 -input_list sample_list.txt ./-input_data ./Input_data -output_d
 
 **Example command:**
 ```bash
+# Recommended command mode
 hybsuite stage2 \
-  -input_list sample_list.txt \
+  -input_list <FILE> \
+  -NGS_dir <DIR> \
+  -t <FILE> \
+  -output_dir <DIR> \
+  -seqs_min_length <NUM> \
+  -seqs_locus_filter <NUM> \
+  -nt <NUM> -process <NUM>
+
+# Command for the example dataset (Angiosperms353)
+hybsuite stage2 \
+  -input_list ./Input_list.txt \
   -NGS_dir ./NGS_dataset \
-  -t Angiosperms353.fasta \
-  -output_dir ./ \
+  -t ./Target_file_Angiosperm353.fasta \
+  -output_dir ./Output \
   -seqs_min_length 100 \
   -seqs_locus_filter 0.1 \
   -nt 8 -process 5
@@ -335,14 +346,25 @@ hybsuite stage2 \
 
 **Example command:**
 ```bash
+# Recommended command
 hybsuite stage3 \
-  -input_list sample_list.txt \
+  -input_list <FILE> \
   -eas_dir ./01-Assembled_data \
   -paralogs_dir ./02-All_paralogs/03-Filtered_paralogs \
-  -t Angiosperms353.fasta \
-  -output_dir ./ \
+  -t <FILE> \
+  -output_dir <DIR> \
+  -PH 1234567a \  # this option can be determined by your data size, time schedule, but still suggested to try all methods, including "4567b" with ParaGone
+  -nt 8 -process 5
+
+# Command for the example dataset (Angiosperms353)
+hybsuite stage3 \
+  -input_list ./Input_list.txt \
+  -eas_dir ./01-Assembled_data \
+  -paralogs_dir ./02-All_paralogs/03-Filtered_paralogs \
+  -t Target_file_Angiosperm353.fasta \
+  -output_dir ./Output \
   -PH 1234567a \
-  -aln_min_sample 4 \
+  -mafft_algorithm linsi \
   -nt 8 -process 5
 ```
 
@@ -391,20 +413,20 @@ hybsuite stage3 \
 
 **Example command:**
 ```bash
-# Concatenation approach
+# Concatenation approach (IQ-TREE)
 hybsuite stage4 \
-  -input_list sample_list.txt \
-  -aln_dir ./06-Final_alignments \
-  -output_dir ./ \
+  -input_list <FILE> \
+  -aln_dir <output_dir>/06-Final_alignments \
+  -output_dir <DIR> \
   -PH 1234567a \
   -sp_tree 1 \
   -nt 8
 
-# Coalescent approach
+# Coalescent approach (ASTRAL-IV)
 hybsuite stage4 \
   -input_list sample_list.txt \
-  -aln_dir ./06-Final_alignments \
-  -output_dir ./ \
+  -aln_dir <output_dir>/06-Final_alignments\
+  -output_dir <DIR> \
   -PH 1a \
   -sp_tree 4 \
   -run_phyparts TRUE \
