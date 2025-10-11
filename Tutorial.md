@@ -1,23 +1,21 @@
 # Welcome to HybSuite Tutorial!
-This page will tell you how to prepare input files, set parameters and run the HybSuite pipeline.
-* [1. Prepare your input files](https://github.com/Yuxuanliu-HZAU/HybSuite/wiki/Tutorial#1-prepare-your-input-files)
-  * [(1) The sample list file](https://github.com/Yuxuanliu-HZAU/HybSuite/wiki/Tutorial#1-the-sample-list-file-specified-by--input_list)
-  * [(2) The directory containing sequence files](https://github.com/Yuxuanliu-HZAU/HybSuite/wiki/Tutorial#2-the-directory-containing-sequence-files-specified-by--input_data)
-  * [(3) The target sequence file](https://github.com/Yuxuanliu-HZAU/HybSuite/wiki/Tutorial#3-the-target-sequence-file)
-* [2. Construct your command](https://github.com/Yuxuanliu-HZAU/HybSuite/wiki/Tutorial#2-construct-your-command)
-  * [(1) Command mode](https://github.com/Yuxuanliu-HZAU/HybSuite/wiki/Tutorial#1-command-mode)
-  * [(2) Subcommand usage](https://github.com/Yuxuanliu-HZAU/HybSuite/wiki/Tutorial#2-subcommand-usage)
-* [3. Configure your parameters](https://github.com/Yuxuanliu-HZAU/HybSuite/wiki/Tutorial#3-configure-your-parameters)
-  * [(1) Necessary parameters](https://github.com/Yuxuanliu-HZAU/HybSuite/wiki/Tutorial#1-necessary-parameters)
-  * [(2) Optional parameteres](https://github.com/Yuxuanliu-HZAU/HybSuite/wiki/Tutorial#2-optional-parameters)
-    * [a. Input bridge data parameters](https://github.com/Yuxuanliu-HZAU/HybSuite/wiki/Tutorial#a-input-bridge-data-parameters)
-    * [b. Stages and processes control](https://github.com/Yuxuanliu-HZAU/HybSuite/wiki/Tutorial#b-stages-and-processes-control)
-    * [c. Threads control](https://github.com/Yuxuanliu-HZAU/HybSuite/wiki/Tutorial#c-threads-control)
-    * [d. Parallel Sample Processing](https://github.com/Yuxuanliu-HZAU/HybSuite/wiki/Tutorial#d-parallel-sample-processing)
-    * [e. Filtering strategies control](https://github.com/Yuxuanliu-HZAU/HybSuite/wiki/Tutorial#e-filtering-strategies-control)
-    * [f. Orthology inference methods control](https://github.com/Yuxuanliu-HZAU/HybSuite/wiki/Tutorial#f-orthology-inference-methods-control)
-    * [g. Phylogenetic trees inference control](https://github.com/Yuxuanliu-HZAU/HybSuite/wiki/Tutorial#g-phylogenetic-trees-inference-control)
-    * [h. Other Recommended Options](https://github.com/Yuxuanliu-HZAU/HybSuite/wiki/Tutorial#h-other-recommended-options)
+
+This guide will help you prepare input files, configure parameters, and run the HybSuite pipeline.
+
+* [1. Prepare your input files](#1-prepare-your-input-files)
+  * [(1) The sample list file](#1-the-sample-list-file-specified-by--input_list-or--i)
+  * [(2) The directory containing sequence files](#2-the-directory-containing-sequence-files-specified-by--input_data)
+  * [(3) The target sequence file](#3-the-target-sequence-file)
+* [2. Construct your command](#2-construct-your-command)
+  * [(1) Command mode](#1-command-mode)
+  * [(2) Available subcommands](#2-available-subcommands)
+* [3. Configure parameters and run the pipeline](#3-configure-your-parameters)
+  * [Run `hybsuite stage1`](#run-hybsuite-stage1)
+  * [Run `hybsuite stage2`](#run-hybsuite-stage2)
+  * [Run `hybsuite stage3`](#run-hybsuite-stage3)
+  * [Run `hybsuite stage4`](#run-hybsuite-stage4)
+  * [Run `hybsuite full_pipeline`](#hybsuite-full_pipeline)
+  * [Additional tips](#additional-tips)
 ---
 ## 1. Prepare your input files
 > [!TIP]
@@ -169,297 +167,325 @@ ACGATAGGTCAAGCAAATGGTGTGTACGACAAGCCAATCGATCTCCGATTCTGTGATTAC
 ### (1) Command mode
 
 **For conda version:**
-```
+```bash
 hybsuite <subcommand> [options] ...
 ```
 
 **For local version:**
-```
-bash <path to the HybSuite.sh> <subcommand> [options] ...
-```
-
-### (2) Subcommand usage
-
-The HybSuite pipeline consists of five sequential stages. To execute the pipeline up to a specific stage, use the corresponding subcommand as follows:   
-
-#### a. Run the entire pipeline:
-```  
-hybsuite full_pipeline [options]...
+```bash
+bash <path to HybSuite.sh> <subcommand> [options] ...
 ```
 
-#### b. Run the pipeline up to a specific stage, use the following subcommands:   
-- Run until finishing stage 1:
-```  
-hybsuite run_to_stage1 [options]...
+### (2) Available subcommands
+
+HybSuite provides modular subcommands for flexible workflow execution:
+
+#### **Run individual stages:**
+```bash
+hybsuite stage1 [options]...    # NGS dataset construction
+hybsuite stage2 [options]...    # Data assembly and filtering
+hybsuite stage3 [options]...    # Paralog handling
+hybsuite stage4 [options]...    # Species tree inference
 ```
 
-- Run until finishing stage 1-2
-```
-hybsuite run_to_stage2 [options]...
-```
-
-- Run until finishing stage 1-3
-```
-hybsuite run_to_stage3 [options]...
+#### **Run the complete pipeline:**
+```bash
+hybsuite full_pipeline [options]...    # Execute stages 1-4 in one go
 ```
 
-- Run until finishing stage 1-4
+#### **Retrieve results:**
+After completing the pipeline, retrieve key output files:
+```bash
+hybsuite retrieve_results -i <output_dir> -o <results_dir>
 ```
-hybsuite run_to_stage4 [options]...
-```
+This subcommand collects all final trees, alignments, and summary statistics for convenient downstream analysis.
+
 > [!TIP]
-> After finishing running the whole HybSuite pipeline, you can retrieve all key output files by using the following subcommand, which is extremely convenient for results Interpretation.
-> ```
-> hybsuite retrieve_results -i <DIR> -o <DIR>
-> ```
-> ```
-> Options:
->   -h, --help    Show this help message and exit
->   -i            Specify the directory containing the results generated by HybSuite.
->   -o            Specify the output directory, all retrieved files will be saved in this directory.
-> ```
+> Use `hybsuite <subcommand> --help` to view detailed parameters for each subcommand.
 ---
 ## 3. Configure your parameters
-To achieve high-quality phylogenomic results, HybSuite provides approximately 100 customizable parameters to tailor your bioinformatic workflow. Before running HybSuite, ensure that you have selected the appropriate options and specified the correct arguments for your analysis.     
 
-### (1) Necessary parameters    
-The following parameters must be specified when running HybSuite (failure to do so will cause HybSuite to exit during execution): 
+This section guides you through running each stage sequentially and how to configure related parameters.
+
+> [!NOTE]
+> For comprehensive parameter lists, use `hybsuite <subcommand> --help` or refer to the [detailed parameters documentation](link-to-parameters-page).
+
+---
+
+### run `hybsuite stage1`
+
+**Purpose:** Running HybSuite Stage 1: "NGS dataset construction": download public raw reads, integrate user-provided data, and perform adapter trimming.
+
+**Mandatory parameters:**
+```bash
+-input_list <FILE>      # Sample list file
+-output_dir <DIR>       # Output directory
 ```
--input_list <FILE>                   Path to the file listing                                                                                                                              
--input_data <DIR>                    Path to the input sequence directory
--output_dir <DIR>                    Path to the <output_directory>                                                                                                             
--t <FILE>                            Path to the target file for data assembly
+> `-input_data` is required only when including user-provided raw reads or pre-assembled sequences.
+
+**Essential parameters:**
+```bash
+-nt <INT|AUTO>          # Thread setting (Default: 1, AUTO recommended)
+-process <INT|all>      # Parallel sample processing (Default: 1)
+-sra_maxsize <NUM>      # Maximum SRA file size (Default: 20GB)
 ```
- - `-input_list`: Necessary in all cases. 
- - `-input_data`: Necessary if users specify existing raw reads and/or pre-assembled sequences as input sequences, and unnessary if not.
- - `-output_dir`: Necessary in all cases. For more details on the output structure, refer to [Results and Output Files](https://github.com/Yuxuanliu-HZAU/HybSuite/wiki/Results-and-output-files)
- - `-t`: Necessary if running at least stage 2 (all subcommands except `run_to_stage1`).
 
-> [!TIP]
-> **Example command:**
-> **All three types of sequences are specified as input:**
-> ```
-> hybsuite full_pipeline \
-> -input_list <sample_list_file> \
-> -input_data <sequence_directory> \
-> -output_dir <output_directory> \
-> -t <target_file>
-> ```
-> **Only public raw reads are specified as input:**
-> ```
-> hybsuite full_pipeline \
-> -input_list <sample_list_file> \
-> -output_dir <output_directory> \
-> -t <target_file>
-> ```
-<br>
+**Optional parameters:**
+- `-NGS_dir <DIR>`: Specify existing NGS dataset to skip redundant downloads/trimming
+- `-rm_sra <TRUE/FALSE>`: Remove SRA files after conversion (Default: TRUE)
+- `-download_format <fastq|fastq_gz>`: Downloaded format (Default: fastq_gz)
+- Trimmomatic quality control parameters
 
-### (2) Optional parameters   
-> [!IMPORTANT]
-> These **Optional (but recommended) parameters** can significantly enhance your analysis results.      
-> Before running HybSuite, you'd better:
-> - Review each parameter below carefully
-> - Determine which ones are relevant for your specific analysis
-> - Add them to your configuration as needed  
-
-### a. Input bridge data parameters  
-
-#### `-NGS_dir <DIR>`
+**Example command:**
+```bash
+hybsuite stage1 \
+  -input_list sample_list.txt \
+  -input_data Input_data \
+  -output_dir ./ \
+  -nt 8 -process 5
 ```
--NGS_dir <DIR>                      Directory containing raw/clean reads (same format as HybSuite stage1 output)
-```
-- If you have run the `Hybsuite stage 1` before, a directory named `NGS_dataset` containing downloaded raw reads and clean reads, as well as your own clean reads are generated (click [here](https://github.com/Yuxuanliu-HZAU/HybSuite/wiki/Results-and-output-files#ngs_dataset-specified-by--d) to check the format of `NGS_dataset`), you can specify the path to this directory when rerunning HybSuite with another newly-specified output directory (specified by -output_dir), in order to avoid spending extra time in downloading raw data and cleaning data again.
-- By specifing this parameter with the path to the 'NGS_dataset` directory, HybSuite will check for all existing raw and clean sequence files in this directory to skip processing for samples in your provided sample list which have existing data files. This will significantly save time when you rerun HybSuite.
 
-#### `-eas_dir <DIR>`
-```
--eas_dir <DIR>                       Directory containing assembled contigs (same format as HybSuite stage2 output directory "01-Assembled_data")
-```
-- If you have run the `Hybsuite stage 2` before, a directory named `01-Assembled_data` containing assembled contigs for samples (one directory for one sample) are generated, you can specify the path to this directory when re-running HybSuite with another newly-specified output directory (specified by `-output_dir`), in order to avoid spending extra time in assembling the data of samples which have existing assembled contigs in your server.
-- By specifing this parameter with the path to the `NGS_dataset` directory, HybSuite will check for pre-assembled samples in in this directory to skip processing for samples in your provided sample list which have existing assembled contig files. This will significantly save time when you rerun HybSuite.
-- You can also specify a directory generated when you run `hybpiper assemble` in [HybPiper](https://github.com/mossmatters/HybPiper) before to skip some samples' data assembly process.
-> [!TIP]
-> **Example command:**
-> ```
-> hybsuite full_pipeline [necessary_parameters] -NGS_dir <DIR> ...                    
-> ```
-> ```
-> hybsuite full_pipeline [necessary_parameters] -eas_dir <DIR> ...                    
-> ```
+---
 
-### b. Stages and processes control
-#### `-skip_stage <DIR>`
-```
--skip_stage <STR>                    Skip specific stages (Format: "0123" or "012")
-                                     0="HybSuite checking" 1="Stage 1", 2="Stage 2", 3="Stage 3", 4="Stage 4"
-```
- - **Purpose:** Use `-skip_stage` to skip stages that have already been completed.
- - **Usage:** Specify the stages to skip by including their corresponding numbers (e.g., `023` skips stages 0, 2, and 3).
- - Before executing stages 1-4, HybSuite performs dependency checks, input file validation, and parameter verification. Include `0` in `-skip_stage` to bypass this step.
+### run `hybsuite stage2`
 
-#### `-skip_genetree_for_coalescent <DIR>`
+**Purpose:** Running HybSuite Stage 2: "Data assembly and paralog retrieval": assemble reads using HybPiper, retrieve paralog sequences, and filter paralog sequences by length, sample and locus coverage.
+
+**Mandatory parameters:**
+```bash
+-input_list <FILE>      # Sample list file (same as stage 1)
+-NGS_dir <DIR>          # NGS dataset from stage 1 (Default: ./NGS_dataset)
+-t <FILE>               # Target file for HybPiper
+-output_dir <DIR>       # Output directory (consistent with stage 1)
 ```
--skip_genetree_for_coalescent <STR>  Whether to skip constructing single-gene trees for ASTRAL/wASTRAL when running stage 5
-                                     TRUE="Skip", FALSE="NO skipping"
+
+**Essential parameters:**
+```bash
+-nt <INT|AUTO>          # Thread setting
+-process <INT|all>      # Parallel assembly jobs
 ```
- - We also offer option `-skip_genetree_for_coalescent` to avoid rebuilding single-gene trees if they were previously generated and you only need to update results with new parameters.
- - This option is useful when re-running HybSuite for coalescent-based tree inference without repeating the gene tree construction step.
-> [!TIP]
-> **Example command:**
-> ```
-> hybsuite full_pipeline [necessary_parameters] -skip_stage 012 ...                    
-> ```
-> ```
-> hybsuite full_pipeline [necessary_parameters] -skip_genetree_for_coalescent TRUE ...                    
-> ```
 
-
-### c. Threads control
-
-#### `-nt <INT|AUTO>`
+**Filtering parameters:**
+```bash
+-seqs_min_length <INT>        # Minimum sequence length (Default: 0)
+-seqs_mean_length_ratio <0-1> # Length ratio to mean (Default: 0)
+-seqs_max_length_ratio <0-1>  # Length ratio to maximum (Default: 0)
+-seqs_locus_filter <0-1>      # Minimum sample coverage (Default: 0)
+-seqs_sample_filter <0-1>     # Minimum locus coverage (Default: 0)
 ```
--nt <INT|AUTO>                       Global threads setting (Default: AUTO)
-``` 
- - **Purpose:** Use `-nt` to set the global thread number for running HybSuite.
- - **AUTO mode:** When set to `AUTO`, HybSuite will automatically detect and use the optimal thread number for your server.
 
+**Optional parameters:**
+- `-eas_dir <DIR>`: Specify existing assembled data to skip redundant assembly
+- `-hybpiper_mapping_tool <blast|diamond>`: Mapping tool (Default: blast)
+- `-hybpiper_check_chimeric_contigs <TRUE/FALSE>`: Check chimeric contigs (Default: TRUE)
+
+**Example command:**
+```bash
+hybsuite stage2 \
+  -input_list sample_list.txt \
+  -NGS_dir ./NGS_dataset \
+  -t Angiosperms353.fasta \
+  -output_dir ./ \
+  -seqs_min_length 100 \
+  -seqs_locus_filter 0.1 \
+  -nt 8 -process 5
 ```
--nt_fasterq_dump <INT>               fasterq-dump threads (Default: 1)
--nt_pigz <INT>                       pigz compression threads (Default: 1)
--nt_trimmomatic <INT>                Trimmomatic threads (Default: 1)
--nt_hybpiper <INT>                   HybPiper threads (Default: 1)
--nt_paragone <INT>                   ParaGone threads (Default: 1)
--nt_phylopypruner <INT>              PhyloPyPruner threads (Default: 1)
--nt_mafft <INT>                      MAFFT threads (Default: 1)
--nt_modeltest_ng <INT>               ModelTest-NG threads (Default: 1)
--nt_iqtree <INT>                     IQ-TREE threads (Default: 1)
--nt_raxml_ng <INT>                   RAxML-NG threads (Default: 1)
--nt_raxml <INT>                      RAxML threads (Default: 1)
--nt_astral <INT>                     ASTRAL-III threads (Default: 1)
--nt_wastral <INT>                    wASTRAL threads (Default: 1)
+
+---
+
+### run `hybsuite stage3`
+
+**Purpose:** Running HybSuite Stage 3: "Paralog handling": optionally apply seven paralog-handling methods to infer orthology groups and generate final alignments for species tree inference.
+
+**Mandatory parameters:**
+```bash
+-input_list <FILE>      # Sample list file
+-eas_dir <DIR>          # Assembled data from stage 2
+-paralogs_dir <DIR>     # Putative paralogs from stage 2
+-t <FILE>               # Target file
+-output_dir <DIR>       # Output directory
 ```
- - **Purpose:** These options allow you to specify the thread number for individual tools within HybSuite.
-> [!TIP]
-> **Example command:**
-> ```
-> hybsuite full_pipeline [necessary_parameters] -nt AUTO ...
-> hybsuite full_pipeline [necessary_parameters] -nt 8 ...                     
-> ```
 
-### d. Parallel sample processing
-#### `-process <INT|all>`
+**Essential parameters:**
+```bash
+-PH <1-7|a|b|all>       # Paralog handling methods (Default: 1a)
+                        # 1=HRS, 2=RLWP, 3=LS, 4=MI, 5=MO, 6=RT, 7=1to1
+                        # a=PhyloPyPruner, b=ParaGone
+-nt <INT|AUTO>          # Thread setting
+-process <INT|all>      # Parallel processing
 ```
--process <INT|all>                   Number of samples to run in parallel (Default: 1)                                                                                                                                  
-                                     "all" means running all samples concurrently (be cautious to set this option)                                                                                                                                 
+
+**Filtering parameters:**
+```bash
+-seqs_min_length <INT>  # Minimum HRS/RLWP sequence length (Default: 0)
+-aln_min_length <INT>   # Minimum alignment length (Default: 4)
+-aln_min_sample <INT>   # Minimum sample number per alignment (Default: 0)
 ```
- - **Purpose:** Use `-process` to control the number of samples processed simultaneously, improving efficiency.
- - **Example use case:** Download multiple raw data files from NCBI in a single batch instead of sequentially.
- - **Caution:** Setting `-process all` will process all samples in parallel, which may heavily strain server resources.
-> [!TIP]
-> **Example command:**
-> ```
-> hybsuite full_pipeline [necessary_parameters] -process 5 ...                    
-> ```
 
-### e. Filtering strategies control
+**Gene tree and alignment parameters:**
+```bash
+-gene_tree <1/2>        # Gene tree builder: 1=IQ-TREE, 2=FastTree (Default: 1)
+-gene_tree_bb <INT>     # Bootstrap value (Default: 1000)
+-trim_tool <1/2>        # Trimming tool: 1=trimAl, 2=HMMCleaner (Default: 1)
 ```
--min_length <INT>                    Minimum sequence length for filtered paralogs and final alignments. (Default: 50)
-                                     Sequences (all putative paralogs) shorter than this value will be filtered
--mean_length_ratio <0-1>             Minimum length ratio relative to the mean sequence per locus (Default: 0)
-                                     Sequences (all putative paralogs) shorter than this percentage of the maximum length will be filtered
--max_length_ratio <0-1>              Minimum length ratio relative to the longest sequence per locus (Default: 0)
-                                     Sequences (all putative paralogs) shorter than this percentage of the maximum length will be filtered
--min_sample_coverage <0-1>           Minimum sample coverage (Default: 0)
-                                     For all putative paralogs in stage 2, HRS and RLWP sequences in stage 3:
-                                     Loci lower than this sample coverage will be filtered
--min_locus_coverage <0-1>            Minimum locus coverage for filtered paralogs, and HRS and RLWP sequences (Default: 0)
-                                     For all putative paralogs in stage 2, and orthogroups in stage 3:
-                                     Taxa (samples) with lower than this locus coverage will be filtered
+
+**Optional parameters:**
+- `-prefix <STRING>`: Output file prefix (Default: HybSuite)
+- `-replace_n <TRUE/FALSE>`: Replace ambiguous characters with gaps (Default: FALSE)
+- Tool-specific parameters for PhyloPyPruner, ParaGone, MAFFT, trimAl, etc.
+
+**Example command:**
+```bash
+hybsuite stage3 \
+  -input_list sample_list.txt \
+  -eas_dir ./01-Assembled_data \
+  -paralogs_dir ./02-All_paralogs/03-Filtered_paralogs \
+  -t Angiosperms353.fasta \
+  -output_dir ./ \
+  -PH 1234567a \
+  -aln_min_sample 4 \
+  -nt 8 -process 5
 ```
- - **Purpose:** HybSuite provides these filtering options to remove low-quality sequences from phylogenomic datasets based on various criteria, ensuring higher-quality results for downstream analyses.
 
-> [!TIP]
-> **Example command:**
-> ```
-> hybsuite full_pipeline [necessary_parameters] -min_length 100 ...
-> hybsuite full_pipeline [necessary_parameters] -min_length 100 -min_sample_coverage 0.1 ...                     
-> ```
+---
 
-### f. Orthology inference methods control
-#### `-OI <1-7|a|b|all>`
+### run `hybsuite stage4`
+
+**Purpose:** Running HybSuite Stage4: "Species tree inference": infer species trees using concatenation-based and/or coalescent-based approaches.
+
+**Mandatory parameters:**
+```bash
+-input_list <FILE>      # Sample list file (with outgroup specified)
+-aln_dir <DIR>          # Final alignments from stage 3
+-output_dir <DIR>       # Output directory
 ```
--OI <1-7|a|b|all>                    Orthology inference methods: (one or more of them can be chosen)
-                                     1=HRS, 2=RAPP, 3=LS, 4=MI, 5=MO, 6=RT, 7=1to1
-                                     a=PhyloPyPruner, b=ParaGone (Default: 1)
+
+**Essential parameters:**
+```bash
+-PH <1-7|a|b|all>       # Select alignments from specific paralog-handling methods
+-sp_tree <1-6|all>      # Species tree methods (Default: 1)
+                        # 1=IQ-TREE, 2=RAxML, 3=RAxML-NG
+                        # 4=ASTRAL-IV, 5=wASTRAL, 6=ASTRAL-Pro
+-nt <INT|AUTO>          # Thread setting
 ```
- - **Purpose:** Use `-OI` to specify one or more orthology inference methods for the pipeline.
- - **Options:**
-    - Methods 1-7: Built-in orthology inference algorithms.
-    - `a`: Use [PhyloPyPruner](https://pypi.org/project/phylopypruner/) for orthology inference.
-    - `b`: Use [ParaGone](https://github.com/chrisjackson-pellicle/ParaGone) for orthology inference.
- - **Example:** `-OI 134a` applies HRS, LS, MI, and PhyloPyPruner.   
-> [!TIP]
-> **Example command:**
-> ```
-> # run all orthology inference methods (among them, 3-7 are executed via PhyloPyPruner)
-> hybsuite full_pipeline [necessary_parameters] -OI 1234567 ...
-> # run all orthology inference methods (among them, 3-7 are executed via ParaGone)
-> hybsuite full_pipeline [necessary_parameters] -OI 1234567b ...
 
-### g. Phylogenetic trees inference control
-#### `-tree <1-5|all>`
+**Gene tree parameters (for coalescent methods):**
+```bash
+-gene_tree <1/2>        # Gene tree builder (Default: 1)
+-gene_tree_bb <INT>     # Bootstrap value (Default: 1000)
+-collapse_threshold <VALUE>  # Collapse weakly supported branches (Default: 0)
 ```
--tree <1-5|all>                      Tree-building methods:
-                                     1=IQ-TREE, 2=RAxML, 3=RAxML-NG, 4=ASTRAL-III, 5=wASTRAL
+
+**Concatenation parameters:**
+```bash
+-run_modeltest_ng <TRUE/FALSE>  # Run ModelTest-NG (Default: TRUE)
+-iqtree_bb <INT>                # IQ-TREE bootstrap replicates (Default: 1000)
+-iqtree_partition <TRUE/FALSE>  # Use partition models (Default: TRUE)
 ```
- - **Purpose:** Use `-tree` to specify the software for phylogenetic tree reconstruction in stage 5.
- - **Example:** `-tree 134` applies IQ-TREE, RAxML-NG, and ASTRAL-III.
 
-#### `-run_modeltest_ng <TRUE/FALSE>`
+**Coalescent parameters:**
+```bash
+-astral_r <INT>         # ASTRAL-IV search rounds (Default: 4)
+-wastral_mode <1-4>     # wASTRAL weighting mode (Default: 1)
+-run_phyparts <TRUE/FALSE>  # Run PhyParts analysis (Default: TRUE)
 ```
--run_modeltest_ng <TRUE/FALSE>       Whether to run ModelTest-NG (Default: TRUE)
+
+**Example command:**
+```bash
+# Concatenation approach
+hybsuite stage4 \
+  -input_list sample_list.txt \
+  -aln_dir ./06-Final_alignments \
+  -output_dir ./ \
+  -PH 1234567a \
+  -sp_tree 1 \
+  -nt 8
+
+# Coalescent approach
+hybsuite stage4 \
+  -input_list sample_list.txt \
+  -aln_dir ./06-Final_alignments \
+  -output_dir ./ \
+  -PH 1a \
+  -sp_tree 4 \
+  -run_phyparts TRUE \
+  -nt 8 -process 5
 ```
- - **Purpose:** For concatenation-based approaches, HybSuite uses [ModelTest-NG](https://academic.oup.com/mbe/article/37/1/291/5552155) to select the best-fit model based on the corrected Akaike Information Criterion (AICc).
- - **Bypass ModelTest-NG:** Set `-run_modeltest_ng FALSE` to rely on:
-    - IQ-TREE: Automatically selects the best-fit model using the `-M` option.
-    - RAxML-NG: Automatically selects the best-fit model using the `--model` parameter.
-    - RAxML: Requires specifying a model using the -raxml_m option (default: GTRGAMMA).
 
-#### `-run_sortadate <TRUE/FALSE>`, `-sortadate_genes_num <INT>`
+---
+
+## 4. Run the full pipeline in a single command
+
+### `hybsuite full_pipeline`
+
+**Purpose:** Run stages 1-4 sequentially in a single command.
+
+**Mandatory parameters:**
+```bash
+-input_list <FILE>      # Sample list file
+-t <FILE>               # Target file
+-output_dir <DIR>       # Output directory
 ```
--run_sortadate <TRUE/FALSE>          Whether to run SortaDate (Default: TRUE)
--sortadate_genes_num <INT>           The number of best genes selected by Sortadate (Default: 25)
+> `-input_data` is required when including user-provided data.
+
+**Essential parameters:**
+```bash
+-PH <1-7|a|b|all>       # Paralog handling methods (Default: 1a)
+-sp_tree <1-6|all>      # Species tree inference methods (Default: 1)
+-nt <INT|AUTO>          # Global thread setting (Default: 1)
+-process <INT|all>      # Parallel processing (Default: 1)
 ```
- - **Purpose:** By default, the alignments are selected via [SortaDate](https://github.com/FePhyFoFum/SortaDate?tab=readme-ov-file) and concatenated into a supermatrix for branch length recalculation (`-f e` in RAxML).
- - **SortaDate:** Set `-run_sortadate` as `TRUE` to select alignments with:
-    - Highest taxon sampling.
-    - Most consistent root-to-tip distances.
-    - Least topological conflict with species trees.
- - **Refuse to run Sortadate:** Set `-run_sortadate` as `TRUE` to select all gene trees' corresponding alignments to concatenate into a supermatrix for branch length recalculation.
- - **Output:** The selected alignments are concatenated into a supermatrix for branch length recalculation.
 
-> [!TIP]
-> **Example command:**
-> ```
-> # run tree inference via IQ-TREE and ASTRAL
-> hybsuite full_pipeline [necessary_parameters] -tree 14 ...                     
-> ```
-
-### h. Other recommended options
-#### `-log_mode <str>`
+**Workflow control parameters:**
+```bash
+-skip_stage <1|12|123>  # Skip completed stages (Default: none)
+-run_to_stage <1|2|3>   # Stop at specific stage (Default: run all)
 ```
--log_mode <str>                      Logging verbosity [simple|cmd|full] (Default: cmd)
+
+**Stage-specific parameters:**
+- All filtering, threading, and tool-specific parameters from stages 1-4 are available
+- Use `-NGS_dir` and `-eas_dir` to leverage existing data
+
+**Example command:**
+```bash
+# Complete pipeline with all paralog-handling methods
+hybsuite full_pipeline \
+  -input_list sample_list.txt \
+  -input_data Input_data \
+  -t Angiosperms353.fasta \
+  -output_dir ./ \
+  -PH 1234567ab \
+  -sp_tree 12345 \
+  -seqs_min_length 100 \
+  -aln_min_sample 4 \
+  -nt AUTO -process 10
+
+# Pipeline with existing NGS data, skip stage 1
+hybsuite full_pipeline \
+  -input_list sample_list.txt \
+  -NGS_dir ./NGS_dataset \
+  -t Angiosperms353.fasta \
+  -output_dir ./ \
+  -skip_stage 1 \
+  -PH 1a \
+  -sp_tree 14 \
+  -nt 8 -process 5
 ```
- - **Purpose:** Use -log_mode to adjust the verbosity of logfile output.
- - **Options:**
-    - `simple`: Logfiles contain only key information.
-    - `cmd`: Logfiles contain key information, and a separate file records all commands used by HybSuite-wrapped tools.
-    - `full`: Logfiles contain detailed information, and a separate file records all commands used by HybSuite-wrapped tools.
- - **Recommendation:** Use `cmd` (default) for a balance of key information, low memory usage, and command reproducibility.
 
+---
 
+### Additional tips
 
+**Logging control:**
+```bash
+-log_mode <simple|cmd|full>  # Logging verbosity (Default: cmd)
+```
+- `simple`: Key information only
+- `cmd`: Key information + command history
+- `full`: Detailed logs + command history
 
-
-
-
+**Recommended workflow:**
+1. Start with default parameters and a subset of samples
+2. Review output quality and adjust filtering thresholds
+3. Scale up to full dataset with optimized parameters
+4. Use `-NGS_dir` and `-eas_dir` to avoid redundant computations when re-running
