@@ -269,7 +269,7 @@ hybsuite stage1 -input_list Input_list.txt ./-input_data ./Input_data -output_di
 -seqs_min_length <INT>        # Minimum sequence length (Default: 0)
 -seqs_mean_length_ratio <0-1> # Length ratio to mean (Default: 0)
 -seqs_max_length_ratio <0-1>  # Length ratio to maximum (Default: 0)
--seqs_locus_filter <0-1>      # Minimum sample coverage (Default: 0)
+-seqs_min_sample_coverage <0-1>      # Minimum sample coverage (Default: 0)
 -seqs_sample_filter <0-1>     # Minimum locus coverage (Default: 0)
 ```
 
@@ -287,7 +287,7 @@ hybsuite stage2 \
   -t <FILE> \
   -output_dir <DIR> \
   -seqs_min_length <NUM> \
-  -seqs_locus_filter <NUM> \
+  -seqs_min_sample_coverage <NUM> \
   -nt <NUM> -process <NUM>
 
 # Command for the example dataset (Angiosperms353)
@@ -297,7 +297,7 @@ hybsuite stage2 \
   -t ./Target_file_Angiosperm353.fasta \
   -output_dir ./Output \
   -seqs_min_length 100 \
-  -seqs_locus_filter 0.1 \
+  -seqs_min_sample_coverage 0.1 \
   -nt 8 -process 5
 ```
 
