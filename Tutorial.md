@@ -248,15 +248,20 @@ hybsuite stage1 -input_list Input_list.txt ./-input_data ./Input_data -output_di
 
 ### Run `hybsuite stage2`
 
-**Purpose:** running `HybSuite Stage 2: "Data assembly and paralog retrieval"`: assemble reads using HybPiper, retrieve paralog sequences, and filter paralog sequences by length, sample and locus coverage.
+#### **Purpose**
+Run `HybSuite Stage 2: "Data assembly and paralog retrieval"`: assemble reads using HybPiper, retrieve paralog sequences, and filter paralog sequences by length, sample and locus coverage.
 
-**Mandatory parameters:**
-Parameters for Input:    
-- **`-input_list`**: Specify the sample list file (as described in the section [(1) The sample list file](#1-the-sample-list-file-specified-by--input_list-or--i))
-- **`-NGS_dir`**: Specify the input directory containing raw and cleaned reads files outputted in stage 1 (Default: `<output_dir>/NGS_dataset` (`<output_dir>` is specified by `-output_dir`))
+#### **Mandatory parameters**    
+**Parameters for Input:**    
+- **`-input_list`**: Sample list file (same as stage 1) [here](#1-the-sample-list-file-specified-by--input_list-or--i)) to check.
+- **`-NGS_dir`**: NGS dataset outputted in stage 1 (Default: `<output_dir>/NGS_dataset`)
+- **`-input_data`**: The same parameter specified in stage1. However, this parameter is mandatory only if you specify pre-assembled sequences as input.
+- **`-t`**: Target sequence file in HybPiper format.
+<br>
 > [!TIP]
 > If you have existing cleaned read files, you can place them in the directory specified by `-NGS_dir`:     
 > For example, if you have `<taxon1>`'s clean data (pair-ended) and `<taxon2>`'s clean data (single-ended), you can place them with corresponding file names:    
+> HybSuite will skip processing the samples with existing data in the directory `<NGS_dir>/03-My_clean_data`.
 ```
 <NGS_dir>/
 ├──01-Downloaded_raw_data
@@ -266,34 +271,19 @@ Parameters for Input:
     ├──<taxon1>_2_clean.paired.fq.gz
     └──<taxon2>_clean.paired.fq.gz
 ```
-> HybSuite will skip processing the samples with existing data in the directory `<NGS_dir>/03-My_clean_data`.
 
+**Parameters for Output:**
 - **`-output_dir`**: Specify the directory for storing HybSuite comprehensive output files. It is better to set this option as the same directory for convenience when you execute other stages later (still OK if you set the different ones when running other stages).     
-- **`-input_data`**: The same parameter specified in stage1. However, this parameter is mandatory only if you specify pre-assembled sequences as input.
-- **`-t`**    
 
-```bash
--input_list <FILE>      # Sample list file (same as stage 1)
--NGS_dir <DIR>          # NGS dataset outputted in stage 1 (Default: ./NGS_dataset)
--t <FILE>               # Target sequence file in HybPiper format
--output_dir <DIR>       # The comprehensive output directory (consistent with stage 1)
-```
-
-**Essential parameters:**
+#### **Essential parameters**
 
 The following parameters are essential for running this stage, you'd better check whether to configure depending on your dataset.
 
+**thread parameters:**
 - **`-nt`**: Specify the number of threads used in running Stage 1 (Default: `1`, `AUTO` can be specified to automatically determine the currently recommended threads number for your system).
 - **`process`**: Specify the number of parallel sample processing (Default: `1`). This involves the steps **"data assembly"** in Stage 1.
-- **`-NGS_dir`**: Specify the output directory containing raw and cleaned read files (Default: `<output_dir>/NGS_dataset` (`<output_dir>` is specified by `-output_dir`))
 
-Essential parameters:**
-```bash
--nt <INT|AUTO>          # Thread setting
--process <INT|all>      # Parallel jobs
-```
-
-**Filtering parameters:**
+**Paralog sequences filtering parameters:**
 ```bash
 -seqs_min_length <INT>        # Minimum sequence length (Default: 0)
 -seqs_mean_length_ratio <0-1> # Length ratio to mean (Default: 0)
@@ -302,12 +292,12 @@ Essential parameters:**
 -seqs_sample_filter <0-1>     # Minimum locus coverage (Default: 0)
 ```
 
-**Optional parameters:**
+#### **Optional parameters**
 - `-eas_dir <DIR>`: Specify existing assembled data to skip redundant assembly
 - `-hybpiper_mapping_tool <blast|diamond>`: Mapping tool (Default: blast)
 - `-hybpiper_check_chimeric_contigs <TRUE/FALSE>`: Check chimeric contigs (Default: TRUE)
 
-**Example command:**
+#### **Example command**
 ```bash
 # Recommended command mode
 hybsuite stage2 \
