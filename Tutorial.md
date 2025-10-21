@@ -182,10 +182,10 @@ HybSuite provides modular subcommands for flexible workflow execution:
 
 #### **Run individual stages:**
 ```bash
-hybsuite stage1 [options]...    # NGS dataset construction
-hybsuite stage2 [options]...    # Data assembly and filtering
-hybsuite stage3 [options]...    # Paralog handling
-hybsuite stage4 [options]...    # Species tree inference
+hybsuite stage1 [options]...    # run Stage 1: NGS dataset construction
+hybsuite stage2 [options]...    # run Stage 2: Data assembly and filtering
+hybsuite stage3 [options]...    # run Stage 3: Paralog handling
+hybsuite stage4 [options]...    # run Stage 4: Species tree inference
 ```
 
 #### **Run the complete pipeline:**
@@ -213,15 +213,15 @@ Suppose you have prepared all the required input files including [**the sample l
 
 ### Run `hybsuite stage1`
 
-**Purpose:** running HybSuite Stage 1: "NGS dataset construction": download public raw reads, integrate user-provided data, and perform adapter trimming.
+**Purpose:** running `HybSuite Stage 1: "NGS dataset construction"`: download public raw reads, integrate user-provided data, and perform adapter trimming.
 
 **Mandatory parameters:**
 
-The following parameters must be specified when running `hybsuite stage1` (failure to do so will cause HybSuite to exit during execution):
+The following parameters must be specified when running `hybsuite stage1` (failing to do so will cause HybSuite to exit during execution):
 
 - **`-input_list`**: Specify the sample list file (as described in the section [(1) The sample list file](#1-the-sample-list-file-specified-by--input_list-or--i))
 - **`-output_dir`**: Specify the directory for storing HybSuite comprehensive output files. It is better to set this option as the same directory for convenience when you execute other stages later (still OK if you set the different ones when running other stages).
-- **`-input_data`**: Specify the directory including all user-provided rae reads and pre-assembled sequences (no need to specify this option if the sample names of user-provided raw reads and pre-assembled sequences are not included in the sample list file).
+- **`-input_data`**: Specify the directory including all user-provided raw reads and pre-assembled sequences (no need to specify this option if the sample names of user-provided raw reads and pre-assembled sequences are not included in the sample list file).
 
 **Essential parameters:**
 
@@ -236,7 +236,7 @@ The following parameters are essential for running this stage, you'd better chec
 
 **Example command:**
 ```bash
-# one common running mode:
+# common running mode:
 hybsuite stage1 -input_list <FILE> -input_data <DIR> -output_dir <DIR> -nt <NUM>or<AUTO> -process <NUM>
 
 # command for our example datset (Angiosperms353) (8 threads; 5 in parallel)
@@ -248,9 +248,30 @@ hybsuite stage1 -input_list Input_list.txt ./-input_data ./Input_data -output_di
 
 ### Run `hybsuite stage2`
 
-**Purpose:** running HybSuite Stage 2: "Data assembly and paralog retrieval": assemble reads using HybPiper, retrieve paralog sequences, and filter paralog sequences by length, sample and locus coverage.
+**Purpose:** running `HybSuite Stage 2: "Data assembly and paralog retrieval"`: assemble reads using HybPiper, retrieve paralog sequences, and filter paralog sequences by length, sample and locus coverage.
 
 **Mandatory parameters:**
+Parameters for Input:    
+- **`-input_list`**: Specify the sample list file (as described in the section [(1) The sample list file](#1-the-sample-list-file-specified-by--input_list-or--i))
+- **`-NGS_dir`**: Specify the input directory containing raw and cleaned reads files outputted in stage 1 (Default: `<output_dir>/NGS_dataset` (`<output_dir>` is specified by `-output_dir`))
+> [!TIP]
+> If you have existing cleaned read files, you can place them in the directory specified by `-NGS_dir`:     
+> For example, if you have `<taxon1>`'s clean data (pair-ended) and `<taxon2>`'s clean data (single-ended), you can place them with corresponding file names:    
+```
+<NGS_dir>/
+├──01-Downloaded_raw_data
+├──02-Downloaded_clean_data
+└──03-My_clean_data
+    ├──<taxon1>_1_clean.paired.fq.gz
+    ├──<taxon1>_2_clean.paired.fq.gz
+    └──<taxon2>_clean.paired.fq.gz
+```
+> HybSuite will skip processing the samples with existing data in the directory `<NGS_dir>/03-My_clean_data`.
+
+- **`-output_dir`**: Specify the directory for storing HybSuite comprehensive output files. It is better to set this option as the same directory for convenience when you execute other stages later (still OK if you set the different ones when running other stages).     
+- **`-input_data`**: The same parameter specified in stage1. However, this parameter is mandatory only if you specify pre-assembled sequences as input.
+- **`-t`**    
+
 ```bash
 -input_list <FILE>      # Sample list file (same as stage 1)
 -NGS_dir <DIR>          # NGS dataset outputted in stage 1 (Default: ./NGS_dataset)
@@ -259,6 +280,14 @@ hybsuite stage1 -input_list Input_list.txt ./-input_data ./Input_data -output_di
 ```
 
 **Essential parameters:**
+
+The following parameters are essential for running this stage, you'd better check whether to configure depending on your dataset.
+
+- **`-nt`**: Specify the number of threads used in running Stage 1 (Default: `1`, `AUTO` can be specified to automatically determine the currently recommended threads number for your system).
+- **`process`**: Specify the number of parallel sample processing (Default: `1`). This involves the steps **"data assembly"** in Stage 1.
+- **`-NGS_dir`**: Specify the output directory containing raw and cleaned read files (Default: `<output_dir>/NGS_dataset` (`<output_dir>` is specified by `-output_dir`))
+
+Essential parameters:**
 ```bash
 -nt <INT|AUTO>          # Thread setting
 -process <INT|all>      # Parallel jobs
