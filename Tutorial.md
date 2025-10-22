@@ -258,11 +258,13 @@ Run `HybSuite Stage 2: "Data assembly and paralog retrieval"`: assemble reads us
 
 #### **Step 1: Configure mandatory parameters**    
 **Parameters for Input:**    
-- **`-input_list`**: Sample list file (same as stage 1) [here](#1-the-sample-list-file-specified-by--input_list-or--i)) to check.
-- **`-NGS_dir`**: NGS dataset outputted in stage 1 (Default: `<output_dir>/NGS_dataset`)
-- **`-input_data`**: The same parameter specified in stage1. However, this parameter is mandatory only if you specify pre-assembled sequences as input.
-- **`-t`**: Target sequence file in HybPiper format.
-<br>
+- **`-input_list <FILE>`**     
+Sample list file (same as stage 1) [here](#1-the-sample-list-file-specified-by--input_list-or--i)) to check.
+- **`-NGS_dir <DIR>`**     
+NGS dataset outputted in stage 1. (default: `<output_dir>/NGS_dataset`)      
+- **`-input_data <DIR>`**: The same parameter specified in stage1. However, this parameter is mandatory only if you specify pre-assembled sequences as input.     
+- **`-t <FILE>`**     
+Target sequence file in HybPiper format.     
 
 > [!TIP]    
 > If you have existing cleaned read files, you can place them in the directory specified by `-NGS_dir`:      
@@ -279,33 +281,37 @@ Run `HybSuite Stage 2: "Data assembly and paralog retrieval"`: assemble reads us
 ```
 
 **Parameters for Output:**
-- **`-output_dir`**: Specify the directory for storing HybSuite comprehensive output files. It is better to set this option as the same directory for convenience when you execute other stages later (still OK if you set the different ones when running other stages).     
+- **`-output_dir`**     
+Specify the directory for storing HybSuite’s comprehensive output files. It is recommended to set this option to the same directory for convenience in later stages, though different directories can also be used.     
 
 #### **Step 2: Configure essential parameters**
 
-The following parameters are essential for running this stage, you'd better check whether to configure depending on your dataset.
+The following parameters are essential for running this stage, you'd better check whether to configure depending on your dataset.     
 
 **(1) Configure thread and parallel parameters:**
-- **`-nt`**: Specify the number of threads used in running Stage 1 (Default: `1`, `AUTO` can be specified to automatically determine the currently recommended threads number for your system).
-- **`process`**: Specify the number of parallel sample processing (Default: `1`). This involves the steps **"data assembly"** in Stage 1.
-- **`-eas_dir <DIR>`**: Specify existing assembled data to skip redundant assembly
+- **`-nt <NUM|AUTO>`**     
+Specify the number of threads used in running Stage 1 (Default: `1`, `AUTO` can be specified to automatically determine the currently recommended threads number for your system).     
+- **`process <NUM>`**     
+Specify the number of parallel sample processing (Default: `1`). This involves the steps **"data assembly"** in Stage 1.     
+- **`-eas_dir <DIR>`**     
+Specify existing assembled data to skip redundant assembly.     
 
 **(2) Configure paralog sequence filtering parameters:**
-- **`-seqs_min_sample_coverage`**     
-Specify the minimum sample coverage of recovered loci. Loci with sample coverage below this threshold are removed. (desault: 0)     
-- **`-seqs_min_locus_coverage`**    
-Specify the minimum locus coverage of samples. Samples with locus coverage below this threshold are removed. (desault: 0)     
-- **`-seqs_min_length`**       
+- **`-seqs_min_sample_coverage <NUM:0-1>`**     
+Specify the minimum sample coverage of recovered loci. Loci with sample coverage below this threshold are removed. (default: 0)     
+- **`-seqs_min_locus_coverage <NUM:0-1>`**    
+Specify the minimum locus coverage of samples. Samples with locus coverage below this threshold are removed. (default: 0)     
+- **`-seqs_min_length <NUM>`**       
 Specify the minimum sequence length for filtering paralog sequences. Sequences shorter than this threshold are removed. (default: 0)     
-- **`-seqs_mean_length_ratio`**        
-Specify the minimum length ratio relative to the mean length of target sequences. Sequences with a length ratio below this threshold are removed. (desault: 0)     
-- **`-seqs_max_length_ratio`**     
-Specify the minimum length ratio relative to the maximum length of target sequences. Sequences with a length ratio below this threshold are removed. (desault: 0)     
-- **`-seqs_min_length_ratio`**       
-Specify the minimum length ratio relative to the minimum length of target sequences. Sequences with a length ratio below this threshold are removed. (desault: 0)     
+- **`-seqs_mean_length_ratio <NUM:0-1>`**        
+Specify the minimum length ratio relative to the mean length of target sequences. Sequences with a length ratio below this threshold are removed. (default: 0)     
+- **`-seqs_max_length_ratio <NUM:0-1>`**     
+Specify the minimum length ratio relative to the maximum length of target sequences. Sequences with a length ratio below this threshold are removed. (default: 0)     
+- **`-seqs_min_length_ratio <NUM:0-1>`**       
+Specify the minimum length ratio relative to the minimum length of target sequences. Sequences with a length ratio below this threshold are removed. (default: 0)     
 
 **(3) Configure parameters related to `hybpiper assemble`**
-- **`-hybpiper_mapping_tool` `<blast|diamond>`**       
+- `-hybpiper_mapping_tool <blast|diamond>`       
 Specify the read mapping tool used in data assembly via `hybpiper assemble`. (default: blast)    
 - **`-hybpiper_mapping_tool` `<TRUE|FALSE>`**     
 Specify whether to check chimeric contigs (default: TRUE)    
