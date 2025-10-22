@@ -10,6 +10,7 @@ This guide will help you prepare input files, configure parameters, and run the 
   * [(1) Command mode](#1-command-mode)
   * [(2) Available subcommands](#2-available-subcommands)
 * [3. Configure parameters and run the pipeline](#3-configure-your-parameters)
+  * [HybSuite checking](#hybsuite-checking)
   * [Run `hybsuite stage1`](#run-hybsuite-stage1)
   * [Run `hybsuite stage2`](#run-hybsuite-stage2)
   * [Run `hybsuite stage3`](#run-hybsuite-stage3)
