@@ -220,20 +220,27 @@ Suppose you have prepared all the required input files including [**the sample l
 The following parameters must be specified when running `hybsuite stage1` (failing to do so will cause HybSuite to exit during execution):
 
 **(1) Configure input file parameters:**
-- **`-input_list`**: Specify the sample list file (as described in the section [(1) The sample list file](#1-the-sample-list-file-specified-by--input_list-or--i))
-- **`-input_data`**: Specify the directory including all user-provided raw reads and pre-assembled sequences (no need to specify this option if the sample names of user-provided raw reads and pre-assembled sequences are not included in the sample list file).
+- **`-input_list <FILE>`**     
+Specify the sample list file (as described in the section [(1) The sample list file](#1-the-sample-list-file-specified-by--input_list-or--i))     
+- **`-input_data <DIR>`**     
+Specify the directory including all user-provided raw reads and pre-assembled sequences (no need to specify this option if the sample names of user-provided raw reads and pre-assembled sequences are not included in the sample list file).     
 
 **(2) Configure output file parameters:**
-- **`-output_dir`**: Specify the directory for storing HybSuite comprehensive output files. It is better to set this option as the same directory for convenience when you execute other stages later (still OK if you set the different ones when running other stages).
+- **`-output_dir <DIR>`**     
+Specify the directory for storing HybSuite’s comprehensive output files. It is recommended to set this option to the same directory for convenience in later stages, though different directories can also be used.
 
 #### **Step 2: Configure essential parameters**
 
 The following parameters are essential for running this stage, you'd better check whether to configure depending on your dataset.
 
-- **`-nt`**: Specify the number of threads used in running Stage 1 (Default: `1`, `AUTO` can be specified to automatically determine the currently recommended threads number for your system).
-- **`process`**: Specify the number of parallel sample processing (Default: `1`). This involves the steps **"raw read downloading" and "adapter trimming"** in Stage 1.
-- **`-sra_maxsize`**: Specify the maximum SRA file size to download (Default: `20GB`). If the size of targeted raw read files to download from NCBI is larger than this value, downloading process will be stopped and skipped. 
-- **`-NGS_dir`**: Specify the output directory containing raw and cleaned reads files (Default: `<output_dir>/NGS_dataset` (`<output_dir>` is specified by `-output_dir`))
+- **`-nt <NUM|AUTO>`**      
+Specify the number of threads used in running Stage 1 (Default: `1`, `AUTO` can be specified to automatically determine the currently recommended threads number for your system).     
+- **`process <NUM|AUTO>`**     
+Specify the number of parallel sample processing (Default: `1`). This involves the steps **"raw read downloading" and "adapter trimming"** in Stage 1.     
+- **`-sra_maxsize <?GB>`**     
+Specify the maximum SRA file size to download (Default: `20GB`). If the size of targeted raw read files to download from NCBI is larger than this value, downloading process will be stopped and skipped. 
+- **`-NGS_dir <DIR>`**     
+Specify the output directory containing raw and cleaned reads files (Default: `<output_dir>/NGS_dataset` (`<output_dir>` is specified by `-output_dir`))
 
 #### **Step 3: Configure other parameters** 
 
@@ -257,12 +264,14 @@ hybsuite stage1 -input_list Input_list.txt ./-input_data ./Input_data -output_di
 Run `HybSuite Stage 2: "Data assembly and paralog retrieval"`: assemble reads using HybPiper, retrieve paralog sequences, and filter paralog sequences by length, sample and locus coverage.
 
 #### **Step 1: Configure mandatory parameters**    
-**Parameters for Input:**    
-- **`-input_list <FILE>`**     
-Sample list file (same as stage 1) [here](#1-the-sample-list-file-specified-by--input_list-or--i)) to check.
-- **`-NGS_dir <DIR>`**     
+**(1) Configure input file parameters**    
+- **`-input_list <FILE>`**      
+Sample list file (same as stage 1) [here](#1-the-sample-list-file-specified-by--input_list-or--i)) to check.     
+- **`-NGS_dir <DIR>`**       
 NGS dataset outputted in stage 1. (default: `<output_dir>/NGS_dataset`)      
-- **`-input_data <DIR>`**: The same parameter specified in stage1. However, this parameter is mandatory only if you specify pre-assembled sequences as input.     
+- **`-input_data <DIR>`**     
+The same parameter as specified in Stage 1.    
+This option is required only when pre-assembled sequences are provided as input.      
 - **`-t <FILE>`**     
 Target sequence file in HybPiper format.     
 
@@ -280,9 +289,15 @@ Target sequence file in HybPiper format.
     └──<taxon2>_clean.paired.fq.gz
 ```
 
-**Parameters for Output:**
-- **`-output_dir`**     
+**(2) Configure output file parameters**
+- **`-output_dir <DIR>`**     
 Specify the directory for storing HybSuite’s comprehensive output files. It is recommended to set this option to the same directory for convenience in later stages, though different directories can also be used.     
+- **`-eas_dir <DIR>`**       
+Specify the directory containing existing assembled sequences (one sample per subdirectory) generated via `hybpiper assemble`. (default: `<output_dir>/NGS_dataset`)
+Specify the output directory for storing assembled results (one sample per subdirectory) generated by `hybpiper assemble` (see [HybPiper manual](https://github.com/mossmatters/HybPiper/wiki/Results-and-output-files#10-hybpiper-assemble)). (default: `<output_dir>/NGS_dataset`)
+> ![TIP]
+> If you already have assembled results generated by hybpiper assemble (one sample per subdirectory), you can place them in a directory and specify it with `-eas_dir`. HybSuite will automatically skip these samples during the data assembly stage.
+> For example, if you have assembled sequences for `<taxon1>` and `<taxon2>`, create a directory containing two subdirectories named `<taxon1>` and `<taxon2>`, and set this directory as the `-eas_dir`. Then, include `<taxon1>` and `<taxon2>` in your `<input_list>` (specified by `-input_list`).
 
 #### **Step 2: Configure essential parameters**
 
@@ -310,8 +325,8 @@ Specify the minimum length ratio relative to the maximum length of target sequen
 - **`-seqs_min_length_ratio <NUM:0-1>`**       
 Specify the minimum length ratio relative to the minimum length of target sequences. Sequences with a length ratio below this threshold are removed. (default: 0)     
 
-**(3) Configure parameters related to `hybpiper assemble`**
-- `-hybpiper_mapping_tool <blast|diamond>`       
+**(3) Configure parameters related to `hybpiper assemble`**     
+- **`-hybpiper_mapping_tool <blast|diamond>`**         
 Specify the read mapping tool used in data assembly via `hybpiper assemble`. (default: blast)    
 - **`-hybpiper_mapping_tool` `<TRUE|FALSE>`**     
 Specify whether to check chimeric contigs (default: TRUE)    
@@ -343,18 +358,34 @@ hybsuite stage2 \
 
 ### Run `hybsuite stage3`
 
-**Purpose:** running HybSuite Stage 3: "Paralog handling": optionally apply seven paralog-handling methods to infer orthology groups and generate final alignments for species tree inference.
+**Purpose**
+Run `HybSuite Stage 3: "Paralog handling"`: optionally apply seven paralog-handling methods to infer orthology groups and generate final alignments for species tree inference.
 
-**Mandatory parameters:**
-```bash
--input_list <FILE>      # Sample list file
--eas_dir <DIR>          # Assembled data from stage 2
--paralogs_dir <DIR>     # Putative paralogs from stage 2
--t <FILE>               # Target file
--output_dir <DIR>       # Output directory
-```
+#### **Step 1: Configure mandatory parameters:**
 
-**Essential parameters:**
+**(1) Configure input file parameters**
+- **`-input_list <FILE>`**      
+Sample list file (same as stage 1) [here](#1-the-sample-list-file-specified-by--input_list-or--i)) to check.     
+- **`-eas_dir <DIR>`**       
+Directory containing assembled sequences (one sample per subdirectory) generated by `hybpiper assemble` (see [HybPiper manual](https://github.com/mossmatters/HybPiper/wiki/Results-and-output-files#10-hybpiper-assemble)) in Stage 2 or provided by users. (default: `<output_dir>/NGS_dataset`)   
+- **`-paralogs_dir <DIR>`**     
+Directory containing all paralog sequences generated in Stage 2 or provided by users.
+If Stage 2 has been executed, set this parameter to `<output_dir>/02-All_paralogs/03-Filtered_paralogs`,
+where `<output_dir>` refers to the comprehensive output directory specified by `-output_dir`.
+(default: None)
+- **`-input_data <DIR>`**     
+The same parameter as specified in Stage 1.    
+This option is required only when pre-assembled sequences are provided as input and the "HRS" or "RLWP" methods are selected.      
+- **`-t <FILE>`**     
+Target sequence file in HybPiper format.
+
+**(2) Configure output file parameters**
+- **`-output_dir <DIR>`**     
+Specify the directory for storing HybSuite’s comprehensive output files. It is recommended to set this option to the same directory for convenience in later stages, though different directories can also be used.
+
+
+#### **Step 2: Configure essential parameters:**
+
 ```bash
 -PH <1-7|a|b|all>       # Paralog handling methods (Default: 1a)
                         # 1=HRS, 2=RLWP, 3=LS, 4=MI, 5=MO, 6=RT, 7=1to1
@@ -410,9 +441,12 @@ hybsuite stage3 \
 
 ### Run `hybsuite stage4`
 
-**Purpose:** running HybSuite Stage4: "Species tree inference": infer species trees using concatenation-based and/or coalescent-based approaches.
+**Purpose**
+Run `HybSuite Stage4: "Species tree inference"`: infer species trees using concatenation-based and/or coalescent-based approaches.
 
-**Mandatory parameters:**
+#### **Step 1: Configure mandatory parameters:**
+
+
 ```bash
 -input_list <FILE>      # Sample list file (with outgroup specified)
 -aln_dir <DIR>          # Final alignments from stage 3
