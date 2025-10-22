@@ -215,15 +215,18 @@ Suppose you have prepared all the required input files including [**the sample l
 
 **Purpose:** running `HybSuite Stage 1: "NGS dataset construction"`: download public raw reads, integrate user-provided data, and perform adapter trimming.
 
-**Mandatory parameters:**
+#### **Step 1: Configure mandatory parameters**
 
 The following parameters must be specified when running `hybsuite stage1` (failing to do so will cause HybSuite to exit during execution):
 
+**(1) Configure input file parameters:**
 - **`-input_list`**: Specify the sample list file (as described in the section [(1) The sample list file](#1-the-sample-list-file-specified-by--input_list-or--i))
-- **`-output_dir`**: Specify the directory for storing HybSuite comprehensive output files. It is better to set this option as the same directory for convenience when you execute other stages later (still OK if you set the different ones when running other stages).
 - **`-input_data`**: Specify the directory including all user-provided raw reads and pre-assembled sequences (no need to specify this option if the sample names of user-provided raw reads and pre-assembled sequences are not included in the sample list file).
 
-**Essential parameters:**
+**(2) Configure output file parameters:**
+- **`-output_dir`**: Specify the directory for storing HybSuite comprehensive output files. It is better to set this option as the same directory for convenience when you execute other stages later (still OK if you set the different ones when running other stages).
+
+#### **Step 2: Configure essential parameters**
 
 The following parameters are essential for running this stage, you'd better check whether to configure depending on your dataset.
 
@@ -232,7 +235,9 @@ The following parameters are essential for running this stage, you'd better chec
 - **`-sra_maxsize`**: Specify the maximum SRA file size to download (Default: `20GB`). If the size of targeted raw read files to download from NCBI is larger than this value, downloading process will be stopped and skipped. 
 - **`-NGS_dir`**: Specify the output directory containing raw and cleaned reads files (Default: `<output_dir>/NGS_dataset` (`<output_dir>` is specified by `-output_dir`))
 
-**Other parameters:** See the [Parameters for `running hybsuite stage1`](https://github.com/Yuxuanliu-HZAU/HybSuite/wiki/Full-pipeline-parameters#parameters-for-running-hybsuite-stage1) for more customizable settings.
+#### **Step 3: Configure other parameters** 
+
+See the [Parameters for `running hybsuite stage1`](https://github.com/Yuxuanliu-HZAU/HybSuite/wiki/Full-pipeline-parameters#parameters-for-running-hybsuite-stage1) for more customizable settings.
 
 **Example command:**
 ```bash
@@ -251,7 +256,7 @@ hybsuite stage1 -input_list Input_list.txt ./-input_data ./Input_data -output_di
 #### **Purpose**
 Run `HybSuite Stage 2: "Data assembly and paralog retrieval"`: assemble reads using HybPiper, retrieve paralog sequences, and filter paralog sequences by length, sample and locus coverage.
 
-#### **(1) Mandatory parameters**    
+#### **Step 1: Configure mandatory parameters**    
 **Parameters for Input:**    
 - **`-input_list`**: Sample list file (same as stage 1) [here](#1-the-sample-list-file-specified-by--input_list-or--i)) to check.
 - **`-NGS_dir`**: NGS dataset outputted in stage 1 (Default: `<output_dir>/NGS_dataset`)
@@ -276,27 +281,34 @@ Run `HybSuite Stage 2: "Data assembly and paralog retrieval"`: assemble reads us
 **Parameters for Output:**
 - **`-output_dir`**: Specify the directory for storing HybSuite comprehensive output files. It is better to set this option as the same directory for convenience when you execute other stages later (still OK if you set the different ones when running other stages).     
 
-#### **(2) Essential parameters**
+#### **Step 2: Configure essential parameters**
 
 The following parameters are essential for running this stage, you'd better check whether to configure depending on your dataset.
 
-**Thread and parallel parameters:**
+**(1) Configure thread and parallel parameters:**
 - **`-nt`**: Specify the number of threads used in running Stage 1 (Default: `1`, `AUTO` can be specified to automatically determine the currently recommended threads number for your system).
 - **`process`**: Specify the number of parallel sample processing (Default: `1`). This involves the steps **"data assembly"** in Stage 1.
 - **`-eas_dir <DIR>`**: Specify existing assembled data to skip redundant assembly
 
-**Paralog sequences filtering parameters:**
-```bash
--seqs_min_length <INT>        # Minimum sequence length (Default: 0)
--seqs_mean_length_ratio <0-1> # Length ratio to mean (Default: 0)
--seqs_max_length_ratio <0-1>  # Length ratio to maximum (Default: 0)
--seqs_min_sample_coverage <0-1>      # Minimum sample coverage (Default: 0)
--seqs_sample_filter <0-1>     # Minimum locus coverage (Default: 0)
-```
+**(2) Configure paralog sequence filtering parameters:**
+- **`-seqs_min_sample_coverage`**     
+Specify the minimum sample coverage of recovered loci. Loci with sample coverage below this threshold are removed. (desault: 0)     
+- **`-seqs_min_locus_coverage`**    
+Specify the minimum locus coverage of samples. Samples with locus coverage below this threshold are removed. (desault: 0)     
+- **`-seqs_min_length`**       
+Specify the minimum sequence length for filtering paralog sequences. Sequences shorter than this threshold are removed. (default: 0)     
+- **`-seqs_mean_length_ratio`**        
+Specify the minimum length ratio relative to the mean length of target sequences. Sequences with a length ratio below this threshold are removed. (desault: 0)     
+- **`-seqs_max_length_ratio`**     
+Specify the minimum length ratio relative to the maximum length of target sequences. Sequences with a length ratio below this threshold are removed. (desault: 0)     
+- **`-seqs_min_length_ratio`**       
+Specify the minimum length ratio relative to the minimum length of target sequences. Sequences with a length ratio below this threshold are removed. (desault: 0)     
 
-**Parameters for running `hybpiper assemble`**
-- `-hybpiper_mapping_tool <blast|diamond>`: Mapping tool (Default: blast)
-- `-hybpiper_check_chimeric_contigs <TRUE/FALSE>`: Check chimeric contigs (Default: TRUE)
+**(3) Configure parameters related to `hybpiper assemble`**
+- **`-hybpiper_mapping_tool` `<blast|diamond>`**       
+Specify the read mapping tool used in data assembly via `hybpiper assemble`. (default: blast)    
+- **`-hybpiper_mapping_tool` `<TRUE|FALSE>`**     
+Specify whether to check chimeric contigs (default: TRUE)    
 
 #### **Example command**
 ```bash
