@@ -1,48 +1,48 @@
-* [hybsuite_logs](#hybsuite-logs)
-* [hybsuite_reports](#hybsuite-reports)
-    * [Alignments_stats](#hybsuite-reports---Alignments_stats)
-    * [Supermatrix_stats](#hybsuite-reports---Supermatrix_stats)
-* [hybsuite_checklists](#hybsuite-checklists)
-* [NGS_dataset](https://github.com/Yuxuanliu-HZAU/HybSuite/wiki/Results-and-output-files#ngs_dataset-specified-by--d)
-    * [01-Downloaded_raw_data](https://github.com/Yuxuanliu-HZAU/HybSuite/wiki/Results-and-output-files#ngs_dataset---01-downloaded_raw_data)
-        * [01-Raw-reads_sra](https://github.com/Yuxuanliu-HZAU/HybSuite/wiki/Results-and-output-files#ngs_dataset---01-downloaded_raw_data---01-raw-reads_sra)
-        * [02-Raw-reads_fastq_gz](https://github.com/Yuxuanliu-HZAU/HybSuite/wiki/Results-and-output-files#ngs_dataset---01-downloaded_raw_data---02-raw-reads_fastq_gz)
-    * [02-Downloaded_clean_data](https://github.com/Yuxuanliu-HZAU/HybSuite/wiki/Results-and-output-files#ngs_dataset---02-downloaded_clean_data)
-    * [03-My_clean_data](https://github.com/Yuxuanliu-HZAU/HybSuite/wiki/Results-and-output-files#ngs_dataset---03-my_clean_data)
-* [01-Assembled_data](https://github.com/Yuxuanliu-HZAU/HybSuite/wiki/Results-and-output-files#01-assembled_data)
-* [02-All_paralogs](https://github.com/Yuxuanliu-HZAU/HybSuite/wiki/Results-and-output-files#02-all_paralogs)
-    * [01-Original_paralogs](https://github.com/Yuxuanliu-HZAU/HybSuite/wiki/Results-and-output-files#02-all_paralogs---01-original_paralogs)
-    * [02-Original_paralog_reports_and_heatmap](https://github.com/Yuxuanliu-HZAU/HybSuite/wiki/Results-and-output-files#02-all_paralogs---02-original_paralog_reports_and_heatmap)
-    * [03-Filtered_paralogs](https://github.com/Yuxuanliu-HZAU/HybSuite/wiki/Results-and-output-files#02-all_paralogs---03-filtered_paralogs)
-    * [04-Filtered_paralog_reports_and_heatmap](https://github.com/Yuxuanliu-HZAU/HybSuite/wiki/Results-and-output-files#02-all_paralogs---04-filtered_paralog_reports_and_heatmap)
-* [03-Paralog_handling](https://github.com/Yuxuanliu-HZAU/HybSuite/wiki/Results-and-output-files#03-paralog_handling)
-    * [HRS](https://github.com/Yuxuanliu-HZAU/HybSuite/wiki/Results-and-output-files#03-paralog_handling---hrs)
-    * [RLWP](https://github.com/Yuxuanliu-HZAU/HybSuite/wiki/Results-and-output-files#03-paralog_handling---rlwp)
-    * [ParaGone](https://github.com/Yuxuanliu-HZAU/HybSuite/wiki/Results-and-output-files#03-paralog_handling---paragone)
-    * [PhyloPyPruner](https://github.com/Yuxuanliu-HZAU/HybSuite/wiki/Results-and-output-files#03-paralog_handling---phylopypruner)
-* [04-Alignments](https://github.com/Yuxuanliu-HZAU/HybSuite/wiki/Results-and-output-files#04-alignments)
-* [05-Trimmed_alignments](https://github.com/Yuxuanliu-HZAU/HybSuite/wiki/Results-and-output-files#05-trimmed-alignments)
-* [06-Final_alignments](https://github.com/Yuxuanliu-HZAU/HybSuite/wiki/Results-and-output-files#06-final_alignments)
-* [07-Concatenated_analysis](https://github.com/Yuxuanliu-HZAU/HybSuite/wiki/Results-and-output-files#07-concatenated_analysis)
-    * [`<PH>`](https://github.com/Yuxuanliu-HZAU/HybSuite/wiki/Results-and-output-files#07-concatenation-based_trees---ph)
-        * [`<01-Supermatrix>`](https://github.com/Yuxuanliu-HZAU/HybSuite/wiki/Results-and-output-files#07-concatenation-based_trees---ph)
-        * [`<02-Species_tree>`](https://github.com/Yuxuanliu-HZAU/HybSuite/wiki/Results-and-output-files#07-concatenation-based_trees---ph)   
-            * [IQTREE](https://github.com/Yuxuanliu-HZAU/HybSuite/wiki/Results-and-output-files#07-concatenation-based_trees---ph---iqtree)
-		    * [RAxML](https://github.com/Yuxuanliu-HZAU/HybSuite/wiki/Results-and-output-files#07-concatenation-based_trees---ph---raxml)
-		    * [RAxML-NG](https://github.com/Yuxuanliu-HZAU/HybSuite/wiki/Results-and-output-files#07-concatenation-based_trees---ph---raxml-ng)
-* [08-Coalescent_analysis](https://github.com/Yuxuanliu-HZAU/HybSuite/wiki/Results-and-output-files#08-coalescent_analysis)
-    * [`<PH>`](https://github.com/Yuxuanliu-HZAU/HybSuite/wiki/Results-and-output-files#08-coalescent_analysis---ph)   
-		* [01-Gene_trees](https://github.com/Yuxuanliu-HZAU/HybSuite/wiki/Results-and-output-files#08-coalescent_analysis---ph---01-gene_trees)
-		* [02-Combined_gene_trees](https://github.com/Yuxuanliu-HZAU/HybSuite/wiki/Results-and-output-files#08-coalescent_analysis---ph---02-combined_gene_trees)
-		* [03-Species_tree](https://github.com/Yuxuanliu-HZAU/HybSuite/wiki/Results-and-output-files#08-coalescent_analysis---ph---03-species_tree)
-		* [04-Rerooted_gene_tree](https://github.com/Yuxuanliu-HZAU/HybSuite/wiki/Results-and-output-files#08-coalescent_analysis---ph---04-rerooted_gene_tree)
-		* [05-PhyParts_PieCharts](https://github.com/Yuxuanliu-HZAU/HybSuite/wiki/Results-and-output-files#08-coalescent_analysis---ph---05-phyparts_piecharts)
-    * [`<ASTRAL-Pro>`](https://github.com/Yuxuanliu-HZAU/HybSuite/wiki/Results-and-output-files#08-coalescent_analysis---astral-pro)
-        * [01-Gene_trees](https://github.com/Yuxuanliu-HZAU/HybSuite/wiki/Results-and-output-files#08-coalescent_analysis---astral-pro---01-gene_trees)
-		* [02-Combined_gene_trees](https://github.com/Yuxuanliu-HZAU/HybSuite/wiki/Results-and-output-files#08-coalescent_analysis---astral-pro---02-combined_gene_trees)
-		* [03-Species_tree](https://github.com/Yuxuanliu-HZAU/HybSuite/wiki/Results-and-output-files#08-coalescent_analysis---astral-pro---03-species_tree)
-		* [04-Rerooted_gene_tree](https://github.com/Yuxuanliu-HZAU/HybSuite/wiki/Results-and-output-files#08-coalescent_analysis---astral-pro---04-rerooted_gene_tree)
-		* [05-PhyParts_PieCharts](https://github.com/Yuxuanliu-HZAU/HybSuite/wiki/Results-and-output-files#08-coalescent_analysis---astral-pro---05-phyparts_piecharts)
+* [hybsuite_logs](#hybsuite_logs)
+* [hybsuite_reports](#hybsuite_reports)
+    * [Alignments_stats](#hybsuite_reports---alignments_stats)
+    * [Supermatrix_stats](#hybsuite_reports---supermatrix_stats)
+* [hybsuite_checklists](#hybsuite_checklists)
+* [NGS_dataset](#ngs_dataset-specified-by--d)
+    * [01-Downloaded_raw_data](#ngs_dataset---01-downloaded_raw_data)
+        * [01-Raw-reads_sra](#ngs_dataset---01-downloaded_raw_data---01-raw-reads_sra)
+        * [02-Raw-reads_fastq_gz](#ngs_dataset---01-downloaded_raw_data---02-raw-reads_fastq_gz)
+    * [02-Downloaded_clean_data](#ngs_dataset---02-downloaded_clean_data)
+    * [03-My_clean_data](#ngs_dataset---03-my_clean_data)
+* [01-Assembled_data](#01-assembled_data)
+* [02-All_paralogs](#02-all_paralogs)
+    * [01-Original_paralogs](#02-all_paralogs---01-original_paralogs)
+    * [02-Original_paralog_reports_and_heatmap](#02-all_paralogs---02-original_paralog_reports_and_heatmap)
+    * [03-Filtered_paralogs](#02-all_paralogs---03-filtered_paralogs)
+    * [04-Filtered_paralog_reports_and_heatmap](#02-all_paralogs---04-filtered_paralog_reports_and_heatmap)
+* [03-Paralog_handling](#03-paralog_handling)
+    * [HRS](#03-paralog_handling---hrs)
+    * [RLWP](#03-paralog_handling---rlwp)
+    * [ParaGone](#03-paralog_handling---paragone)
+    * [PhyloPyPruner](#03-paralog_handling---phylopypruner)
+* [04-Alignments](#04-alignments)
+* [05-Trimmed_alignments](#05-trimmed-alignments)
+* [06-Final_alignments](#06-final_alignments)
+* [07-Concatenated_analysis](#07-concatenated_analysis)
+    * [`<PH>`](#07-concatenation-based_trees---ph)
+        * [`<01-Supermatrix>`](#07-concatenation-based_trees---ph)
+        * [`<02-Species_tree>`](#07-concatenation-based_trees---ph)   
+            * [IQTREE](#07-concatenation-based_trees---ph---iqtree)
+		    * [RAxML](#07-concatenation-based_trees---ph---raxml)
+		    * [RAxML-NG](#07-concatenation-based_trees---ph---raxml-ng)
+* [08-Coalescent_analysis](#08-coalescent_analysis)
+    * [`<PH>`](#08-coalescent_analysis---ph)   
+		* [01-Gene_trees](#08-coalescent_analysis---ph---01-gene_trees)
+		* [02-Combined_gene_trees](#08-coalescent_analysis---ph---02-combined_gene_trees)
+		* [03-Species_tree](#08-coalescent_analysis---ph---03-species_tree)
+		* [04-Rerooted_gene_tree](#08-coalescent_analysis---ph---04-rerooted_gene_tree)
+		* [05-PhyParts_PieCharts](#08-coalescent_analysis---ph---05-phyparts_piecharts)
+    * [`<ASTRAL-Pro>`](#08-coalescent_analysis---astral-pro)
+        * [01-Gene_trees](#08-coalescent_analysis---astral-pro---01-gene_trees)
+		* [02-Combined_gene_trees](#08-coalescent_analysis---astral-pro---02-combined_gene_trees)
+		* [03-Species_tree](#08-coalescent_analysis---astral-pro---03-species_tree)
+		* [04-Rerooted_gene_tree](#08-coalescent_analysis---astral-pro---04-rerooted_gene_tree)
+		* [05-PhyParts_PieCharts](#08-coalescent_analysis---astral-pro---05-phyparts_piecharts)
 
 ---
 ## Output File Naming Conventions
@@ -76,6 +76,8 @@ hybsuite_checklists/
 ├── Pre-assembled_Spname.txt
 ├── Public_Spname.txt
 ├── Public_Spname_SRR.txt
+├── Recovered_locus_num_for_samples.tsv
+├── Recovered_sample_num_for_loci.tsv
 └── Ref_gene_name_list.txt
 
 ```
@@ -86,6 +88,8 @@ hybsuite_checklists/
 - `Pre-assembled_Spname.txt`: A file containing the names of all pre-assembled samples specified by the user.
 - `Public_Spname.txt`: A file containing all sample names whose Next Generation Sequencing (NGS) raw data was downloaded from NCBI.
 - `Public_Spname_SRR.txt`: A file containing all Sequence Read Archive (SRA) IDs used to download NGS raw data from NCBI. These SRA IDs correspond with the sample names listed in the `Public_Spname.txt` file.
+- `Recovered_locus_num_for_samples.tsv`: A file containing the number of recovered loci by HybPiper for each sample.
+- `Recovered_sample_num_for_loci.tsv`: A file containing the number of recovered samples by HybPiper for each locus.
 - `Ref_gene_name_list.txt`: A file containing the names of all genes in the target sequences (specified by the `-t` option).
 
 ## `hybsuite_reports`
@@ -180,7 +184,7 @@ A directory containing raw sequencing data in `.fastq` or `.fastq.gz` format.
 > If the user specifies the option **`-download_format`** as **`fastq.gz`**, pigz will be used to compress the original **`.fastq`** files to **`.fastq.gz`** files, which will produce `<taxon>.fastq.gz` in this folder.
 
 ### `<NGS_dataset>` -> `02-Downloaded_clean_data`
-A directory containing cleaned sequencing data downloaded from public databases.
+A directory containing sequencing data cleaned from downloaded public raw reads.
 ```
 <NGS_dataset>/
 └── 02-Downloaded_clean_data/
@@ -197,7 +201,7 @@ A directory containing cleaned sequencing data downloaded from public databases.
 - `<taxon>_clean.single.fq.gz`: File with compressed cleaned sequencing data (single-end type) in `fq.gz` format (these files will be used for downstream analysis).
 
 ### `<NGS_dataset>` -> `03-My_clean_data`
-A directory containing existing and user-provided cleaned sequencing data.
+A directory containing user-provided cleaned sequencing data or sequencing data cleaned from user-provided raw data.
 ```
 <NGS_dataset>/
 └── 03-My_clean_data/
@@ -227,8 +231,6 @@ A directory containing assembled sequence data produced by [`hybpiper assemble` 
 ```
 - `Assembled_data_namelist.txt`: A file containing sample names used as input to run the [`hybpiper assemble`](https://github.com/mossmatters/HybPiper/wiki/Tutorial#running-multiple-samples) command.
 - `Old_assembled_data_namelist_<current_time>.log`: A file containing previous sample names used as input to run the [`hybpiper assemble`](https://github.com/mossmatters/HybPiper/wiki/Tutorial#running-multiple-samples) command.
-- `Recovered_locus_num_for_samples.tsv`: A file containing the number of recovered loci by HybPiper for each sample.
-- `Recovered_sample_num_for_loci.tsv`: A file containing the number of recovered samples by HybPiper for each locus.
 - `<taxon>`: More details can be found [here](https://github.com/mossmatters/HybPiper/wiki/Results-and-output-files#10-hybpiper-assemble).
 
 ## `02-All_paralogs`
