@@ -8,7 +8,7 @@ _Documentation current for HybSuite version 1.1.0_
 ---
 
 ## 1. Downloading the example dataset    
-If you have downloaded the source HybSuit package, there is a directory named `example_dataset` in it. So you don't have to download it again.   
+If you have downloaded the source HybSuit package, there is a directory named **`example_dataset`** in it. So you don't have to download it again.   
 Or you can run the command below in your server to download it:  
 ```
 git clone https://github.com/Yuxuanliu-HZAU/HybSuite
@@ -16,19 +16,19 @@ cd HybSuite/example_dataset
 ```
 
 ## 2. Inputs in the example dataset
-The directory `example_dataset` contains two folders: `Angiosperms353` and `Arabidopsis100`, respectively encompassing all inputs for running HybSuite pipeline for the corresponding two example datasets in our analysis.     
+The directory **`example_dataset`** contains two folders: **`Angiosperms353`** and **`Arabidopsis100`**, respectively encompassing all inputs for running HybSuite pipeline for the corresponding two example datasets in our analysis.     
 
 ### `Example dataset 1: Angiosperms353`
 
 ```
 Angiosperms353/
-├── Sample_list.tsv
+├── Input_list.txt
 ├── Target_file_Angiosperms353.fasta
 ├── Input_sequences/
     ├── Elaeagnus_pungens.fasta
     └── Hippophae_rhamnoides.fasta
 ```
-#### **`Sample_list.tsv`** 
+#### **`Input_list.txt`** 
 This file documents taxon names and their corresponding sequence sources (marked in the second row,seperated by `tab` key):
 ```
 Elaeagnus_angustifolia	SRR12569928
@@ -55,20 +55,20 @@ Hippophae_rhamnoides	B
 > - The outgroup taxon is `Barbeya_oleoides`.
 
 #### `Input_sequences`
-This directory should contain either user-provided raw reads, pre-assembled sequences, or both, according to the information provided in `Sample_list.tsv`.
+This directory should contain either user-provided raw reads, pre-assembled sequences, or both, according to the information provided in `Input_list.txt`.
 - **type1:** `user-provided raw reads`      
-In our analysis, only the data of species `Elaeagnus oldhamii` belongs to user-provided raw reads, which needs to be downloaded [here]() prior to running HybSuite pipeline.
-After downloading the raw data, transfer them to FASTQ format and move them to this directory. The two pair-ended files should be named as:   
+In our analysis, only the data of species *`Elaeagnus oldhamii`* belongs to user-provided raw reads, which needs to be downloaded [here](https://ngdc.cncb.ac.cn/bioproject/browse/PRJCA047010) prior to running HybSuite pipeline.
+After downloading the raw data, transfer them to FASTQ.GZ format and move them to this directory. The two pair-ended files should be named as:   
 ```
-Elaeagnus_oldhamii_1.fastq
-Elaeagnus_oldhamii_2.fastq
+Elaeagnus_oldhamii_1.fastq.gz
+Elaeagnus_oldhamii_2.fastq.gz
 ```
 
 - **type2:** `pre-assembled sequences`      
-In this example dataset, two taxa with pre-assembled sequences are provided: `Elaeagnus_pungens`, and `Hippophae_rhamnoides` (corresponding to the taxon name along with theidentifier `B` provided in the sample list file `Sample_list.tsv`. Their FASTA files are named as `Elaeagnus_pungens.fasta` and `Hippophae_rhamnoides.fasta` respectively. (`<taxon>.fasta`)
+In this example dataset, two taxa with pre-assembled sequences are provided: *`Elaeagnus_pungens`*, and *`Hippophae_rhamnoides`* (corresponding to the taxon name along with theidentifier `B` provided in the sample list file `Sample_list.tsv`. Their FASTA files are named as `Elaeagnus_pungens.fasta` and `Hippophae_rhamnoides.fasta` respectively. (`<taxon>.fasta`)
 
 > [!TIP]
-> These two files can be downloaded from [PAFTOL project](https://treeoflife.kew.org/tree-of-life/):      
+> These two files are directly downloaded from [PAFTOL project](https://treeoflife.kew.org/tree-of-life/):      
 > - [**Downloading pre-assembled sequences of `Elaeagnus_pungens`**](https://sftp.kew.org/pub/paftol/current_release/fasta/by_recovery/oneKP.RBYC.Elaeagnus_pungens.a353.fasta)     
 > - [**Downloading pre-assembled sequences of `Hippophae_rhamnoides`**](https://sftp.kew.org/pub/paftol/current_release/fasta/by_recovery/INSDC.ERR1294015.Hippophae_rhamnoides.a353.fasta)
 
@@ -93,10 +93,10 @@ ACGATAGGTCAAGCAAATGGTGTGTACGACAAGCCAATCGATCTCCGATTCTGTGATTAC
 ### `Example dataset 2: Arabidopsis100`
 ```
 Arabidopsis100/
-├── Sample_list.tsv
+├── Input_list.txt
 └── Target_file_Arabidopsis100.fasta
 ```
-#### **`Sample_list.tsv`**
+#### **`Input_list.txt`**
 This file documents taxon names and their corresponding sequence sources (marked in the second row,seperated by `tab` key):
 ```
 Elaeagnus angustifolia	SRR26705271
@@ -115,9 +115,9 @@ Barbeya_oleoides	SRR26756183	Outgroup
 ```
 > [!NOTE]
 > - In this example dataset, all input data are public raw data from NCBI SRA (the identifiers are prefixed with SRR/ERR), which are ready to be downloaded in HybSuite pipeline. Thus, no data needs to be provided locally by users. 
-> - The outgroup taxon is `Barbeya_oleoides`.
+> - The outgroup taxon is *`Barbeya_oleoides`*.
 
-#### **`Target_file_Arabidopsis100.fasta`**
+#### **`Target_file_Arabidopsis_thaliana100.fasta`**
 This file is the target sequence file for Arabidopsis100.     
 The gene name for a sequence should be placed immediately after the final hyphen (`-`) in the line:
 ```
@@ -131,7 +131,7 @@ MSSRENPSGICKSIPKLISSFVDTFVDYSVSGIFLPQDPSSQNEILQTRFEKPERLVAIGDLHGDLEKSREAFKIAGLID
 
 > [!NOTE]
 > - Differing from the target file for Angiosperms353, the target sequences in this file are all protein sequences.
-> - Even so, there is no need to specify the type of target file, since HybSuite will automatically recognize the type (nucleotide/protein).
+> - Even so, there is no need to specify the type of target file, since HybSuite can automatically recognize the sequence type (nucleotide/protein).
 
 ---
 
@@ -148,29 +148,33 @@ After setting the right working directory, you can run the recommended commands 
 
 ### Angiosperms353
 ```
-bash <the absolute path to HybSuite-master/bin/HybSuite.sh> full_pipeline \
--input_list ./Angiosperms353/Sample_list.tsv \
+hybsuite full_pipeline \
+-input_list ./Angiosperms353/Input_list.txt \
 -input_data ./Angiosperms353/Input_sequences \
 -output_dir ./Angiosperms353/Output \
 -nt 5 \
 -process 5 \
 -t ./Angiosperms353/Target_file_Angiosperms353.fasta \
--min_length 100 \
--min_sample_coverage 0.1 \
--OI 1234567 \
--tree 14
+-seqs_min_length 100 \
+-seqs_min_sample_coverage 0.1 \
+-PH 1234567 \
+-sp_tree 14
 ```
 
 ### Arabidopsis100
 ```
-bash <the absolute path to HybSuite-master/bin/HybSuite.sh> full_pipeline \
+hybsuite full_pipeline \
 -input_list ./Arabidopsis100/Sample_list.tsv \
 -output_dir ./Arabidopsis100/Output \
 -nt 5 \
 -process 5 \
--t ./Arabidopsis100/Target_file_Arabidopsis100.fasta \
--min_length 100 \
--min_sample_coverage 0.1 \
+-t ./Arabidopsis100/Target_file_Arabidopsis_thaliana100.fasta \
+-seqs_min_length 100 \
+-seqs_min_sample_coverage 0.1 \
 -OI 1234567 \
--tree 14
+-sp_tree 14
 ```
+
+> [!TIP]
+> - The running mode `hybsuite full_pipeline [options] ...` is only for conda version.
+> - If you install HybSuite locally, you need to run `bash <the absolute path to `HybSuite-master/bin/HybSuite.sh> [options] ...` rather than `hybsuite full_pipeline [options] ...`
