@@ -176,5 +176,5 @@ hybsuite full_pipeline \
 ```
 
 > [!TIP]
-> - The running mode `hybsuite full_pipeline [options] ...` is only for conda version.
-> - If you install HybSuite locally, you need to run `bash <the absolute path to `HybSuite-master/bin/HybSuite.sh> [options] ...` rather than `hybsuite full_pipeline [options] ...`
+> - The running mode **`hybsuite full_pipeline [options] ...`** is only for conda version.
+> - If you install HybSuite locally, you need to run **`bash <the absolute path to HybSuite-master/bin/HybSuite.sh> [options] ...`** rather than **`hybsuite full_pipeline [options] ...`**.
