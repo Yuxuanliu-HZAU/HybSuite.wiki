@@ -164,7 +164,7 @@ hybsuite full_pipeline \
 ### Arabidopsis100
 ```
 hybsuite full_pipeline \
--input_list ./Arabidopsis100/Sample_list.tsv \
+-input_list ./Arabidopsis100/Input_list.txt \
 -output_dir ./Arabidopsis100/Output \
 -nt 5 \
 -process 5 \
