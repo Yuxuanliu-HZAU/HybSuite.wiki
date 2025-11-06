@@ -171,7 +171,7 @@ hybsuite full_pipeline \
 -t ./Arabidopsis100/Target_file_Arabidopsis_thaliana100.fasta \
 -seqs_min_length 100 \
 -seqs_min_sample_coverage 0.1 \
--OI 1234567 \
+-PH 1234567 \
 -sp_tree 14
 ```
 
