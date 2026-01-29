@@ -50,12 +50,13 @@ Directly clone the [github repository](https://github.com/Yuxuanliu-HZAU/HybSuit
 ```bash
 git clone https://github.com/Yuxuanliu-HZAU/HybSuite.git
 ```
-After installation, to make it easier to run `HybSuite` from any directory, you can add the `HybSuite-master/bin` directory to your system's `PATH` environment variable.
-```bash
-echo 'export PATH=$PATH:</path/to/HybSuite-master/bin>' >> ~/.bashrc
-source ~/.bashrc
+### (3) Verification
+After installation, you can check the help menu of HybSuite to confirm successful installation by running:
 ```
-### (3) Dependencies installtion
+bash <absolute or relative path to HybSuite.sh> -h
+```
+
+### (4) Dependencies installtion
 
 #### Method 1: Run `Install_all_dependencies.sh` to install all dependencies in one go (more recommended)     
 The most convenient way to install all dependencies for HybSuite is directly running our script: `HybSuite-master/Install_all_dependencies.sh` to install all desired dependencies.   
@@ -95,11 +96,6 @@ install.packages("phytools")
 install.packages("ape")
 ```
 
-### (4) Verification
-After installation, you can check the help menu of HybSuite to confirm successful installation by running:
-```bash
-bash HybSuite.sh -h
-```
 ---
 ## 3. Dependencies
 
