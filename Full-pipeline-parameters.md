@@ -72,11 +72,11 @@ Arguments for integrated tools:
                         Window average quality. (Default: 15)
 
 Command example:
-  === Use 1 thread and 1 parallel processing ===
-  hybsuite stage1 -input_list ./input_list.txt -input_data ./Input_data -NGS_dir ./NGS_dir -output_dir ./
+  # Run HybSuite stage1 with 1 thread and 1 parallel processing
+  $ hybsuite stage1 -input_list ./input_list.txt -input_data ./Input_data -NGS_dir ./NGS_dir -output_dir ./
   
-  === Use 5 threads and 5 parallel processing ===
-  hybsuite stage1 -input_list ./input_list.txt -input_data ./Input_data -NGS_dir ./NGS_dir -output_dir ./ -nt 5 -process 5
+  # Run HybSuite stage1 with 5 threads and 5 parallel processing
+  $ hybsuite stage1 -input_list ./input_list.txt -input_data ./Input_data -NGS_dir ./NGS_dir -output_dir ./ -nt 5 -process 5
 ```
 
 ## Parameters for running `hybsuite stage2`
@@ -142,11 +142,11 @@ Arguments for integrated tools:
                         Check whether a stitched contig is a potential chimera of contigs from multiple paralogs when running "hybpiper assemble". (Default: TRUE)
 
 Command example:
-  === Without putative filtering paralogs ===
-  hybsuite stage2 -NGS_dir ./NGS_dir -t ./Angiosperms353.fasta -output_dir ./ -nt 5 -process 5
-  
-  === With putative filtering paralogs ===
-  hybsuite stage2 -NGS_dir ./NGS_dir -t ./Angiosperms353.fasta -output_dir ./ -nt 5 -process 5 -seqs_min_length 100 -seqs_min_sample_coverage 0.1
+  # Run HybSuite stage2 with filtering paralog sequences
+  $ hybsuite stage2 -NGS_dir ./NGS_dir -t ./Angiosperms353.fasta -output_dir ./ -nt 5 -process 5 -seqs_min_length 100 -seqs_min_sample_coverage 0.1
+
+  # Run HybSuite stage2 without filtering paralog sequences
+  $ hybsuite stage2 -NGS_dir ./NGS_dir -t ./Angiosperms353.fasta -output_dir ./ -nt 5 -process 5
 ```
 
 ## Parameters for running `hybsuite stage3`
@@ -163,7 +163,7 @@ Arguments for inputs:
   -input_list <FILE>    The file listing input sample names and corresponding data types used in stage 1&2. (Default: None)
   -input_data <DIR>     The directory containing all input data (in this stage, only required when the inputs include pre-assembled data). (Default: None).
   -eas_dir <DIR>        The output directory containing HybPiper assembly sequences (generated in stage 3). (Default: <output_dir>/01-Assembled_data)
-  -paralogs_dir <DIR>   The directory containing all putative paralog sequences generated in stage 2 or by users themselves. (Default: None)
+  -paralogs_dir <DIR>   The directory containing all paralog sequences generated in stage 2 or by users themselves. (Default: None)
                         It's advisable to set this parameter as '<output_dir>/02-All_paralogs/03-Filtered_paralogs'.
   -t <FILE>             Target file for data assembly. (follows the format required in HybPiper)
 
@@ -227,10 +227,10 @@ Arguments for integrated tools :
 
   === ParaGone ===  
   -paragone_pool <INT>  Parallel alignment tasks. (Default: 1, same as the option '-process')
-  -paragone_treeshrink_q <0-1>        
+  -treeshrink_q_value <0-1>        
                         TreeShrink quantile threshold (Default: 0.05)
   -paragone_cutoff_value <FLOAT>       
-                        Branch length cutoff (Default: 0.03)
+                        Branch length cutoff (Default: 0.3)
   -paragone_minimum_taxa <INT>         
                         Minimum taxa per alignment (Default: 4)
   -paragone_min_tips <INT>             
@@ -282,11 +282,11 @@ Arguments for integrated tools :
                         Users can change each value but they have to be in increasing order. (NUM1 < NUM2 < 0 < NUM3 < NUM4)
 
 Command example :
-  === Without alignments filtering ===
-  hybsuite stage3 -eas_dir ./01-Assembled_data -paralogs_dir ./02-All_paralogs/03-Filtered_paralogs -t ./Angiosperms353 -OI 1234567a -output_dir ./ -nt -process 5
+  # Run HybSuite stage3 without alignments filtering
+  $ hybsuite stage3 -eas_dir ./01-Assembled_data -paralogs_dir ./02-All_paralogs/03-Filtered_paralogs -t ./Angiosperms353 -PH 1234567a -output_dir ./ -nt -process 5
   
-  === With alignments filtering ===
-  hybsuite stage3 -eas_dir ./01-Assembled_data -paralogs_dir ./02-All_paralogs/03-Filtered_paralogs -t ./Angiosperms353 -OI 124567b -output_dir ./ -nt -process 5 -aln_min_length 100 -aln_min_sample 0.1
+  # Run HybSuite stage3 with alignments filtering
+  $ hybsuite stage3 -eas_dir ./01-Assembled_data -paralogs_dir ./02-All_paralogs/03-Filtered_paralogs -t ./Angiosperms353 -PH 124567b -output_dir ./ -nt -process 5 -aln_min_length 100 -aln_min_sample 0.1
 ```
 
 ## Parameters for running `hybsuite stage4`
@@ -315,6 +315,16 @@ General arguments:
   === Species tree builder control ===
   -sp_tree <1-5|all>    Species tree inference method:
                         1: IQ-TREE, 2: RAxML, 3: RAxML-NG, 4: ASTRAL-IV, 5: wASTRAL
+  
+  === Steps control ===
+  -run_coalescent_step <1|2|3|4|5|12|123|1234|12345> 
+                        Control which coalescent analysis steps to run:
+                        1: Construct single gene trees, 2: Combine and collapse gene trees, 3: Infer species tree, 4: Reroot gene trees, 5: PhyParts concordance analysis
+                        (Default: 1234)
+  -run_concatenated_step <1|2|12> 
+                        Control which concatenated analysis steps to run:
+                        1: Construct concatenated alignment, 2: Infer species tree
+                        (Default: 12)
   
   === Gene tree builder control ===
   -gene_tree <1/2>      Choose the software to construct paralogs gene trees. (1: IQ-TREE; 2: FastTree) (Default: 1) 
@@ -448,14 +458,14 @@ Arguments for integrated tools :
                         9: Original node support values from the input tree
 
 Command example :
-  === Run IQ-TREE ===
-  hybsuite stage4 -aln_dir ./06-Final_alignments -t ./Angiosperms353 -OI 1234567a -output_dir ./ -nt -process 5 -sp_tree 1
+  # Run HybSuite stage4 with IQ-TREE
+  $ hybsuite stage4 -aln_dir ./06-Final_alignments -t ./Angiosperms353 -PH 1234567a -output_dir ./ -nt -process 5 -sp_tree 1
   
-  === Run ASTRAL-IV ===
-  hybsuite stage4 -aln_dir ./06-Final_alignments -t ./Angiosperms353 -OI 1234567a -output_dir ./ -nt -process 5 -sp_tree 4
+  # Run HybSuite stage4 with ASTRAL-IV
+  $ hybsuite stage4 -aln_dir ./06-Final_alignments -t ./Angiosperms353 -PH 1234567a -output_dir ./ -nt -process 5 -sp_tree 4
 
-  === Run ASTRAL-IV and PhyParts ===
-  hybsuite stage4 -aln_dir ./06-Final_alignments -t ./Angiosperms353 -OI 1234567a -output_dir ./ -nt -process 5 -sp_tree 4 -run_phyparts TRUE
+  # Run HybSuite stage4 with ASTRAL-IV and PhyParts
+  $ hybsuite stage4 -aln_dir ./06-Final_alignments -t ./Angiosperms353 -PH 1234567a -output_dir ./ -nt -process 5 -sp_tree 4 -run_phyparts TRUE
 ```
 
 ## Parameters for running `hybsuite full_pipeline`
@@ -483,7 +493,7 @@ Arguments for outputs:
 
 General arguments:
   === Stages running control ===
-  -skip_stage <1|12|123|>
+  -skip_stage <1|2|3|12|123|>
                         Specify pipeline stages to skip during execution. (Default: None, running all stages)
                         Note: Particularly useful for re-running specific HybSuite pipeline stages.
                         (e.g., '-skip_stage 1' for skipping stage 1)
@@ -541,6 +551,16 @@ General arguments:
   === Species tree builder control (Stage 4) ===
   -sp_tree <1-5|all>    Species tree inference method: (Default: 1)
                         1: IQ-TREE, 2: RAxML, 3: RAxML-NG, 4: ASTRAL-IV, 5: wASTRAL, 6: ASTRAL-Pro
+  
+  === Steps control in stage 4 ===
+  -run_coalescent_step <1|2|3|4|5|12|123|1234|12345> 
+                        Control which coalescent analysis steps to run:
+                        1: Construct single gene trees, 2: Combine and collapse gene trees, 3: Infer species tree, 4: Reroot gene trees, 5: PhyParts concordance analysis
+                        (Default: 1234)
+  -run_concatenated_step <1|2|12> 
+                        Control which concatenated analysis steps to run:
+                        1: Construct concatenated alignment, 2: Infer species tree
+                        (Default: 12)
   
   === Nucleotide ambiguity character replacement (Stage 3&4) ===
   -replace_n <TRUE|FALSE>
@@ -622,15 +642,19 @@ Arguments for integrated tools :
 
   === ParaGone (Stage 3) ===  
   -paragone_pool <INT>  Parallel alignment tasks. (Default: 1, same as the option '-process')
-  -paragone_treeshrink_q <0-1>        
+  -treeshrink_q_value <0-1>        
                         TreeShrink quantile threshold (Default: 0.05)
   -paragone_cutoff_value <FLOAT>       
-                        Branch length cutoff (Default: 0.03)
+                        Branch length cutoff (Default: 0.3)
   -paragone_minimum_taxa <INT>         
                         Minimum taxa per alignment (Default: 4)
   -paragone_min_tips <INT>             
                         Minimum tips per tree (Default: 4)
   
+  === TreeShrink (Stage 3) ===
+  -treeshrink_q_value <0-1>        
+                        TreeShrink quantile threshold (Default: 0.05)
+
   === MAFFT (Stage 3) ===  
   -mafft_algorithm <str>               
                         MAFFT algorithm [auto|linsi] (Default: auto)
@@ -736,7 +760,7 @@ Command example :
   -input_list ./Input_list.txt \
   -input_data ./Input_data \
   -t Angiosperms353.fasta \
-  -OI 1234567 \
+  -PH 1234567 \
   -sp_tree 12345 \
   -output_dir ./ \
   -nt 5 -process 5
@@ -746,7 +770,7 @@ Command example :
   -input_list ./Input_list.txt \
   -input_data ./Input_data \
   -t Angiosperms353.fasta \
-  -OI 4567b \
+  -PH 4567b \
   -sp_tree 4 \
   -output_dir ./ \
   -nt 5 -process 5
